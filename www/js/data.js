@@ -88,6 +88,16 @@ export const GUESTS = [
   { id:'okto', name:'Oktopus-Schwimmer Günther', lvl:17, bonus:'schwimmt 8 Bahnen gleichzeitig', quote:'„Bademeister, ich hab acht Arme, natürlich halt ich mich fest!“', skin:'#ff7a8a', suit:'#ff7a8a', hair:'#ff7a8a', okto:true },
   { id:'glibber', name:'Glibber-Gast Blubb', lvl:18, bonus:'reinigt das Wasser (frisst Algen)', quote:'„Blubb.“', skin:'#7dff6a', suit:'#7dff6a', hair:'#7dff6a', slime:true },
   { id:'geist', name:'Der Bademeister von 1987', lvl:22, bonus:'Liminal: findet jeden Spanner', quote:'„Ich mach hier nur noch meine Runde … seit 1987.“', skin:'#dfe9ef', suit:'#d8302f', hair:'#dfe9ef', ghost:true },
+  { id:'zombie', name:'Büro-Zombie Bernd', lvl:3, bonus:'bleibt ewig, zahlt Tagesticket', quote:'„Mittagspause. Seit 2009. Hab Schwimmflügel, alles gut.“', skin:'#8fc27a', suit:'#2a4a8a', hair:'#3a3a2a' },
+  { id:'daemonin', name:'Feuerhaar-Dämonin Infernia', lvl:4, bonus:'heizt die Sauna gratis vor', quote:'„Heiß? Schätzchen, ICH bin der Aufguss.“', skin:'#f3c4a0', suit:'#d8302f', hair:'#ff5a14' },
+  { id:'teufel', name:'Sauna-Teufel Luzi', lvl:5, bonus:'+Geld in der Sauna, kennt alle Aufgüsse', quote:'„Ich komm aus der Hölle. Eure Sauna ist mir zu kalt.“', skin:'#d84a3a', suit:'#ffffff', hair:'#1a0a0a', towel:true },
+  { id:'zauberer', name:'Sauna-Magier Merlinski', lvl:10, bonus:'verzaubert Aufgüsse (+Laune)', quote:'„Abrakadabra – Eukalyptus!“', skin:'#f4b49a', suit:'#3a2a8a', hair:'#f2f2f2' },
+  { id:'cyborg', name:'Cyborg-Rentner Horst 2.0', lvl:13, bonus:'zieht Bahnen mit Turbo', quote:'„Meine Hüfte hat jetzt Bluetooth.“', skin:'#eec3a4', suit:'#1f4f2f', hair:'#cfcfcf' },
+  { id:'tentakel', name:'Tentakel-Touri Klaus', lvl:14, bonus:'kauft 8 Eis gleichzeitig', quote:'„Ein Foto mit allen Armen, bitte! Nee, mit ALLEN!“', skin:'#a77ae8', suit:'#ffd23f', hair:'#7a3bd8', worlds:['strand','alien','liminal'] },
+  { id:'fischkopp', name:'Fischkopp Dieter', lvl:15, bonus:'+Spaß im Wellenbad', quote:'„Wasser? Ich wohn da, Digga.“', skin:'#6ac0d8', suit:'#1d3b7a', hair:'#6ac0d8', worlds:['strand','alien'] },
+  { id:'auge', name:'Schwebe-Auge Glotzi', lvl:19, bonus:'sieht jeden Spanner zuerst', quote:'„……“ (starrt dich an. Immer.)', skin:'#ffffff', suit:'#ff3fd8', hair:'#ffffff', worlds:['alien','liminal'] },
+  { id:'traumbm', name:'Traum-Bademeister Ω', lvl:20, bonus:'Liminal: keiner ertrinkt je wieder', quote:'„Ich sehe alle Bahnen. Gleichzeitig. Auch deine.“', skin:'#f6d8e8', suit:'#ffcce8', hair:'#f6d8e8', worlds:['liminal'] },
+  { id:'wolkenfee', name:'Wolken-Fee Fluffi', lvl:21, bonus:'+Ruf, macht alles pastell', quote:'„Bin ich wach? Egal, Arschbombe!“', skin:'#fff0f6', suit:'#b8e8ff', hair:'#ffc0e8', worlds:['freibad','liminal','alien'] },
 ];
 
 export const SPANNER_LINES = ['Ich guck nur die Fliesen an!','Ich bin vom Gesundheitsamt!','Is dat hier Bahn 3?','Ich such meinen Hund!','Ich hab mich nur verlaufen!','Fernglas? Welches Fernglas?','Ich bin Vogelkundler!','Ich wollt nur Pommes!'];

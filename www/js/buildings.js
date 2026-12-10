@@ -1,6 +1,7 @@
 // Aquadrom – Gebäude-Zeichnungen mit sichtbaren Ausbaustufen
 import { TW,TH,iso,box,roof,poly,shade,ellipse,shadowRect,rr,poolBasin,water,puff,star,hash,planeTx } from './art.js';
 import { BUILD } from './data.js';
+import * as BK from './bake.js';
 const P=(p,dy=0,dx=0)=>({x:p.x+dx,y:p.y+dy});
 const WOOD='#a8743f', WOODL='#c99359', OL='rgba(20,25,35,0.6)';
 function sign(c,x,y,text,bg='#1f4f8f',fg='#fff',size=7){ c.save(); c.font=`${size+1}px "Lilita",sans-serif`; const w=c.measureText(text).width+8; c.fillStyle='rgba(0,0,0,0.3)'; rr(c,x-w/2+1,y-size-3,w,size+6,3); c.fill(); c.fillStyle=bg; rr(c,x-w/2,y-size-4,w,size+6,3); c.fill(); c.strokeStyle='rgba(255,255,255,0.6)'; c.lineWidth=0.8; c.stroke(); c.fillStyle=fg; c.textAlign='center'; c.textBaseline='middle'; c.fillText(text,x,y-size/2-1); c.restore(); }
@@ -156,10 +157,43 @@ export function splash(c,x,y,u,L=1){ const n=8+L*3; for(let i=0;i<n;i++){ const 
 
 export function thumb(cv,type,lvl,W){ const c=cv.getContext('2d'); const B=BUILD[type]; const [w,h]=B.size; const dpr=cv.width/cv.clientWidth||2;
   c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height);
-  const span=(w+h)*TW/2, tall=(w+h)*TH/2+70; const s=Math.min(cv.width/(span+12), cv.height/(tall+6))*1.0;
+  const span=(w+h)*TW/2, tall=(w+h)*TH/2+92; const s=Math.min(cv.width/(span+12), cv.height/(tall+6))*1.0;
   c.setTransform(s,0,0,s,cv.width/2-((w-h)*TW/4)*s, cv.height-((w+h)*TH/2+4)*s);
   const fake={type,x:0,y:0,w,h,lvl,q:1,users:0};
   // Bodenplatte
   const fl=[iso(0,0),iso(w,0),iso(w,h),iso(0,h)]; poly(c,fl,W?W.floor[0]:'#cfe3ea','rgba(0,0,0,0.2)');
-  drawFlat(c,fake,1.3,W||{},null); drawTall(c,fake,1.3,W||{},null);
+  drawFlat(c,fake,1.3,W||{},null); const sp=BK.buildingSprite(type,lvl,w,h,type==='schirm'&&W?W.id:'',1.6,true); if(sp){ c.imageSmoothingEnabled=false; const o=iso(0,0); BK.draw(c,sp,o.x,o.y); overlay(c,fake,1.3,W||{},null); } else if(sp===null) drawTall(c,fake,1.3,W||{},null);
+}
+
+// ---- 1.1: animierte Overlays über gebackenen Low-Poly-Gebäuden ----
+const U=39.19; const up=(p,h)=>({x:p.x,y:p.y-h*U});
+export function overlay(c,b,t,W,G){ const T=b.type, L=b.lvl||1, x=b.x, y=b.y, w=b.w, h=b.h;
+  switch(T){
+  case 'kasse': if(L===3){ for(let i=0;i<6;i++){ const p=up(iso(x+0.15+i*0.34,y+1.02),1.25); if((Math.floor(t*4)+i)%2) ellipse(c,p.x,p.y,2.2,2.2,'rgba(255,246,160,0.9)'); } } break;
+  case 'kiosk': if(L>=2){ const p=up(iso(x+0.5,y+0.5),L===2?1.4:1.75); puff(c,p.x,p.y,t,3); } break;
+  case 'dusche': case 'dusche_s':{ const s=T==='dusche_s'; const H=s?1.15:1.0; const p=iso(x+0.62,y+0.3); const top=up(p,H-0.12);
+    if(!s&&L>=3) { c.save(); c.globalCompositeOperation='lighter'; const g=c.createRadialGradient(top.x,top.y+12,1,top.x,top.y+12,20); g.addColorStop(0,'rgba(89,255,233,0.35)'); g.addColorStop(1,'rgba(255,63,216,0)'); c.fillStyle=g; c.fillRect(top.x-22,top.y-10,44,44); c.restore(); break; }
+    if(s){ const tilt=Math.max(0,Math.sin(t*0.9))**8; if(tilt>0.3){ for(let i=0;i<10;i++){ c.strokeStyle='rgba(200,240,255,0.85)'; c.lineWidth=1.5; c.beginPath(); c.moveTo(top.x-4+i,top.y+4); c.lineTo(top.x-6+i*1.4,p.y-1); c.stroke(); } } break; }
+    for(let i=0;i<6;i++){ const ph=(t*2+i/6)%1; c.strokeStyle=`rgba(200,240,255,${0.85-ph*0.5})`; c.lineWidth=1; c.beginPath(); c.moveTo(top.x-3+i,top.y+3); c.lineTo(top.x-5+i*1.3,top.y+3+ph*(p.y-top.y-4)); c.stroke(); } break; }
+  case 'filter': if(L===3){ const p=up(iso(x+0.4,y+0.45),0.7); c.save(); c.globalCompositeOperation='lighter'; ellipse(c,p.x,p.y,10+Math.sin(t*3)*2,6,'rgba(89,255,233,0.25)'); c.restore(); } break;
+  case 'turm':{ const H=L===1?1.0:L===2?1.6:2.1; if(G&&G.guardsOn){ const q=up(iso(x+0.45,y+0.5),H+0.06); G.person(c,q.x,q.y,{look:{skin:'#d9a37c',hair:'#3a2a1a'},staff:'bademeister',state:'stand',id:b.x*3+b.y,dir:1},t); } break; }
+  case 'sauna':{ const H=L===1?1.6:L===2?1.9:2.1; const p=up(iso(x+1.5,y+0.5),H); puff(c,p.x,p.y,t,4,'rgba(235,235,240,'); if(L===3){ c.save(); c.globalCompositeOperation='lighter'; const q=up(iso(x+1,y+2),0.5); const g=c.createRadialGradient(q.x,q.y,2,q.x,q.y,40); g.addColorStop(0,`rgba(255,140,40,${0.28+0.1*Math.sin(t*3)})`); g.addColorStop(1,'rgba(255,140,40,0)'); c.fillStyle=g; c.fillRect(q.x-40,q.y-40,80,80); c.restore(); }
+    if(G&&G.aufguss&&L>=2&&Math.sin(t*0.7)>0.6){ const q=up(iso(x+1.9,y+1.2),0.6); puff(c,q.x,q.y,t*2,3,'rgba(255,255,255,'); } break; }
+  case 'dampf':{ const p=up(iso(x+1,y+1),L===3?1.9:1.25); puff(c,p.x,p.y,t*0.7,5,'rgba(255,255,255,'); break; }
+  case 'ruhe': if(L>=3){ const k=up(iso(x+1.57,y+0.5),0.25); ellipse(c,k.x,k.y,4,3,`rgba(255,${150+Math.sin(t*8)*40|0},40,0.95)`); } break;
+  case 'whirl':{ const p=iso(x+1,y+1); const pts=[]; for(let i=0;i<20;i++){ const a=i/20*Math.PI*2; pts.push({x:p.x+Math.cos(a)*0.8*45.25,y:p.y-0.45*U+Math.sin(a)*0.8*22.6}); } water(c,pts,t,{whirl:true,neon:W&&W.alien,seed:b.x}); if(L===3){ for(let i=0;i<10;i++){ const ph=(t*0.7+i/10)%1; ellipse(c,p.x-15+hash(i,2)*30,p.y-18-ph*22,1.2,1.2,`rgba(255,230,120,${1-ph})`); } } puff(c,p.x,p.y-22,t*0.5,2,'rgba(240,248,255,'); break; }
+  case 'eiswasser':{ const p=iso(x+0.5,y+0.5); let pts; if(L===1){ pts=[]; for(let i=0;i<20;i++){ const a=i/20*Math.PI*2; pts.push({x:p.x+Math.cos(a)*0.34*45.25,y:p.y-0.52*U+Math.sin(a)*0.34*22.6}); } } else pts=[iso(x+0.14,y+0.14),iso(x+0.86,y+0.14),iso(x+0.86,y+0.86),iso(x+0.14,y+0.86)].map(q=>up(q,0.49));
+    water(c,pts,t,{cold:true,seed:b.x}); const sy=p.y-(L===1?0.52:0.49)*U; for(let i=0;i<4;i++){ const q={x:p.x-7+i*5+Math.sin(t+i)*1.2,y:sy+Math.cos(t*1.3+i)}; c.fillStyle='rgba(240,252,255,0.95)'; c.strokeStyle='rgba(120,180,210,0.9)'; c.lineWidth=0.6; c.fillRect(q.x-2,q.y-2,4,3); c.strokeRect(q.x-2,q.y-2,4,3); } puff(c,p.x,sy-4,t*0.6,3,'rgba(225,245,255,'); break; }
+  case 'kristall': case 'pilz':{ const p=up(iso(x+0.5,y+0.5),T==='pilz'?(0.45+L*0.2)*1.35:0.4); const pul=0.6+0.4*Math.sin(t*2+b.x); c.save(); c.globalCompositeOperation='lighter'; const g=c.createRadialGradient(p.x,p.y,1,p.x,p.y,28); const col=T==='pilz'?'255,63,216':'89,255,233'; g.addColorStop(0,`rgba(${col},${0.45*pul})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.fillRect(p.x-30,p.y-30,60,60); c.restore(); break; }
+  case 'saeule': if(L===3){ const p=up(iso(x+0.5,y+0.5),3.0); c.save(); c.globalCompositeOperation='lighter'; ellipse(c,p.x,p.y,8+Math.sin(t*2)*2,8+Math.sin(t*2)*2,'rgba(89,255,233,0.3)'); c.restore(); } break;
+  case 'schirm': if(L===3&&W&&(W.alien||W.liminal)){ const p=up(iso(x+0.5,y+0.5),1.3); c.save(); c.globalCompositeOperation='lighter'; c.strokeStyle=`rgba(89,255,233,${0.3+0.2*Math.sin(t*4)})`; c.lineWidth=1; for(let k=0;k<3;k++){ const yy=p.y+((t*12+k*6)%18); c.beginPath(); c.ellipse(p.x,yy,26-(yy-p.y),8,0,0,7); c.stroke(); } c.restore(); } break;
+  case 'sprung':{ const Hh=(L===1?0.35:L===2?1.1:2.6); const cyc=(t*0.33+b.x*0.17)%1; if(b.users>0&&G){ const s=up(iso(x+1,y+1.3),Hh+0.05); const look=G.lookAt(b.x+b.y);
+      if(cyc<0.25) G.person(c,s.x,s.y,{look,state:'stand',id:b.x,dir:1},t);
+      else if(cyc<0.5){ const u=(cyc-0.25)/0.25; const drop=Hh*U+20; const yy=s.y+drop*u*u-14*Math.sin(u*Math.PI); c.save(); c.translate(s.x+u*16,yy); c.rotate(u*Math.PI*(L===3?2:1)); G.person(c,0,10,{look,state:'stand',pose:'bomb',id:b.x,dir:1},t); c.restore(); }
+      else if(cyc<0.62){ splash(c,s.x+16,s.y+Hh*U+20,(cyc-0.5)/0.12,L); } } break; }
+  case 'rutsche':{ const H=L===1?0.8:L===2?1.4:2.0; if(L===3){ const q=up(iso(x+0.4,y+0.4),H+0.55); c.save(); c.globalCompositeOperation='lighter'; c.translate(q.x,q.y); c.rotate(t*2); for(let i=0;i<6;i++){ c.rotate(Math.PI/3); ellipse(c,12,0,3,1.5,'rgba(255,63,216,0.6)'); } c.restore(); }
+    if(b.users>0&&G){ const u=(t*0.4+b.x*0.11)%1; const at=(v)=>{ const X=0.45+Math.sin(v*Math.PI*(L===3?2:1))*0.6*v+v*0.6, Y=H*(1-v)+0.18+0.12, Z=0.6+v*1.9; const p=iso(x+X,y+Z); return {x:p.x,y:p.y-Y*U}; };
+      if(u<0.85){ const v=u/0.85; const p=at(v); G.person(c,p.x,p.y,{look:G.lookAt(b.x*5+b.y),state:'stand',pose:'sit',id:b.y,dir:1},t); } else { const p=at(1); splash(c,p.x,p.y+10,(u-0.85)/0.15,2); } } break; }
+  }
+  if(b.broken){ const m=iso(x+w/2,y+h/2); puff(c,m.x,m.y-28,t,3,'rgba(70,70,70,'); }
 }

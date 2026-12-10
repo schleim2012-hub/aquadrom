@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(fonts/lilita.ttf)} body{margin:0;background:#556}canvas{image-rendering:pixelated}</style></head><body><canvas id="c" width="1400" height="900"></canvas>
+<script type="module">
+import * as B from './js/bake.js'; import { guestSpec, staffSpec, SPANNER_SPEC } from './js/looks.js'; import { GUESTS } from './js/data.js';
+await document.fonts.load('16px Lilita');
+const c=document.getElementById('c').getContext('2d'); c.imageSmoothingEnabled=false; c.fillStyle='#7a9a6a'; c.fillRect(0,0,1400,900);
+const ids=['normalo','oma','kind','touri','protz','rentner','schwitzer','influ','muckis','nixe','kaltduscher','vip','alien','okto','glibber','geist','daemonin','teufel','zombie','traumbm','tentakel','cyborg','zauberer','auge','fischkopp','wolkenfee'];
+const fkk=location.hash.includes('fkk');
+B.newFrame(1e9); let x=40,y=120; const t0=performance.now();
+for(const id of ids){ const g=GUESTS.find(q=>q.id===id)||{id}; const fem=['oma','influ','nixe'].includes(id)||location.hash.includes('fem')&&['normalo','alien'].includes(id); const s=guestSpec({...g,id},fem,fkk); const sp=B.charSprite(s,'stand',0,'f',3); B.draw(c,sp,x,y,false,2); x+=52; if(x>1360){x=40;y+=110;} }
+y+=110; x=40; for(const st of ['bademeister','putzfrau','hausmeister','kioskler','security','aufguss']){ B.draw(c,B.charSprite(staffSpec(st),'walk',1,'f',3),x,y,false,2); B.draw(c,B.charSprite(staffSpec(st),'walk',1,'b',3),x+50,y,false,2); x+=110; }
+B.draw(c,B.charSprite(SPANNER_SPEC(false),'peek',1,'f',3),x,y,false,2); B.draw(c,B.charSprite(SPANNER_SPEC(true),'peek',1,'f',3),x+60,y,false,2);
+B.draw(c,B.charSprite(guestSpec({id:'daemonin'},true,fkk),'lie',3,'f',3),x+200,y,false,2);
+y+=60; x=80; const types=[['kasse',2,1],['umkleide',2,1],['dusche',1,1],['wc',1,1],['kiosk',2,2],['eis',1,1],['bar',2,2],['turm',1,1],['sauna',2,2],['eiswasser',1,1],['ruhe',2,2],['dampf',2,2],['whirl',2,2],['liege',1,1],['rutsche',2,4],['sprung',2,3]];
+for(const L of [1,3]){ for(const [ty,w,h] of types){ const s=B.buildingSprite(ty,L,w,h,'freibad',1.6); if(s) B.draw(c,s,x,y+90,false,1); x+=(w+h)*34+10; if(x>1300){ x=80; y+=130; } } x=80; y+=150; }
+window.__done=(performance.now()-t0)|0; console.log('done',window.__done,B.cacheSize());
+</script></body></html>

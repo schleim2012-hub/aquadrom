@@ -1,4 +1,5 @@
 // Aquadrom – prozedurale Iso-Grafik (kein Pixelmatsch, alles vektor-scharf)
+import { waterFrames, T2 } from './retro.js';
 export const TW=64, TH=32;
 export const iso=(x,y)=>({x:(x-y)*TW/2, y:(x+y)*TH/2});
 export function hash(a,b=0){ let h=(a*374761393+b*668265263)^0x5bd1e995; h=(h^(h>>>13))*1274126177; return ((h^(h>>>16))>>>0)/4294967295; }
@@ -30,6 +31,12 @@ export function ellipse(c,x,y,rx,ry,fill){ c.beginPath(); c.ellipse(x,y,rx,ry,0,
 export function shadowRect(c,x,y,w,d,blur=0.35){ const a=iso(x-0.05,y+0.1),b=iso(x+w+0.15,y+0.1),cc=iso(x+w+0.15,y+d+0.25),dd=iso(x-0.05,y+d+0.25); poly(c,[a,b,cc,dd],`rgba(0,10,30,${blur})`); }
 export function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 // Ebene einer Kachelfläche (für liegende Figuren / Handtücher): lokale Koordinaten u (x-Achse), v (y-Achse) in Kacheln
+const patC=new WeakMap();
+export function pat(c,cv,m){ let mp=patC.get(c); if(!mp){ mp=new Map(); patC.set(c,mp); } let p=mp.get(cv); if(!p){ p=c.createPattern(cv,'repeat'); mp.set(cv,p); } p.setTransform(m); return p; }
+const MISO=new DOMMatrix([1,0.5,-1,0.5,0,0]);
+export function isoPat(c,cv,ox=0,oy=0,sc=1){ return pat(c,cv,new DOMMatrix([sc,0.5*sc,-sc,0.5*sc,ox,oy])); }
+export function wallPat(c,cv,side,ox=0,oy=0,sc=1){ return pat(c,cv,new DOMMatrix(side==='n'?[sc,0.5*sc,0,sc,ox,oy]:[-sc,0.5*sc,0,sc,ox,oy])); }
+export function texPoly(c,pts,fill,stroke,lw=1){ c.beginPath(); c.moveTo(pts[0].x,pts[0].y); for(let i=1;i<pts.length;i++) c.lineTo(pts[i].x,pts[i].y); c.closePath(); c.fillStyle=fill; c.fill(); if(stroke){ c.strokeStyle=stroke; c.lineWidth=lw; c.stroke(); } }
 export function planeTx(c,x,y,z=0){ const o=iso(x,y); c.transform(TW/2,TH/2,-TW/2,TH/2,o.x,o.y-z); }
 
 // ---------- Wasser ----------
@@ -39,12 +46,8 @@ export function water(c,pts,t,o){ // pts: Polygon (Bildschirm), o: {deep,shallow
   if(alg>0){ deep=mix(deep.startsWith('#')?deep:'#0f6fa8','#3d6b12',alg); sh=mix(sh.startsWith('#')?sh:'#47d1e8','#9bc23a',alg); }
   const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   c.save(); c.beginPath(); c.moveTo(pts[0].x,pts[0].y); for(let i=1;i<pts.length;i++) c.lineTo(pts[i].x,pts[i].y); c.closePath(); c.clip();
-  const g=c.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,deep); g.addColorStop(0.6,mix(deep.startsWith('rgb')?'#0f6fa8':deep,sh.startsWith('rgb')?'#47d1e8':sh,0.45)); g.addColorStop(1,sh);
-  c.globalAlpha=0.86; c.fillStyle=g; c.fillRect(x0,y0,x1-x0,y1-y0); c.globalAlpha=1;
-  // Kaustiken
-  c.globalCompositeOperation='lighter'; c.strokeStyle=o.neon?'rgba(255,170,255,0.22)':(alg>0.5?'rgba(220,255,120,0.10)':'rgba(200,250,255,0.20)'); c.lineWidth=1.4;
-  const sp=11, sd=o.seed||0;
-  for(let yy=y0-10;yy<y1+10;yy+=sp){ c.beginPath(); for(let xx=x0-10;xx<=x1+10;xx+=6){ const w=Math.sin(xx*0.09+t*1.7+yy*0.3+sd)*2.6+Math.sin(xx*0.031-t*1.1+yy)*2.2; if(xx===x0-10) c.moveTo(xx,yy+w); else c.lineTo(xx,yy+w); } c.stroke(); }
+  { const aq=Math.round(alg*4)/4; let dp=deep, shl=sh; if(aq>0){ dp=mix(o.neon?'#5a1aa8':o.cold?'#3d86b0':'#0f6fa8','#3d6b12',aq); shl=mix(o.neon?'#ff3fd8':o.cold?'#bdf3ff':'#47d1e8','#9bc23a',aq); }
+    var sd=o.seed||0; const fr=waterFrames(dp,shl,o.neon?'#ffc8ff':o.cold?'#ffffff':'#e8fbff'); const f=fr[Math.floor(t*5+(o.seed||0))%8]; c.globalAlpha=0.9; c.fillStyle=isoPat(c,f,(o.seed||0)%7*9,0,1); c.fillRect(x0,y0,x1-x0,y1-y0); c.globalAlpha=1; c.globalCompositeOperation='lighter'; }
   // Glitzer
   for(let i=0;i<Math.max(4,(x1-x0)*(y1-y0)/700);i++){ const hx=hash(i,sd*7+3), hy=hash(i+99,sd*7+5); const ph=(t*0.8+hash(i,sd))%1; if(ph>0.35) continue; const a=Math.sin(ph/0.35*Math.PI);
     const px=x0+hx*(x1-x0), py=y0+hy*(y1-y0); c.fillStyle=`rgba(255,255,255,${0.75*a})`; c.beginPath(); c.moveTo(px-3*a,py); c.lineTo(px,py-1.2*a); c.lineTo(px+3*a,py); c.lineTo(px,py+1.2*a); c.fill(); }
@@ -60,16 +63,16 @@ export function poolBasin(c,b,t,W,o={}){ const {x,y}=b, w=b.w, d=b.h; const r=o.
   const rimCol=W.alien?'#5b4a7a':W.liminal?'#f4f4ee':W.id==='strand'?'#e8dcc0':'#e9e4d8';
   // Beckenrand (Platten)
   const a=iso(x,y),bb=iso(x+w,y),cc=iso(x+w,y+d),dd=iso(x,y+d);
-  poly(c,[P(a,-2),P(bb,-2),P(cc,-2),P(dd,-2)],rimCol,'rgba(30,40,50,0.45)');
+  const rimT=T2.tiles(rimCol,shade(rimCol,-0.06),shade(rimCol,-0.3),4); texPoly(c,[P(a,-2),P(bb,-2),P(cc,-2),P(dd,-2)],isoPat(c,rimT,0,-2,0.5),'rgba(30,40,50,0.45)');
   poly(c,[P(dd,-2),P(cc,-2),P(cc,1),P(dd,1)],shade(rimCol,-0.25)); poly(c,[P(cc,-2),P(bb,-2),P(bb,1),P(cc,1)],shade(rimCol,-0.4));
   c.strokeStyle='rgba(0,0,0,0.12)'; c.lineWidth=0.7; for(let i=1;i<w*2;i++){ const p1=iso(x+i/2,y), p2=iso(x+i/2,y+r); c.beginPath(); c.moveTo(p1.x,p1.y-2); c.lineTo(p2.x,p2.y-2); c.stroke(); const p3=iso(x+i/2,y+d-r),p4=iso(x+i/2,y+d); c.beginPath(); c.moveTo(p3.x,p3.y-2); c.lineTo(p4.x,p4.y-2); c.stroke(); }
   for(let i=1;i<d*2;i++){ const p1=iso(x,y+i/2), p2=iso(x+r,y+i/2); c.beginPath(); c.moveTo(p1.x,p1.y-2); c.lineTo(p2.x,p2.y-2); c.stroke(); const p3=iso(x+w-r,y+i/2),p4=iso(x+w,y+i/2); c.beginPath(); c.moveTo(p3.x,p3.y-2); c.lineTo(p4.x,p4.y-2); c.stroke(); }
   const A=iso(ix0,iy0),B=iso(ix1,iy0),C=iso(ix1,iy1),Dd=iso(ix0,iy1);
   const tile=o.tile||(W.alien?'#3b2a63':W.liminal?'#dff3ef':'#5fb7d6'), tileD=shade(tile,-0.25);
   // Innenwände (hinten sichtbar)
-  poly(c,[P(A,-2),P(B,-2),P(B,D),P(A,D)],shade(tile,-0.05)); poly(c,[P(A,-2),P(Dd,-2),P(Dd,D),P(A,D)],shade(tile,-0.22));
+  const tT=T2.tiles(tile,shade(tile,-0.07),shade(tile,-0.35),4); texPoly(c,[P(A,-2),P(B,-2),P(B,D),P(A,D)],wallPat(c,tT,'n',0,-2,0.5)); poly(c,[P(A,-2),P(B,-2),P(B,D),P(A,D)],'rgba(0,0,0,0.05)'); texPoly(c,[P(A,-2),P(Dd,-2),P(Dd,D),P(A,D)],wallPat(c,tT,'w',0,-2,0.5)); poly(c,[P(A,-2),P(Dd,-2),P(Dd,D),P(A,D)],'rgba(0,0,0,0.22)');
   // Boden
-  poly(c,[P(A,D),P(B,D),P(C,D),P(Dd,D)],tileD);
+  texPoly(c,[P(A,D),P(B,D),P(C,D),P(Dd,D)],isoPat(c,tT,0,D,0.5)); poly(c,[P(A,D),P(B,D),P(C,D),P(Dd,D)],'rgba(0,10,30,0.25)');
   c.strokeStyle='rgba(255,255,255,0.18)'; c.lineWidth=0.6;
   for(let i=1;i<(ix1-ix0)*3;i++){ const p=iso(ix0+i/3,iy0),q=iso(ix0+i/3,iy1); c.beginPath(); c.moveTo(p.x,p.y+D); c.lineTo(q.x,q.y+D); c.stroke(); c.beginPath(); c.moveTo(p.x,p.y-2); c.lineTo(p.x,p.y+D); c.stroke(); }
   for(let i=1;i<(iy1-iy0)*3;i++){ const p=iso(ix0,iy0+i/3),q=iso(ix1,iy0+i/3); c.beginPath(); c.moveTo(p.x,p.y+D); c.lineTo(q.x,q.y+D); c.stroke(); c.beginPath(); c.moveTo(p.x,p.y-2); c.lineTo(p.x,p.y+D); c.stroke(); }

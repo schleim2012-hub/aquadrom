@@ -4,6 +4,8 @@ import { S,save,cur,worldDef,needXp,landCost,maxLand,newWorld,currentQuest,quest
 import { G,place,upgrade,sell,buyLand,hire,fire,trainStaff,wages,fmt,maxVisitors,entryFee,enterWorld,offline,startEvent,addXp,WD,fitCam } from './game.js';
 import { thumb } from './buildings.js';
 import { person } from './art.js';
+import * as BK from './bake.js';
+import { guestSpec, staffSpec } from './looks.js';
 import { sfx,audioOpts,music } from './audio.js';
 import { SLOTS,customItems,setSlot,setCrop,clearSlot } from './custom.js';
 import { IC,EVENT_IC } from './icons.js';
@@ -55,7 +57,8 @@ function refreshLight(){ if(!S) return; $('#v-money').textContent=fmt(S.money); 
   const r=cur().rate||0; $('#v-rate').textContent=r>0.05?'+'+(r*60).toFixed(0)+'/min':'';
   const q=currentQuest(); const chip=$('#quest-chip'); if(q){ const v=questStat(q); if(v>=q.goal){ S.quest++; S.money+=q.money; addXp(q.xp); sfx('win'); toast('Auftrag erledigt: '+q.text+' · +'+fmt(q.money)+' Kohle, +'+q.xp+' XP','good'); save(); }
     chip.innerHTML=`${IC.list}<span>${q.text}</span><b>${Math.min(v,q.goal)}/${q.goal}</b><i style="width:${Math.min(100,v/q.goal*100)}%"></i>`; chip.classList.remove('hidden'); } else chip.classList.add('hidden');
-  if(G.event){ const E=EVENTS[G.event.id]; $('#event-banner').innerHTML=`${EVENT_IC[G.event.id]}<div><b>${E.name}</b><small>${E.desc}</small></div><span class="tm">${Math.ceil(G.event.t)}s</span>`; }
+  if(G.event){ const E=EVENTS[G.event.id]; { const eb=$('#event-banner'); if(eb.dataset.ev!==G.event.id){ eb.dataset.ev=G.event.id; eb.innerHTML=`<canvas class="evp" width="80" height="96"></canvas>${EVENT_IC[G.event.id]}<div class="evt"></div><span class="tm"></span>`; const ep=EV_PORT[G.event.id]; if(ep) portrait(eb.querySelector('.evp'),ep.staff?null:ep,{staff:ep.staff,fem:ep.fem}); } eb.querySelector('.evt').innerHTML=`<b>${E.name}</b><small>${E.desc}</small>`; eb.querySelector('.tm').textContent=Math.ceil(G.event.t)+'s'; }
+  }
   const land=$('#b-land'); land.classList.toggle('dim',cur().land>=maxLand(WD()));
   if(G.sel){ const b=cur().b.find(x=>x.id===G.sel); if(b) updSel(b); }
   if(G.build){ const B=BUILD[G.build.type]; $('#bb-info').innerHTML=`<b>${B.name}</b><small>${G.build.err?('<em>'+G.build.err+'</em>'):'Tippe aufs Feld zum Platzieren · '+fmt(B.cost)+' Kohle'}</small>`; $('#bb-ok').classList.toggle('dis',!!G.build.err||S.money<B.cost); } }
@@ -92,12 +95,23 @@ function updSel(b,force){ const p=$('#sel-panel'); const B=BUILD[b.type]; const 
 // ----- Modal -----
 function modal(html,cls=''){ $('#modal').classList.remove('hidden'); $('#modal .mbox').className='mbox '+cls; $('#m-body').innerHTML=html; $('#m-body').scrollTop=0; G.paused=false; return $('#m-body'); }
 export function closeModal(){ $('#modal').classList.add('hidden'); }
-function portrait(cv,look,o={}){ const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); const s=cv.height/38; c.setTransform(s,0,0,s,cv.width/2,cv.height-6*s); person(c,0,0,{look,fem:o.fem,staff:o.staff,state:'stand',id:o.id||1,dir:1,fkk:false},1.2); }
+function portrait(cv,look,o={}){ const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.imageSmoothingEnabled=false; const W=cv.width,H=cv.height; c.clearRect(0,0,W,H);
+  const bgs=o.locked?['#2a2f3a','#14161c']:o.staff?['#ff9a3a','#c0401a']:look&&GUESTS_MONSTER.includes(look.id)?['#a04ae8','#3a1a8a']:['#4ab8ff','#1f5fd8']; const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,bgs[0]); g.addColorStop(1,bgs[1]); c.fillStyle=g; c.fillRect(0,0,W,H);
+  c.save(); c.globalAlpha=0.16; c.fillStyle='#fff'; c.translate(W/2,H*0.42); for(let i=0;i<10;i++){ c.rotate(Math.PI/5); c.beginPath(); c.moveTo(0,0); c.lineTo(W,-W*0.18); c.lineTo(W,W*0.18); c.fill(); } c.restore();
+  let sp=null; if(o.staff==='roboter'){ sp=BK.propSprite('robot',1,3.2,{force:true}); } else { const spec=o.staff?staffSpec(o.staff,look):guestSpec(look,o.fem,false); sp=BK.portraitSprite(spec,o.expr); }
+  if(sp){ let img=sp.cv; if(o.locked){ const t=document.createElement('canvas'); t.width=sp.w; t.height=sp.h; const x=t.getContext('2d'); x.drawImage(sp.cv,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#0a0c12'; x.fillRect(0,0,t.width,t.height); img=t; }
+    if(o.staff==='roboter'){ const k=Math.min(W/sp.w,H/sp.h)*0.9; c.drawImage(img,(W-sp.w*k)/2,(H-sp.h*k)/2,sp.w*k,sp.h*k); } else { const k=Math.max(W/sp.w,H/sp.h); c.drawImage(img,(W-sp.w*k)/2,H-sp.h*k,sp.w*k,sp.h*k); }
+    if(o.locked){ c.fillStyle='#ffd23f'; c.font=`${Math.round(H*0.32)}px Lilita`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=4; c.strokeStyle='#120c1e'; c.strokeText('?',W/2,H*0.45); c.fillText('?',W/2,H*0.45); } }
+  else { const s=H/38; c.setTransform(s,0,0,s,W/2,H-6*s); person(c,0,0,{look,fem:o.fem,staff:o.staff,state:'stand',id:o.id||1,dir:1,fkk:false},1.2); c.setTransform(1,0,0,1,0,0); }
+  c.lineWidth=Math.max(3,W/30); c.strokeStyle='#120c1e'; c.strokeRect(0,0,W,H); c.strokeStyle='rgba(255,255,255,0.35)'; c.lineWidth=2; c.strokeRect(c.lineWidth+2,c.lineWidth+2,W-2*(c.lineWidth+2),H-2*(c.lineWidth+2)); }
+const GUESTS_MONSTER=['alien','okto','glibber','geist','zombie','daemonin','teufel','zauberer','cyborg','tentakel','fischkopp','auge','traumbm','wolkenfee'];
+const FEM_IDS=['oma','influ','nixe','alien','daemonin','wolkenfee'];
+const EV_PORT={ hitze:{id:'daemonin',fem:true}, algen:{id:'glibber'}, kinder:{id:'kind',kid:true,skin:'#f3cdb0',suit:'#f2a51b',hair:'#d9a441'}, amt:{staff:'hausmeister'}, vip:{id:'vip',skin:'#f1c19c',suit:'#ffd400',hair:'#fff',gold:true,shades:true} };
 function staffModal(){ const W=cur(); const rows=Object.entries(STAFF).map(([k,D])=>{ const n=W.staff[k]||0, L=W.staffLvl[k]||1, locked=S.level<D.lvl; const cost=Math.round(D.cost*(1+n*0.8)); const tc=Math.round(D.cost*1.5*L);
     return `<div class="srow ${locked?'locked':''}"><canvas width="90" height="110" data-st="${k}"></canvas><div class="si"><b>${D.name}</b><small class="perk">${D.perk}</small><p>${D.desc}</p><small>Lohn: ${D.wage}/min · Stufe ${L}/3</small></div>
      <div class="sc"><div class="cnt">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>${locked?`<div class="lk">${IC.lock} Level ${D.lvl}</div>`:`<button class="abtn up ${S.money<cost||n>=3?'dis':''}" data-hire="${k}">Einstellen<br><b>${n>=3?'voll':fmt(cost)}</b></button>${n?`<button class="abtn" data-train="${k}" ${L>=3?'disabled':''}>Schulen<br><b>${L>=3?'MAX':fmt(tc)}</b></button><button class="abtn sell sm" data-fire="${k}">Entlassen</button>`:''}`}</div></div>`; }).join('');
   const m=modal(`<h2>${IC.whistle} Personal · ${WD().name}</h2><p class="sub">Löhne gesamt: <b>${wages().toFixed(1).replace('.',',')} Kohle/min</b> · Personal arbeitet auch, wenn du offline bist.</p><div class="slist">${rows}</div>`,'wide');
-  m.querySelectorAll('canvas[data-st]').forEach(cv=>{ const k=cv.dataset.st; portrait(cv,{skin:'#e7b48f',hair:k==='putzfrau'?'#b5412f':'#3a2a1a'},{staff:k==='roboter'?null:k,fem:k==='putzfrau'}); if(k==='roboter'){ const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,90,110); c.translate(45,70); c.scale(3,3); c.fillStyle='#7a8a96'; c.beginPath(); c.ellipse(0,0,10,5,0,0,7); c.fill(); c.fillStyle='#cfd6dc'; c.beginPath(); c.ellipse(0,-2,7,3.5,0,0,7); c.fill(); c.fillStyle='#5f5'; c.beginPath(); c.arc(3,-2.5,1.2,0,7); c.fill(); } });
+  m.querySelectorAll('canvas[data-st]').forEach(cv=>{ const k=cv.dataset.st; portrait(cv,null,{staff:k,fem:k==='putzfrau'}); if(false){ const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,90,110); c.translate(45,70); c.scale(3,3); c.fillStyle='#7a8a96'; c.beginPath(); c.ellipse(0,0,10,5,0,0,7); c.fill(); c.fillStyle='#cfd6dc'; c.beginPath(); c.ellipse(0,-2,7,3.5,0,0,7); c.fill(); c.fillStyle='#5f5'; c.beginPath(); c.arc(3,-2.5,1.2,0,7); c.fill(); } });
   m.querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{ hire(b.dataset.hire); staffModal(); }); m.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{ trainStaff(b.dataset.train); staffModal(); }); m.querySelectorAll('[data-fire]').forEach(b=>b.onclick=()=>{ fire(b.dataset.fire); staffModal(); }); }
 function landModal(){ const wd=WD(), W=cur(); const mx=maxLand(wd); const cost=landCost(wd,W.land);
   modal(`<h2>${IC.fence} Grundstück erweitern</h2><p class="sub">${wd.name}: Ausbaustufe ${W.land}/${mx}</p><div class="landbar"><i style="width:${W.land/mx*100}%"></i></div><p>${W.land>=mx?'Mehr Platz gibt’s hier nicht. Das Amt sagt nein.':'Mehr Fläche = mehr Becken, mehr Liegen, mehr Pommes. Der Bauzaun wandert weiter.'}</p>${W.land<mx?`<button class="bigbtn ${S.money<cost?'dis':''}" id="land-go">${IC.coin} Erweitern für ${fmt(cost)}</button>`:''}`);
@@ -110,14 +124,14 @@ function worldsModal(){ const owned=Object.keys(S.worlds).length; const cards=WO
 export function travel(id){ const f=$('#fade'); f.classList.add('on'); setTimeout(()=>{ enterWorld(id); save(); f.classList.remove('on'); G.ui.onTravel&&G.ui.onTravel(id); },350); }
 function bookModal(){ const have=Object.keys(S.collection).length; const cards=GUESTS.map((g,i)=>{ const got=S.collection[g.id]; return `<div class="gcard ${got?'':'unk'}"><canvas width="96" height="112" data-g="${i}"></canvas><b>${got?g.name:'???'}</b><small>${got?g.bonus:'ab Level '+g.lvl}</small>${got?`<p>${g.quote}</p>`:''}</div>`; }).join('');
   const m=modal(`<h2>${IC.book} Besucher-Sammelbuch</h2><p class="sub"><b>${have}/${GUESTS.length}</b> Stammgäste entdeckt. Neue Gäste kommen mit höherem Level, neuen Welten und Attraktionen.</p><div class="ggrid">${cards}</div>`,'wide');
-  m.querySelectorAll('canvas[data-g]').forEach(cv=>{ const g=GUESTS[+cv.dataset.g]; if(S.collection[g.id]) portrait(cv,g,{fem:['oma','influ','nixe','alien'].includes(g.id),id:2}); else { const c=cv.getContext('2d'); portrait(cv,{...g,skin:'#2a3340',suit:'#2a3340',hair:'#2a3340',cap:g.cap?'#2a3340':undefined,gold:false}); } }); }
+  m.querySelectorAll('canvas[data-g]').forEach(cv=>{ const g=GUESTS[+cv.dataset.g]; if(S.collection[g.id]) portrait(cv,g,{fem:FEM_IDS.includes(g.id),id:2}); else portrait(cv,g,{fem:FEM_IDS.includes(g.id),locked:true}); }); }
 function questModal(){ const rows=QUESTS.map((q,i)=>{ const done=i<S.quest, curq=i===S.quest; const v=curq?Math.min(questStat(q),q.goal):done?q.goal:0; return `<div class="qrow ${done?'done':''} ${curq?'cur':''}"><span class="qi">${done?IC.ok:curq?IC.list:IC.lock}</span><div><b>${curq||done?q.text:'???'}</b><div class="qbar"><i style="width:${v/q.goal*100}%"></i></div></div><small>${IC.coin}${fmt(q.money)} · ${q.xp} XP</small></div>`; }).join('');
   modal(`<h2>${IC.list} Aufträge & Meilensteine</h2><p class="sub">${S.quest}/${QUESTS.length} erledigt</p><div class="qlist">${rows}</div>`); }
 function optsModal(){ const o=S.opts; const tg=(k,n,d)=>`<label class="tgl"><input type="checkbox" data-o="${k}" ${o[k]?'checked':''}><span></span><div><b>${n}</b><small>${d}</small></div></label>`;
   const owned=Object.keys(S.worlds).length; const totalB=Object.values(S.worlds).reduce((a,W)=>a+W.b.length,0);
   const m=modal(`<h2>${IC.gear} Optionen</h2><div class="ogrid"><div>
    <h3>Ton</h3>${tg('sfx','Soundeffekte','Platschen, Pfeife, Kasse, Sirene …')}${tg('amb','Atmosphäre','Hallen-Hall, Möwen, Meeresrauschen')}${tg('mus','Musik','Entspannte Lounge-Schleife')}
-   <h3>Darstellung</h3>${tg('fkk','FKK-Modus','Sonnenbader im frechen Bodypaint-/Seestern-Look (Cartoon)')}${tg('hints','Hinweise','Auftrag oben einblenden')}
+   <h3>Darstellung</h3>${tg('fkk','FKK / Oben ohne','Erwachsene Badegäste oben ohne (Retro-Pixel-Look, Aufbau + Turm-Abwehr). Kinder bleiben immer angezogen.')}${tg('hints','Hinweise','Auftrag oben einblenden')}
    <h3>3D-Modus (Rokid Max 2 · Half-SBS)</h3><div class="modes">${['Aus','Sanft','Mittel','Stark'].map((n,i)=>`<button class="sbtn sm mode ${o.sbs===i?'on':''}" data-m="${i}">${n}</button>`).join('')}</div><small class="hint">Gilt für die Turm-Abwehr. Brille auf 3D / Half-SBS stellen.</small>
    ${tg('tilt','Neigungssteuerung','Handy drehen = umschauen (Turm-Abwehr)')}
    </div><div>
