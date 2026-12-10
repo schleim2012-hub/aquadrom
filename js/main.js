@@ -1,0 +1,29 @@
+// Aquadrom – Start
+import { S,load,save,fresh } from './state.js';
+import { G,initGame,tick,render,offline,addXp,enterWorld,fmt,place,upgrade,hire,startEvent,screenOf,fitCam,canPlace,buyLand } from './game.js';
+import { cur } from './state.js';
+import { iso } from './art.js';
+import { initUI,awayModal,toast,closeModal,refresh,travel } from './ui.js';
+import { audioInit,ambience,music,audioOpts,audioSuspend } from './audio.js';
+import { customInit,resumeVideos } from './custom.js';
+import { startTD,tdActive,exitTD,tdTest } from './td3d.js';
+window.__aq={ S:()=>S, G, tdTest, travel, offline, awayModal, enterWorld, addXp, save, fresh, place, upgrade, hire, startEvent, cur, iso, screenOf, fitCam, canPlace, buyLand };
+let running=false, last=performance.now(), loaded=false;
+async function boot(){ loaded=load(); await customInit(); initGame(document.getElementById('game')); initUI(openTD); refresh();
+  const t=document.getElementById('title'); const cont=document.getElementById('t-cont'), neu=document.getElementById('t-new');
+  if(!loaded||!S.played){ cont.classList.add('hidden'); neu.textContent='Bad eröffnen!'; }
+  const go=(isNew)=>{ audioInit(S.opts); audioOpts(S.opts); ambience(S.world); music(S.opts.mus); resumeVideos(); t.classList.add('out'); setTimeout(()=>t.remove(),600);
+    if(isNew&&loaded){ fresh(); enterWorld('hallenbad'); refresh(); }
+    if(!S.played){ S.played=1; save(); setTimeout(()=>toast('Willkommen im Städtischen Hallenbad „Glück Auf“! Klein, angegammelt – aber DEINS.','gold'),700); setTimeout(()=>toast('Tipp: Spanner antippen = rausschmeißen & Kohle kassieren!',''),4200); }
+    else { const sec=(Date.now()-(S.last||Date.now()))/1000; const r=offline(sec); if(r) awayModal(r); }
+    running=true; last=performance.now(); requestAnimationFrame(loop); };
+  cont.onclick=()=>go(false); neu.onclick=()=>{ if(loaded&&S.played&&!neu.dataset.c){ neu.dataset.c=1; neu.textContent='Sicher? Alter Stand wird gelöscht!'; return; } go(true); };
+  G.ui.onTravel=(id)=>ambience(id);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ save(); audioSuspend(true); } else { audioSuspend(false); resumeVideos(); if(running&&!tdActive()){ const sec=(Date.now()-S.last)/1000; if(sec>120){ const r=offline(sec); if(r) awayModal(r); } } } });
+  window.addEventListener('pagehide',()=>save()); window.saveGame=()=>save();
+  window.goBack=()=>{ if(tdActive()){ exitTD(false); return true; } const m=document.getElementById('modal'); if(!m.classList.contains('hidden')){ closeModal(); return true; } if(!document.getElementById('drawer').classList.contains('hidden')){ document.getElementById('dr-close').click(); return true; } if(G.build){ document.getElementById('bb-no').click(); return true; } return false; };
+  document.getElementById('loading').remove(); }
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(0.1,(now-last)/1000); last=now; if(tdActive()) return; tick(dt); render(); }
+function openTD(){ document.getElementById('hud').classList.add('hidden'); document.getElementById('game').classList.add('hidden');
+  startTD({ onExit:(res,again)=>{ if(res){ S.money+=res.money; addXp(res.xp); save(); if(!again) toast('Turm-Abwehr: +'+fmt(res.xp)+' XP, +'+fmt(res.money)+' Kohle','gold'); } if(!again){ document.getElementById('hud').classList.remove('hidden'); document.getElementById('game').classList.remove('hidden'); ambience(null); ambience(S.world); last=performance.now(); refresh(); } } }); }
+boot();
