@@ -3,8 +3,8 @@ import * as THREE from '../lib/three.module.js';
 import { M, T2, tex3, makeChar, pose, boxG, waterFrames, signMesh } from './retro.js';
 import { building, prop, tree } from './models.js';
 import { guestSpec, staffSpec } from './looks.js';
-export function startTitle(canvas,opts={}){ let R; try{ R=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'low-power'}); }catch(e){ return null; }
-  const D=window.devicePixelRatio||1; R.setPixelRatio(Math.max(0.5,Math.min(1,D/2.2))); R.outputColorSpace=THREE.SRGBColorSpace; R.shadowMap.enabled=true; R.shadowMap.type=THREE.BasicShadowMap;
+export function startTitle(canvas,opts={}){ let R; try{ R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}); }catch(e){ return null; }
+  const D=window.devicePixelRatio||1; R.setPixelRatio(Math.min(1.5,D)); R.outputColorSpace=THREE.SRGBColorSpace; R.shadowMap.enabled=true; R.shadowMap.type=THREE.BasicShadowMap;
   const sc=new THREE.Scene(); sc.fog=new THREE.Fog('#f2c8e8',30,70);
   const sky=new THREE.Mesh(new THREE.SphereGeometry(90,16,8),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{},vertexShader:'varying float vy; void main(){ vy=normalize(position).y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',fragmentShader:'varying float vy; void main(){ vec3 a=vec3(0.36,0.62,0.98), b=vec3(1.0,0.78,0.9); float k=clamp(vy*1.8+0.15,0.0,1.0); k=floor(k*12.0)/12.0; gl_FragColor=vec4(mix(b,a,k),1.0); }'})); sc.add(sky);
   sc.add(new THREE.HemisphereLight('#fff4f8','#6a5a78',1.4)); const sun=new THREE.DirectionalLight('#fff0d8',2.2); sun.position.set(-8,14,10); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16}); sc.add(sun);

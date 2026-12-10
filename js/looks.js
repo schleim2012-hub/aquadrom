@@ -19,8 +19,9 @@ export const GUEST_SPEC={
   okto:()=>({ tentacles:true, tentCol:'#ff7a8a', hairStyle:'none', eyes:2, mouth:'o' }),
   glibber:()=>({ slime:true, hairStyle:'none', eyes:1, mouth:'grin' }),
   geist:()=>({ ghost:true, hairStyle:'bald', mustache:'#dfe9ef', whistle:true, shirt:'#d8302f', shirtText:'1987', mouth:'flat', hat:'visor', hatCol:'#d8302f' }),
+  kumpel:()=>({ hairStyle:'messy', hair:'#6a4022', shirt:'#f4f2ee', print:'smiley', trim:'#c8202a', badge:'Kalle', suit:'#c8202a', suit2:'#ffffff', trunks:'board', mouth:'flat', brows:'up' }),
   // ---- neue Monster-Gäste ----
-  daemonin:()=>({ fem:true, hairStyle:'spiky', fire:true, horns:'#2a1a1a', ears:'pointy', mouth:'grin', brows:'angry', lips:'#c0203a', suit:'#d8302f', longPants:'#3f6ab0', denim:true, demonTail:true, eyeCol:'#ffcf3a' }),
+  daemonin:()=>({ fem:true, hairStyle:'spiky', fire:true, horns:'#d8c09a', ears:'pointy', mouth:'grin', brows:'angry', lips:'#c0203a', suit:'#d8302f', longPants:'#3f6ab0', denim:true, demonTail:true, eyeCol:'#ffcf3a' }),
   teufel:()=>({ skin:'#d84a3a', horns:'#2a1a1a', hairStyle:'slick', hair:'#1a0a0a', robe:'#ffffff', demonTail:true, mouth:'fangs', brows:'angry', beard:'#1a0a0a', eyeCol:'#ffcf3a' }),
   zombie:()=>({ skin:'#8fc27a', zombie:true, shirt:'#ffffff', tie:'#2a4a8a', floaties:'#ff7a1a', hairStyle:'short', hair:'#3a3a2a', mouth:'o', eyes:2, eyeCol:'#ffffff' }),
   traumbm:()=>({ eyes:5, skin:'#f6d8e8', shirt:'#ffcce8', shirtText:'BADEAUFSICHT', whistle:true, hairStyle:'none', mouth:'smile', glow:'#ff3fd8', hat:'visor', hatCol:'#b8f0ff' }),

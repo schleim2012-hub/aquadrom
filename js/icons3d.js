@@ -1,0 +1,34 @@
+// Aquadrom 1.2 – eigene, gerenderte 3D-Icons für das HUD
+import * as THREE from '../lib/three.module.js';
+import { SM, loft } from './sculpt.js';
+import { rbox, TX } from './models2.js';
+import * as BK from './bake.js';
+const PI=Math.PI, TAU=PI*2;
+const mk=(g,m,x=0,y=0,z=0)=>{ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); return o; };
+const cyl=(r1,r2,h,m,seg=16)=>{ const g=new THREE.CylinderGeometry(r1,r2,h,seg); return new THREE.Mesh(g,m); };
+const neon=c=>SM(c,{basic:true});
+const sh=(c,o={})=>SM(c,{shiny:70,spec:'#ffffff',...o});
+function gearShape(R,r,n){ const s=new THREE.Shape(); for(let i=0;i<n*2;i++){ const a0=i/(n*2)*TAU, a1=(i+1)/(n*2)*TAU; const rr=i%2?r:R; if(i===0) s.moveTo(Math.cos(a0)*rr,Math.sin(a0)*rr); s.lineTo(Math.cos(a0)*rr,Math.sin(a0)*rr); s.lineTo(Math.cos(a1)*rr,Math.sin(a1)*rr); } const h=new THREE.Path(); h.absarc(0,0,r*0.42,0,TAU,true); s.holes.push(h); return s; }
+const MODELS={
+  build:()=>{ const g=new THREE.Group(); for(let i=0;i<3;i++){ const b=mk(rbox(0.36,0.17,0.2,0.05),SM(TX.plaster(['#ff9ad5','#59ffe9','#ffd23f'][i])),-0.12+(i===2?0.18:0)+(i===1?0.36:0),i===2?0.19:0,0.1); g.add(b); }
+    const h=new THREE.Group(); h.add(mk(new THREE.CylinderGeometry(0.035,0.04,0.75,10),SM(TX.wood('#c99359')),0,0.37,0)); const hd=mk(rbox(0.36,0.14,0.14,0.04),sh('#c8d4dc'),0,0.72,0); h.add(hd); h.add(mk(new THREE.BoxGeometry(0.36,0.02,0.15),neon('#ff3fd8'),0,0.79,0)); h.rotation.z=-0.65; h.position.set(0.25,0.15,0.35); g.add(h); return g; },
+  whistle:()=>{ const g=new THREE.Group(); const b=mk(new THREE.CapsuleGeometry(0.2,0.3,6,16),sh('#ffd23f',{emissive:'#3a2800'}),0,0.3,0); b.rotation.z=PI/2; g.add(b); const m=mk(rbox(0.3,0.16,0.18,0.05),sh('#ffd23f',{emissive:'#3a2800'}),0.32,0.36,0); g.add(m); const hole=mk(new THREE.BoxGeometry(0.08,0.04,0.2),SM('#1a1622'),0.12,0.5,0); g.add(hole);
+    g.add(mk(new THREE.TorusGeometry(0.1,0.025,8,16),sh('#c8d4dc'),-0.36,0.38,0)); const c=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.44,0.38,0],[-0.6,0.15,0.1],[-0.4,-0.05,0.2],[0.1,-0.05,0.25]].map(p=>new THREE.Vector3(...p))),20,0.025,6),sh('#ff3f6a')); g.add(c); return g; },
+  photo:()=>{ const g=new THREE.Group(); g.add(mk(rbox(0.8,0.5,0.34,0.1),sh('#ff6fb0'),0,0,0)); g.add(mk(rbox(0.26,0.1,0.2,0.04),sh('#1a1622'),-0.2,0.5,0)); const l=cyl(0.17,0.19,0.22,sh('#c8d4dc'),24); l.rotation.x=PI/2; l.position.set(0.03,0.26,0.25); g.add(l); const gl=mk(new THREE.CircleGeometry(0.13,24),SM(TX.glass('#59c8ff'),{shiny:100,spec:'#ffffff'}),0.03,0.26,0.365); g.add(gl); g.add(mk(new THREE.SphereGeometry(0.035,8,6),neon('#ffffff'),0.07,0.3,0.37));
+    g.add(mk(new THREE.BoxGeometry(0.14,0.08,0.02),neon('#fff6c0'),0.28,0.42,0.18)); return g; },
+  fence:()=>{ const g=new THREE.Group(); const m=SM(TX.plaster('#9fe8d8')); for(let i=0;i<4;i++){ const x=-0.45+i*0.3; g.add(mk(rbox(0.16,0.62,0.06,0.03),m,x,0,0)); const t=mk(new THREE.ConeGeometry(0.11,0.16,4),m,x,0.72,0); t.rotation.y=PI/4; g.add(t); } for(const y of [0.18,0.46]) g.add(mk(rbox(1.1,0.07,0.05,0.02),SM(TX.plaster('#ff9ad5')),-0.0,y,0.06)); g.add(mk(new THREE.BoxGeometry(1.1,0.02,0.02),neon('#59ffe9'),0,0.54,0.1)); return g; },
+  globe:()=>{ const g=new THREE.Group(); const s=mk(new THREE.SphereGeometry(0.42,32,20),SM(TX.sky('dream'),{shiny:60}),0,0.45,0); g.add(s); const r=mk(new THREE.TorusGeometry(0.62,0.05,8,40),sh('#ffd23f',{emissive:'#3a2800'}),0,0.45,0); r.rotation.x=1.25; r.rotation.y=0.3; g.add(r); const r2=mk(new THREE.TorusGeometry(0.62,0.012,6,40),neon('#59ffe9'),0,0.45,0); r2.rotation.copy(r.rotation); r2.scale.setScalar(1.08); g.add(r2); return g; },
+  book:()=>{ const g=new THREE.Group(); const cv=sh('#8a3bff'); g.add(mk(rbox(0.66,0.06,0.86,0.04),cv,0,0,0)); g.add(mk(rbox(0.62,0.16,0.8,0.02),SM('#fff4e0'),0.02,0.06,0)); g.add(mk(rbox(0.66,0.06,0.86,0.04),cv,0,0.23,0)); g.add(mk(new THREE.BoxGeometry(0.08,0.36,0.88),cv,-0.33,0.14,0));
+    const e=mk(new THREE.SphereGeometry(0.17,20,14),SM(TX.eye(),{shiny:80,spec:'#ffffff'}),0.02,0.33,0); e.rotation.set(0,-PI/2,-PI/2+0.2); e.scale.y=0.5; g.add(e); g.add(mk(new THREE.TorusGeometry(0.2,0.02,6,24),neon('#59ffe9'),0.02,0.33,0)).rotation.x=PI/2; return g; },
+  list:()=>{ const g=new THREE.Group(); g.add(mk(rbox(0.66,0.06,0.86,0.06),SM(TX.wood('#c99359')),0,0,0)); g.add(mk(new THREE.BoxGeometry(0.56,0.01,0.72),SM('#ffffff'),0,0.085,0.04)); g.add(mk(rbox(0.3,0.1,0.12,0.04),sh('#c8d4dc'),0,0.08,-0.4));
+    for(let i=0;i<3;i++){ g.add(mk(new THREE.BoxGeometry(0.3,0.02,0.04),SM('#2a1c40'),0.06,0.1,-0.18+i*0.2)); const ck=new THREE.Group(); ck.add(mk(new THREE.BoxGeometry(0.06,0.04,0.025),neon(i<2?'#3fe07a':'#ff3f6a'),-0.02,0,0.0)); ck.add(mk(new THREE.BoxGeometry(0.12,0.04,0.025),neon(i<2?'#3fe07a':'#ff3f6a'),0.04,0,-0.04)); ck.children[0].rotation.y=-0.8; ck.children[1].rotation.y=0.8; ck.position.set(-0.18,0.11,-0.18+i*0.2); g.add(ck); } return g; },
+  gear:()=>{ const g=new THREE.Group(); const geo=new THREE.ExtrudeGeometry(gearShape(0.46,0.36,10),{depth:0.14,bevelEnabled:true,bevelSize:0.02,bevelThickness:0.02,bevelSegments:2}); const m=mk(geo,sh('#c8d4dc'),0,0.45,0); g.add(m); const hub=cyl(0.12,0.12,0.2,sh('#ff3fd8'),20); hub.rotation.x=PI/2; hub.position.set(0,0.45,0.08); g.add(hub); g.add(mk(new THREE.TorusGeometry(0.3,0.012,6,40),neon('#59ffe9'),0,0.45,0.17)); g.rotation.y=-0.5; return g; },
+  vr:()=>{ const g=new THREE.Group(); const b=mk(rbox(0.9,0.36,0.3,0.14),sh('#2a1c40'),0,0.3,0); g.add(b); for(const x of [-0.22,0.22]){ const l=cyl(0.13,0.13,0.06,24); l.material=SM(TX.glass('#59ffe9'),{shiny:100,spec:'#ffffff',emissive:'#0a5a58'}); l.rotation.x=PI/2; l.position.set(x,0.48,0.33); g.add(l); g.add(mk(new THREE.TorusGeometry(0.13,0.02,8,20),neon('#ff3fd8'),x,0.48,0.36)); }
+    const st=mk(new THREE.TorusGeometry(0.48,0.04,8,30,PI),sh('#ff3fd8'),0,0.48,-0.05); st.rotation.x=-PI/2+0.2; g.add(st); const tw=new THREE.Group(); tw.add(cyl(0.08,0.11,0.4,sh('#ffd23f',{emissive:'#3a2800'}),12)); const top=mk(new THREE.ConeGeometry(0.13,0.18,12),sh('#ff3f6a'),0,0.29,0); tw.add(top); tw.position.set(0.48,0.95,0.0); g.add(tw); return g; },
+};
+const cache={};
+export function icon3d(name){ if(cache[name]) return cache[name]; const f=MODELS[name]; if(!f) return null; BK.newFrame(3000); const sp=BK.objSprite('icon|'+name,f,2.0,{shadow:false,ss:2}); BK.newFrame(5); if(!sp) return null;
+  const S=128, c=document.createElement('canvas'); c.width=S; c.height=S; const x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; const k=Math.min((S-14)/sp.w,(S-14)/sp.h); const w=sp.w*k,h=sp.h*k;
+  x.save(); x.shadowColor='rgba(18,12,30,0.95)'; x.shadowBlur=0; for(const [dx,dy] of [[-3,0],[3,0],[0,-3],[0,3],[-2,-2],[2,2],[2,-2],[-2,2]]){ x.shadowOffsetX=dx; x.shadowOffsetY=dy; x.drawImage(sp.cv,(S-w)/2,(S-h)/2,w,h); } x.restore(); x.drawImage(sp.cv,(S-w)/2,(S-h)/2,w,h);
+  return cache[name]=c.toDataURL('image/png'); }
+export const ICON3D_NAMES=Object.keys(MODELS);
