@@ -23,11 +23,17 @@ export function fresh(){ S={ v:1, money:400, xp:0, level:1, rep:50, world:'halle
   stats:{visitors:0,kicks:0,cleans:0,upgrades:0,staff:0,tdRuns:0,tdBest:0,kioskMoney:0,helps:0,earned:0},
   quest:0, collection:{}, mapV:13, td:{ w:{pistole:1,schlauch:0,megafon:0,oel:0}, auto:[0,0,0,0,0,0], hp:0 },
   opts:{ sfx:true, amb:true, mus:true, fkk:false, sbs:0, tilt:false, debug:false, hints:true },
-  last:Date.now(), uidNext:uid, tut:0, played:0 }; return S; }
+  last:Date.now(), uidNext:uid, tut:0, played:0, bxp:150, bxpStarter:true, day:newDay() }; return S; }
+export function today(d=new Date()){ const z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+export function newDay(){ return { date:today(), visitors:0, income:0, kicks:0, cleans:0, dirtSum:0, dirtN:0, moodSum:0, moodN:0, repStart:S?S.rep:50, built:0 }; }
 export function load(){ try{ const j=localStorage.getItem(SAVE_KEY); if(j){ S=JSON.parse(j); uid=S.uidNext||1000; migrate(); return true; } }catch(e){} fresh(); return false; }
 function migrate(){ const F=fresh.bind(null); const def={ stats:{}, td:{w:{pistole:1,schlauch:0,megafon:0,oel:0},auto:[0,0,0,0,0,0],hp:0}, opts:{sfx:true,amb:true,mus:true,fkk:false,sbs:0,tilt:false,debug:false,hints:true}, collection:{} };
   for(const k in def){ if(!S[k]) S[k]=def[k]; else if(typeof def[k]==='object') for(const kk in def[k]) if(S[k][kk]===undefined) S[k][kk]=def[k][kk]; }
   if((S.mapV||0)<13){ const OLD={hallenbad:[3,2],freibad:[4,3],strand:[4,2],alien:[4,2],liminal:[2,2]}; for(const id in S.worlds){ const W=S.worlds[id], wd=worldDef(id); if(!wd||!OLD[id]) continue; const dx=wd.start[0]-OLD[id][0], dy=wd.start[1]-OLD[id][1]; for(const b of W.b){ b.x+=dx; b.y+=dy; } for(const d of (W.dirt||[])){ d.x+=dx; d.y+=dy; } } S.mapV=13; }
+  // 1.4: Drehung, Baustellen, Tages-XP
+  for(const id in S.worlds){ for(const b of S.worlds[id].b){ if(b.rot===undefined) b.rot=0; } }
+  if(S.bxp===undefined){ S.bxp=150; S.bxpStarter=true; }
+  if(!S.day) S.day=newDay();
   for(const id in S.worlds){ const W=S.worlds[id]; for(const k in STAFF){ if(W.staff[k]===undefined) W.staff[k]=0; if(!W.staffLvl[k]) W.staffLvl[k]=1; } W.dirt=W.dirt||[]; } }
 export function save(){ if(!S) return; S.last=Date.now(); S.uidNext=uid; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(S)); }catch(e){} }
 export function reset(){ localStorage.removeItem(SAVE_KEY); fresh(); }
