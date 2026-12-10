@@ -1,17 +1,18 @@
 // Aquadrom – Start
 import { S,load,save,fresh } from './state.js';
-import { G,initGame,tick,render,offline,addXp,enterWorld,fmt,place,upgrade,hire,startEvent,screenOf,fitCam,canPlace,buyLand } from './game.js';
+import { G,initGame,tick,render,offline,addXp,enterWorld,fmt,place,upgrade,hire,startEvent,screenOf,fitCam,canPlace,buyLand,spawnVisitor,land } from './game.js';
 import { cur, newWorld } from './state.js';
-import { startTitle } from './title3d.js';
+import { startTitle2D } from './title2d.js';
+import * as SP from './sprites.js';
 import { iso } from './art.js';
 import { initUI,awayModal,toast,closeModal,refresh,travel } from './ui.js';
 import { audioInit,ambience,music,audioOpts,audioSuspend } from './audio.js';
 import { customInit,resumeVideos } from './custom.js';
 import { startTD,tdActive,exitTD,tdTest } from './td3d.js';
-window.__aq={ S:()=>S, G, newWorld, tdTest, travel, offline, awayModal, enterWorld, addXp, save, fresh, place, upgrade, hire, startEvent, cur, iso, screenOf, fitCam, canPlace, buyLand };
+window.__aq={ S:()=>S, G, newWorld, tdTest, travel, offline, awayModal, enterWorld, addXp, save, fresh, place, upgrade, hire, startEvent, cur, iso, screenOf, fitCam, canPlace, buyLand, spawnVisitor, land };
 let running=false, last=performance.now(), loaded=false;
-async function boot(){ loaded=load(); await customInit(); initGame(document.getElementById('game')); initUI(openTD); refresh();
-  try{ const tc=document.getElementById('t-3d'); if(tc){ const r=startTitle(tc,{fkk:S.opts&&S.opts.fkk}); if(!r) tc.remove(); else document.getElementById('title').classList.add('has3d'); } }catch(e){ console.warn(e); }
+async function boot(){ loaded=load(); await SP.preload(); await customInit(); initGame(document.getElementById('game')); initUI(openTD); refresh();
+  try{ const tc=document.getElementById('t-3d'); if(tc){ const r=startTitle2D(tc); if(!r) tc.remove(); else document.getElementById('title').classList.add('has3d'); } }catch(e){ console.warn(e); }
   const t=document.getElementById('title'); const cont=document.getElementById('t-cont'), neu=document.getElementById('t-new');
   if(!loaded||!S.played){ cont.classList.add('hidden'); neu.textContent='Bad eröffnen!'; }
   const go=(isNew)=>{ audioInit(S.opts); audioOpts(S.opts); ambience(S.world); music(S.opts.mus); resumeVideos(); t.classList.add('out'); setTimeout(()=>t.remove(),600);

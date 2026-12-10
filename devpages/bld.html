@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#334}canvas{display:block}</style></head><body><canvas id="c" width="1600" height="900"></canvas>
+<script type="module">
+import * as THREE from '../www/lib/three.module.js';
+import { building, prop } from '../www/js/models.js';
+const q=new URLSearchParams(location.search); const types=(q.get('t')||'kasse,kiosk,umkleide').split(','); const world=q.get('w')||'hallenbad';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true}); R.setSize(1600,900,false); R.outputColorSpace=THREE.SRGBColorSpace; R.shadowMap.enabled=true;
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#556677'); sc.add(new THREE.HemisphereLight(0xdfefff,0x6a5a48,1.25)); const sun=new THREE.DirectionalLight(0xfff2d8,2.1); sun.position.set(-2.2,5,1.6); sun.castShadow=true; sc.add(sun); const rim=new THREE.DirectionalLight(0xbfe6ff,1.1); rim.position.set(-4,3,-5); sc.add(rim); const fill=new THREE.DirectionalLight(0x9fc8ff,0.55); fill.position.set(3,2,4); sc.add(fill);
+let x=0; for(const t of types){ for(let L=1;L<=3;L++){ let g; if(t.startsWith('wall')||t.startsWith('relic')||t.startsWith('corner')) g=prop(t.replace('#',String(L-1))); else g=building(t,L,2,2,world); g.position.set(x,0,(L-2)*3.2); sc.add(g); } x+=3.2; }
+const d=new THREE.Vector3(Math.cos(Math.PI/6)*Math.SQRT1_2,Math.sin(Math.PI/6),Math.cos(Math.PI/6)*Math.SQRT1_2); const cam=new THREE.OrthographicCamera(-8,8,4.5,-4.5,-50,50); const c=new THREE.Vector3((x-3.2)/2+1,0.8,1); cam.position.copy(c.clone().add(d.multiplyScalar(20))); cam.lookAt(c); const z=+(q.get('z')||1); cam.zoom=z; cam.updateProjectionMatrix(); R.render(sc,cam); window.done=true;
+</script></body></html>

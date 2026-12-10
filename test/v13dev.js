@@ -1,0 +1,22 @@
+const {open,shot}=require('./lib.js');
+// Nahaufnahme: Gebäude + Figuren an festen Plätzen
+(async()=>{ const {b,p,errs}=await open(); await p.tap('#t-new'); await p.waitForTimeout(800);
+ const name=process.argv[2]||'dev/c1'; const world=process.argv[3]||'hallenbad'; const fkk=process.argv[4]==='fkk';
+ await p.evaluate(([w,f])=>{ const A=__aq,S=A.S(); S.money=9e6; A.addXp(90000); S.opts.fkk=f; if(!S.worlds[w]) S.worlds[w]=A.newWorld(w); A.enterWorld(w); },[world,fkk]);
+ await p.waitForTimeout(500);
+ const info=await p.evaluate(()=>{ const A=__aq,W=A.cur(); const L=A.G.land?null:null; const st=A.WD?null:null;
+  const [x0,y0]=[W.b[0].x-2,W.b[0].y-17]; const out=[];
+  const pl=(t,x,y,l)=>{ const r=A.place(t,x0+x,y0+y); if(r){ r.lvl=l||1; out.push(t); } else out.push('X'+t+'@'+(x0+x)+','+(y0+y)+':'+A.canPlace(t,x0+x,y0+y)); return r; };
+  pl('sauna',2,2,2); pl('kiosk',5,2,2); pl('whirl',8,2,3); pl('eiswasser',11,2,1); pl('dusche',12,2,1); pl('wc',13,2,1);
+  pl('liege',2,6,1); pl('liege',3,6,2); pl('liege',4,6,3); pl('schirm',5,6,1); pl('pflanze',6,6,2); pl('eis',7,6,1); pl('turm',8,6,1); pl('bank',9,6,1);
+  pl('becken',2,9,2); pl('rutsche',8,9,2); pl('sprung',11,9,2); pl('umkleide',14,6,1); pl('dampf',14,9,1); pl('ruhe',14,12,1);
+  ['bademeister','putzfrau','hausmeister','roboter'].forEach(k=>A.hire(k)); for(let i=0;i<14;i++) A.spawnVisitor&&A.spawnVisitor(true);
+  return out.join(' '); });
+ console.log(info); await p.waitForTimeout(3000);
+ await p.evaluate(()=>{ const A=__aq,G=A.G,W=A.cur(); const vs=G.vis.filter(v=>!v.hide&&v.stage==='play'); let i=0; const set=(v,b,st,dx,dy)=>{ if(!v||!b) return; v.state=st; v.bref=b; v.target=b.id; v.timer=0; v.dur=999; v.gx=b.x+(dx||0.5); v.gy=b.y+(dy||0.5); v.hide=false; b.users=(b.users||0)+1; };
+  W.b.filter(b=>b.type==='liege').forEach(b=>set(vs[i++],b,'lie')); W.b.filter(b=>b.type==='bank').forEach(b=>set(vs[i++],b,'sit')); const wh=W.b.find(b=>b.type==='whirl'); set(vs[i++],wh,'tub'); set(vs[i++],wh,'tub'); set(vs[i++],W.b.find(b=>b.type==='eiswasser'),'tub'); G.spannerT=0; });
+ await p.waitForTimeout(3000);
+ await p.evaluate(()=>{ const A=__aq; A.fitCam(); }); await p.waitForTimeout(800); await shot(p,name+'_a');
+ await p.evaluate(()=>{ const A=__aq,G=A.G,W=A.cur(); const s=W.b.find(b=>b.type==='liege'); const q=A.iso(s.x+3,s.y-1); G.cam.z=2.6; G.cam.x=q.x; G.cam.y=q.y; G.floorDirty=true; }); await p.waitForTimeout(1500); await shot(p,name+'_b');
+ await p.evaluate(()=>{ const A=__aq,G=A.G,W=A.cur(); const s=W.b.find(b=>b.type==='becken'); const q=A.iso(s.x+4,s.y+1); G.cam.z=2.2; G.cam.x=q.x; G.cam.y=q.y; }); await p.waitForTimeout(1500); await shot(p,name+'_c');
+ console.log('errs',JSON.stringify(errs)); await b.close(); })();

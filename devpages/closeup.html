@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style></head><body><canvas id="c" width="1600" height="900"></canvas>
+<script type="module">
+import * as THREE from '../www/js/../lib/three.module.js';
+import { makeChar, pose } from '../www/js/sculpt.js';
+import { guestSpec, staffSpec, SPANNER_SPEC } from '../www/js/looks.js';
+const q=new URLSearchParams(location.search); const fkk=q.get('fkk')==='1';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true}); R.setSize(1600,900,false); R.outputColorSpace=THREE.SRGBColorSpace; R.shadowMap.enabled=true;
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#3a4a5a');
+sc.add(new THREE.HemisphereLight(0xdfefff,0x6a5a48,1.3)); const sun=new THREE.DirectionalLight(0xfff2d8,2.2); sun.position.set(2,5,4); sun.castShadow=true; sc.add(sun); const rim=new THREE.DirectionalLight(0x9fd8ff,1.4); rim.position.set(-3,3,-4); sc.add(rim);
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshLambertMaterial({color:'#6a5a48'})); gr.rotation.x=-Math.PI/2; gr.receiveShadow=true; sc.add(gr);
+const ids=(q.get('ids')||'daemonin,kumpel,zombie,teufel,spanner').split(',');
+ids.forEach((id,i)=>{ for(const v of [0,1]){ let s; if(id==='spanner') s=SPANNER_SPEC(false); else if(id.startsWith('staff:')) s=staffSpec(id.slice(6)); else s=guestSpec({id},id==='daemonin'||id==='wolkenfee'||q.get('fem')===id,fkk);
+  const c=makeChar(s); pose(c,q.get('pose')||(id==='daemonin'&&v?'cross':'stand'),0.6); c.position.set((i-(ids.length-1)/2)*1.05+(v?0.42:-0.0),0,v?-0.9:0.3); c.rotation.y=v?-0.6:0.15; sc.add(c); } });
+const cam=new THREE.PerspectiveCamera(26,16/9,0.1,50); const zm=q.get('zoom'); if(zm){ const zx=(+zm-(ids.length-1)/2)*1.05; cam.position.set(zx,1.7,1.6); cam.lookAt(zx,1.55,0); } else { cam.position.set(0,1.45,6.2); cam.lookAt(0,1.05,0); } R.render(sc,cam); if(q.get('tex')){ const c=makeChar(guestSpec({id:q.get('tex')},q.get('tex')==='daemonin',fkk)); const P=c.userData.parts; const im=[P.headMesh.material.map.image,P.torsoMesh.material.map.image]; document.body.innerHTML=''; document.body.style.background='#888'; for(const i of im){ i.style.width=(i.width*1.5)+'px'; i.style.margin='4px'; document.body.appendChild(i); } } window.done=true;
+</script></body></html>
