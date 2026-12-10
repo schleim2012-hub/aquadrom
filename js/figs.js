@@ -1,12 +1,12 @@
 // Aquadrom 1.1 – Figuren als gebackene Low-Poly-Sprites
 import * as BK from './bake.js';
 import { guestSpec, staffSpec, SPANNER_SPEC } from './looks.js';
-import { person as person2d, ellipse, bubble, iso } from './art.js';
+import { ellipse, bubble, iso } from './art.js';
 const U=39.19;
 export function specOf(p){ if(p.staff) return staffSpec(p.staff,p.look); return guestSpec(p.look,p.fem,p.fkk); }
 export function person3d(c,x,y,p,t){ const pose=p.pose||(p.state==='walk'?'walk':'stand'); let fr=0; if(pose==='walk') fr=((Math.floor((p.phase||0)*9/(Math.PI/2))%4)+4)%4; else if(pose==='stand') fr=(Math.floor(t*0.8+(p.id||0))%2)*0; else if(pose==='swim') fr=Math.floor((p.phase||0)*3)%4;
   const s=BK.charSprite(specOf(p),pose,fr,p.back?'b':'f');
-  if(!s){ if(pose==='walk'||pose==='stand') person2d(c,x,y,p,t); return; } BK.draw(c,s,x,y,p.dir<0,p.scale||1); }
+  if(!s) return false; BK.draw(c,s,x,y,p.dir<0,p.scale||1); return true; }
 export function swimmer3d(c,v,t){ const s0=iso(v.gx,v.gy); const x=s0.x, y=s0.y+5; const s=BK.charSprite(specOf(v),'swim',Math.floor((v.phase||0)*3)%4,v.back?'b':'f');
   c.strokeStyle='rgba(255,255,255,0.65)'; c.lineWidth=1; c.beginPath(); c.ellipse(x,y+1,9+Math.sin(t*3+v.id)*1.2,3.6,0,0,7); c.stroke();
   if(!s) return false; const sink=(v.look&&v.look.kid)?19:29; BK.draw(c,s,x,y+sink,v.dir<0,1,0.35); c.save(); c.beginPath(); c.rect(x-44,y-90,88,90); c.clip(); BK.draw(c,s,x,y+sink,v.dir<0); c.restore();
