@@ -120,7 +120,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 /* Turm-Abwehr */
 #td{position:fixed;inset:0;z-index:50;background:#000;touch-action:none}
-#td-gl,#td-hud{position:absolute;inset:0;width:100%;height:100%}#td-hud{pointer-events:none}
+#td-gl,#td-hud{position:absolute;inset:0;width:100%;height:100%}#td-gl{image-rendering:pixelated}#td-hud{pointer-events:none}
 #td-fade{position:absolute;inset:0;background:#e6fbff;opacity:0;pointer-events:none}
 #td-ui{position:absolute;inset:0;pointer-events:none}#td-ui>*{pointer-events:auto}
 #td.sbs #td-ui{display:none}
@@ -141,3 +141,46 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .autos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.autos .sbtn{font-size:10.5px}
 .res{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.res div{background:rgba(255,255,255,.08);border-radius:12px;padding:6px 12px;min-width:90px}.res b{font:22px 'Lilita';display:block;color:#ffd23f}.res small{font-size:10.5px;font-weight:800;opacity:.85}
 .tdpanel .row{justify-content:center}
+#game{image-rendering:pixelated;image-rendering:crisp-edges}
+/* ===================== 1.1 RETRO-COMIC / PS2-LOOK ===================== */
+:root{--ink:#120c1e;--ink2:#2a1c40;--hi:rgba(255,255,255,.38);--lo:rgba(0,0,0,.38)}
+#t-3d{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#title.has3d img{display:none}
+#title.has3d .t-shade{background:linear-gradient(0deg,rgba(18,12,30,.75),rgba(18,12,30,0) 38%)}
+.t-logo{position:absolute;left:0;right:0;top:3vh;text-align:center;pointer-events:none}
+.t-logo b{display:inline-block;font:clamp(44px,11vh,96px)/1 'Lilita';letter-spacing:2px;color:#ffd23f;transform:rotate(-3deg);
+  text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),4px 4px 0 var(--ink),-4px 4px 0 var(--ink),4px -4px 0 var(--ink),-4px -4px 0 var(--ink),0 10px 0 #b5412f,4px 10px 0 var(--ink),-4px 10px 0 var(--ink),0 14px 0 var(--ink)}
+.t-logo b i{font-style:normal;color:#59ffe9}
+.t-logo small{display:block;margin-top:14px;font:clamp(14px,3.4vh,22px) 'Lilita';color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+/* Rahmen: dicke dunkle Konturen, harte Schatten, Bevel-Highlights */
+.pill,.ibtn,#quest-chip,.toast,#sel-panel,#build-bar,.mbox,.card,.srow,.gcard,.tab,#event-banner{border:3px solid var(--ink)!important;box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 4px 0 var(--ink)!important}
+.pill{background:linear-gradient(#2f62e0,#1c3696)!important;border-radius:8px!important}
+.pill.money{background:linear-gradient(#3a2a8a,#22165a)!important}
+.pill b,.ibtn small,.mbtn,.tab,#quest-chip,.toast,.card b{text-shadow:2px 2px 0 var(--ink)}
+.ibtn{background:linear-gradient(#8a4ae8,#5a22b0)!important;border-radius:8px!important}
+.ibtn:active,.mbtn:active,.card:active,.abtn:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 var(--hi),0 1px 0 var(--ink)!important}
+.mbtn,.bigbtn,.abtn,.cbtn,#b-td,.close{border:3px solid var(--ink)!important;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);border-radius:0!important;box-shadow:inset 0 3px 0 var(--hi),inset 0 -5px 0 var(--lo)!important}
+.mbtn{background:linear-gradient(#36a0ff 0,#1f5fd8 55%,#1a40a8 100%)!important}
+#b-build{background:linear-gradient(#ffd84a,#ff8a1f)!important;color:#3a1800!important;text-shadow:1px 1px 0 rgba(255,255,255,.5)!important}
+#b-td{background:linear-gradient(135deg,#ff3fd8,#7a2be2 55%,#2a1a5a)!important;box-shadow:inset 0 3px 0 var(--hi),inset 0 -5px 0 var(--lo),0 0 0 2px #59ffe9!important}
+.bigbtn{background:linear-gradient(#ffe066,#ff9f1a 60%,#e8700a)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.6),inset 0 -6px 0 rgba(120,40,0,.45)!important}
+.bigbtn.alt{background:linear-gradient(#7ff0ff,#1fa8e8 60%,#1a6ad0)!important}
+.abtn{background:linear-gradient(#5a6aa8,#2e3a7a)!important}
+.cbtn{box-shadow:inset 0 3px 0 var(--hi),inset 0 -5px 0 var(--lo)!important}
+.close{background:linear-gradient(#ff5a4a,#c01818)!important}
+#sel-panel,.mbox{background:linear-gradient(#24308a,#141a4a)!important;border-radius:10px!important}
+.mbox{background-image:linear-gradient(#24308a,#141a4a),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)!important}
+#drawer{border-top:4px solid var(--ink)!important;background:linear-gradient(#24308a,#141a4a)!important;box-shadow:inset 0 3px 0 var(--hi),0 -4px 0 var(--ink)!important}
+.card{background:linear-gradient(#3a5ae8,#22348a)!important;border-radius:8px!important}
+.card canvas,.srow canvas,.gcard canvas,#sel-panel canvas{image-rendering:pixelated}
+.tab{background:linear-gradient(#3a3a7a,#22224a)!important;border-radius:6px!important}
+.tab.on,.tab.active{background:linear-gradient(#ffd84a,#ff8a1f)!important;color:#3a1800!important;text-shadow:none!important}
+#quest-chip{background:linear-gradient(#2a1c40,#120c1e)!important;border-color:#ffd23f!important;border-radius:6px!important}
+.toast{background:linear-gradient(#2a1c40,#120c1e)!important;border-radius:6px!important}
+.toast.good{border-color:#50ff8c!important}
+.srow,.gcard{background:linear-gradient(#2f3fa0,#1c2468)!important;border-radius:8px!important}
+.gcard canvas{border:2px solid var(--ink)}
+#m-body h2{text-shadow:3px 3px 0 var(--ink)}
+.ic{filter:drop-shadow(1.5px 1.5px 0 var(--ink))}
+#event-banner{background:linear-gradient(90deg,#d8302f,#ff7a2b)!important;border-radius:8px!important}
+#event-banner .evp{width:40px;height:48px;image-rendering:pixelated;border:2px solid var(--ink);flex:none}
