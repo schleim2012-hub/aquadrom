@@ -90,6 +90,7 @@ export const GUESTS = [
   { id:'geist', name:'Der Bademeister von 1987', lvl:22, bonus:'Liminal: findet jeden Spanner', quote:'„Ich mach hier nur noch meine Runde … seit 1987.“', skin:'#dfe9ef', suit:'#d8302f', hair:'#dfe9ef', ghost:true },
   { id:'zombie', name:'Büro-Zombie Bernd', lvl:3, bonus:'bleibt ewig, zahlt Tagesticket', quote:'„Mittagspause. Seit 2009. Hab Schwimmflügel, alles gut.“', skin:'#8fc27a', suit:'#2a4a8a', hair:'#3a3a2a' },
   { id:'daemonin', name:'Feuerhaar-Dämonin Infernia', lvl:4, bonus:'heizt die Sauna gratis vor', quote:'„Heiß? Schätzchen, ICH bin der Aufguss.“', skin:'#f3c4a0', suit:'#d8302f', hair:'#ff5a14' },
+  { id:'kumpel', name:'Smiley-Kalle', lvl:2, bonus:'beruhigt nervöse Monster (Hand an die Wange)', quote:'„Ganz ruhig, Leute. Ich hab nur ein Smiley-Shirt und ein Namensschild.“', skin:'#f1c7a5', suit:'#c8202a', hair:'#6a4022' },
   { id:'teufel', name:'Sauna-Teufel Luzi', lvl:5, bonus:'+Geld in der Sauna, kennt alle Aufgüsse', quote:'„Ich komm aus der Hölle. Eure Sauna ist mir zu kalt.“', skin:'#d84a3a', suit:'#ffffff', hair:'#1a0a0a', towel:true },
   { id:'zauberer', name:'Sauna-Magier Merlinski', lvl:10, bonus:'verzaubert Aufgüsse (+Laune)', quote:'„Abrakadabra – Eukalyptus!“', skin:'#f4b49a', suit:'#3a2a8a', hair:'#f2f2f2' },
   { id:'cyborg', name:'Cyborg-Rentner Horst 2.0', lvl:13, bonus:'zieht Bahnen mit Turbo', quote:'„Meine Hüfte hat jetzt Bluetooth.“', skin:'#eec3a4', suit:'#1f4f2f', hair:'#cfcfcf' },

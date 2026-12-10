@@ -1,7 +1,9 @@
 // Aquadrom 1.1 – Low-Poly-Gebäude & Requisiten (Kachel-Einheiten: x→X, y→Z, Höhe→Y; 1 Einheit ≈ 39 px)
 import * as THREE from '../lib/three.module.js';
-import { M, T2, boxG, mesh, taper, signMesh, makeChar, pose, cvTex, rgb, hx } from './retro.js';
+import { M as M0, T2, boxG, mesh, taper, signMesh, makeChar, pose, cvTex, rgb, hx } from './retro.js';
+import { building2, ps2tree, wallPiece, cornerPiece, relic } from './models2.js';
 
+const M=(a,o={})=>M0(a,{flatShading:false,...o});
 let MAT=null; export function mats(){ if(MAT) return MAT; MAT={
   wood:M(T2.planks('#b5824e')), dwood:M(T2.planks('#7a5232')), lwood:M(T2.planks('#d9b07a')), tileW:M(T2.tiles('#eef4f4','#dbe7ea','#a9bcc2',2)), tileB:M(T2.tiles('#4fb0d8','#3f9ac4','#2a6f90',2)),
   tileY:M(T2.tiles('#ffd36b','#f5c24a','#c99a2a',2)), tileG:M(T2.tiles('#5fd1a0','#4ab88a','#2a7a5a',2)), conc:M(T2.concrete('#b9b4aa')), dconc:M(T2.concrete('#7d7a74')), metal:M(T2.metal('#aeb7c0')), dmetal:M(T2.metal('#5a6470')),
@@ -22,12 +24,13 @@ function gable(g,x,z,y,w,d,h,m,ax=true){ const sh=new THREE.Shape(); const L=ax?
 // Schild auf Südseite (+Z, Text entlang +X) oder Ostseite (+X, Text entlang -Z)
 function sign(g,text,x,z,y,width,face='z',bg='#1f4f8f',fg='#fff',o={}){ const s=signMesh(text,width,bg,fg,o); if(face==='x'){ s.rotation.y=Math.PI/2; s.position.set(x+0.01,y,z); } else s.position.set(x,y,z+0.01); g.add(s); return s; }
 function fig(spec,p='stand',ph=0){ const c=makeChar(spec); pose(c,p,ph); const o=new THREE.Group(); o.add(c); o.scale.setScalar(0.54); return o; }
-export function tree(g,x,z,s=1,kind='laub'){ const m=mats(); if(kind==='palme'){ let px=x,py=0; for(let i=0;i<5;i++){ C(g,px,z,py,0.07*s,0.09*s,0.42*s,m.palm,5); px+=0.04*s; py+=0.4*s; } for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; const lf=mesh(boxG(0.9*s,0.03,0.22*s,2),m.leaf,px+Math.cos(a)*0.38*s,py-0.1*s,z+Math.sin(a)*0.38*s); lf.rotation.y=-a; lf.rotation.z=-0.45; g.add(lf); } S(g,px,z,py,0.1*s,M('#6b4a2a')); return; }
+export function tree(g,x,z,s=1,kind='laub'){ return ps2tree(g,x,z,s,kind); }
+function treeOld(g,x,z,s=1,kind='laub'){ const m=mats(); if(kind==='palme'){ let px=x,py=0; for(let i=0;i<5;i++){ C(g,px,z,py,0.07*s,0.09*s,0.42*s,m.palm,5); px+=0.04*s; py+=0.4*s; } for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; const lf=mesh(boxG(0.9*s,0.03,0.22*s,2),m.leaf,px+Math.cos(a)*0.38*s,py-0.1*s,z+Math.sin(a)*0.38*s); lf.rotation.y=-a; lf.rotation.z=-0.45; g.add(lf); } S(g,px,z,py,0.1*s,M('#6b4a2a')); return; }
   if(kind==='pilz'){ C(g,x,z,0,0.12*s,0.16*s,1.4*s,M('#e8dff2'),6); const cap=mesh(new THREE.SphereGeometry(0.6*s,7,4,0,Math.PI*2,0,Math.PI/2),M(Math.random()<0.5?'#c03bff':'#3bd5c5',{emissive:'#300040'}),x,1.35*s,z); g.add(cap); for(let i=0;i<5;i++) S(g,x+Math.cos(i*1.3)*0.4*s,z+Math.sin(i*1.3)*0.4*s,1.5*s,0.05*s,m.neonY); return; }
   C(g,x,z,0,0.1*s,0.15*s,0.9*s,m.bark,6); const top=mats().leaf; S(g,x,z,1.15*s,0.5*s,top,0).scale.set(1,0.9,1); S(g,x+0.25*s,z+0.1*s,0.95*s,0.34*s,mats().leafD,0); S(g,x-0.2*s,z-0.15*s,1.4*s,0.32*s,top,0); }
 
 // ---------- Gebäude ----------
-export function building(type,L,w,h,world){ const m=mats(); const g=new THREE.Group(); const alien=world==='alien', lim=world==='liminal';
+export function building(type,L,w,h,world){ const b2=building2(type,L,w,h,world); if(b2) return b2; const m=mats(); const g=new THREE.Group(); const alien=world==='alien', lim=world==='liminal';
   switch(type){
   case 'kasse':{ if(L===1){ B(g,0.1,0.15,0,1.8,0.75,0.95,m.wood); B(g,0.25,0.88,0.35,0.7,0.03,0.4,m.win); gable(g,0.05,0.1,0.95,1.9,0.85,0.4,m.roofR); sign(g,'KASSE',1.25,0.9,0.68,0.6,'z','#b5412f'); B(g,1.0,0.9,0.3,0.15,0.02,0.04,m.dwood); }
     else if(L===2){ B(g,0.05,0.1,0,1.9,0.8,1.05,m.tileW); B(g,0.15,0.89,0.4,0.9,0.03,0.5,m.win); B(g,1.94,0.25,0.4,0.03,0.5,0.4,m.win); B(g,0,0.05,1.05,2,0.9,0.12,m.blue); sign(g,'KASSE · EINGANG',1.0,0.95,1.11,1.4,'z','#2f6fc0'); C(g,1.6,1.1,0,0.04,0.04,0.45,m.metal); B(g,1.45,1.05,0.42,0.35,0.05,0.04,m.metal); }
@@ -91,7 +94,7 @@ export function building(type,L,w,h,world){ const m=mats(); const g=new THREE.Gr
   }
   return g; }
 // Zubehör der Welten (Deko rund ums Gelände)
-export function prop(kind,s=1){ const g=new THREE.Group(); const m=mats();
+export function prop(kind,s=1){ if(typeof kind==='string'&&kind.startsWith('wall:')){ const [,w,d,v,H]=kind.split(':'); return wallPiece(w,d,+v,+H); } if(typeof kind==='string'&&kind.startsWith('corner:')){ const [,w,H]=kind.split(':'); return cornerPiece(w,+H); } if(typeof kind==='string'&&kind.startsWith('relic:')){ return relic(kind.slice(6)); } const g=new THREE.Group(); const m=mats();
   if(kind==='laub') tree(g,0,0,s); else if(kind==='palme') tree(g,0,0,s,'palme'); else if(kind==='pilz') tree(g,0,0,s,'pilz');
   else if(kind==='hecke'){ for(let i=0;i<3;i++) S(g,-0.35+i*0.35,0,0.32,0.3,i%2?m.leaf:m.leafD,0).scale.set(1,0.9,0.9); }
   else if(kind==='insel'){ const rock=mesh(new THREE.ConeGeometry(0.9*s,1.2*s,6),M(T2.concrete('#8a7aa8')),0,0,0); rock.rotation.x=Math.PI; g.add(rock); const top=mesh(new THREE.CylinderGeometry(0.92*s,0.9*s,0.15*s,6),M(T2.grass('#6ad86a','#a8ff8a')),0,0.65*s,0); g.add(top); tree(g,0.2*s,0.1*s,0.5*s,'palme'); g.children.forEach(c=>{ if(c.position.y>0.5*s) {} }); for(let i=0;i<5;i++) S(g,Math.cos(i)*0.5*s,Math.sin(i)*0.5*s,0.75*s,0.05*s,m.neonP); }

@@ -135,7 +135,7 @@ function torsoTex(s){ const key='torso'+JSON.stringify([s.skin,s.fem,s.fkk,s.sui
 
 let rid=1;
 function partsGroup(){ const g=new THREE.Group(); return g; }
-export function makeChar(s0){ const s={...s0}; const g=new THREE.Group(); const P={}; g.userData.parts=P; g.userData.spec=s;
+function makeCharOld(s0){ const s={...s0}; const g=new THREE.Group(); const P={}; g.userData.parts=P; g.userData.spec=s;
   const sk=M(T2.noise(s.skin||'#f1c7a5',0.1,16,16)); const suitM=M(T2.fabric(s.suit||'#2a64b8',s.suitPat||'plain',s.suit2||'#ffffff'));
   const hairM=M(T2.noise(s.hair||'#5b3a1e',0.3,16,16));
   const sc=s.kid?0.66:1; const sw=s.buff?0.5:s.fem?0.34:0.4, ww=s.fat?0.44:s.fem?0.26:s.buff?0.34:0.3, td=s.fat?0.3:s.buff?0.24:0.2;
@@ -221,7 +221,7 @@ export function makeChar(s0){ const s={...s0}; const g=new THREE.Group(); const 
   g.scale.setScalar(sc*(s.scale||1)); return g; }
 
 // Posen (ph = Phase in Radiant)
-export function pose(g,name,ph=0){ const P=g.userData.parts, s=g.userData.spec||{}; if(!P) return;
+function poseOld(g,name,ph=0){ const P=g.userData.parts, s=g.userData.spec||{}; if(!P) return;
   const set=(o,x=0,y=0,z=0)=>{ if(o) o.rotation.set(x,y,z); };
   g.rotation.set(0,g.rotation.y,0); if(P.hips) P.hips.position.set(0,0.86,0); set(P.hips); set(P.torso); set(P.head); set(P.legL); set(P.legR); set(P.kneeL); set(P.kneeR); set(P.armL,0,0,-0.12); set(P.armR,0,0,0.12); set(P.elL); set(P.elR);
   const sw=Math.sin(ph);
@@ -244,3 +244,6 @@ export function pose(g,name,ph=0){ const P=g.userData.parts, s=g.userData.spec||
   if(P.blob){ P.blob.scale.set(1+Math.sin(ph)*0.05,0.9-Math.sin(ph)*0.05,0.85); }
   if(s.eyeball&&P.hips){ P.hips.position.y=0.9+Math.sin(ph)*0.08; }
 }
+
+// 1.2: skulptierte Figuren
+export { makeChar, pose } from './sculpt.js';
