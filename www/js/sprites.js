@@ -1,5 +1,6 @@
 // Aquadrom 1.3 – gemalte High-Detail-Assets: Gebäude, Figuren, Porträts, Hintergründe
 import { iso, ellipse, bubble, hash, puff, star } from './art.js';
+import * as FB from './figbake.js';
 const IM={}; let loaded=0, total=0; const waiters=[];
 export const CAST=['daemonin','kumpel','zombie','teufel','oma','tentakel','touri','cyborg'];
 export const STAFF_CAST=['bademeister','putzfrau','hausmeister'];
@@ -8,7 +9,7 @@ function ld(key,src){ total++; const im=new Image(); im.onload=()=>{ IM[key]=im;
 function done(){ loaded++; if(loaded>=total) while(waiters.length) waiters.shift()(); }
 export function preload(){ if(total) return ready(); for(const t of BT) ld('b_'+t,'art/b_'+t+'.webp');
   for(const id of CAST){ ld('c_'+id,'art/c_'+id+'.webp'); ld('p_'+id,'art/p_'+id+'.webp'); } ld('c_daemonin_fkk','art/c_daemonin_fkk.webp'); ld('c_oma_fkk','art/c_oma_fkk.webp');
-  for(const id of STAFF_CAST){ ld('c_'+id,'art/s_'+id+'.webp'); ld('p_'+id,'art/p_'+id+'.webp'); } ld('c_spanner','art/c_spanner.webp'); ld('p_spanner','art/p_spanner.webp');
+  for(const id of STAFF_CAST){ ld('c_'+id,'art/s_'+id+'.webp'); ld('p_'+id,'art/p_'+id+'.webp'); } ld('c_spanner','art/c_spanner.webp'); ld('p_spanner','art/p_spanner.webp'); ld('p_kalle','art/p_kalle.webp');
   for(const b of ['dream','sunset','alien','summer']) ld('bg_'+b,'art/bg_'+b+'.jpg'); return ready(); }
 export function ready(){ return new Promise(r=>{ if(loaded>=total) r(); else waiters.push(r); }); }
 export function img(k){ return IM[k]; }
@@ -18,14 +19,20 @@ export function hasPaint(type){ return !!IM['b_'+type]; }
 const H0={daemonin:660,kumpel:664,zombie:658,teufel:677,oma:590,tentakel:649,touri:643,cyborg:628,bademeister:650,putzfrau:626,hausmeister:638,spanner:649};
 const HIP={daemonin:0.56,kumpel:0.56,zombie:0.57,teufel:0.8,oma:0.6,tentakel:0.6,touri:0.6,cyborg:0.56,bademeister:0.58,putzfrau:0.77,hausmeister:0.6,spanner:0.78};
 export const BODY_H=50;
-export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return STAFF_CAST.includes(v.staff)?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)) return g; return CAST[((v.id||0)*7+3)%CAST.length]; }
+export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return v.staff==='security'?'kalle':STAFF_CAST.includes(v.staff)?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)||(g&&g.startsWith&&g.startsWith('u_'))) return g; return CAST[((v.id||0)*7+3)%CAST.length]; }
 export function charH(id){ return BODY_H*(H0[id]||650)/655; }
 function cimg(id,fkk){ return (fkk&&IM['c_'+id+'_fkk'])||IM['c_'+id]; }
 // Tönung (Sonnenbrand/Kälte/Schreck) – gecachte Varianten
 const tintC=new Map();
 function tinted(im,col,a){ const k=im.src+col+a; let t=tintC.get(k); if(t) return t; t=document.createElement('canvas'); t.width=im.width; t.height=im.height; const x=t.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation='source-atop'; x.globalAlpha=a; x.fillStyle=col; x.fillRect(0,0,t.width,t.height); tintC.set(k,t); return t; }
 // o: {pose, t, ph, mirror, fkk, scale, shake, tint:[col,a], alpha, seed, shadow, lean}
-export function drawChar(c,id,x,y,o={}){ let im=cimg(id,o.fkk); if(!im) return false; if(o.tint) im=tinted(im,o.tint[0],o.tint[1]);
+// 1.4: alle Figuren laufen über die PS2-3D-Bäckerei (4 Blickrichtungen); 2D-Gemälde nur noch als Notfall ohne WebGL
+const POSE2ANIM={walk:'walk',stand:'stand',sit:'sit',bomb:'bomb',swim:'swim',tub:'tub',peek:'peek'};
+export function drawChar(c,id,x,y,o={}){ if(FB.bakeOK()){ const anim=o.anim||POSE2ANIM[o.pose]||'stand'; const dir=o.dir!=null?o.dir:(o.mirror?1:0); const xx=o.shake?x+Math.sin((o.t||0)*55+(o.seed||0))*o.shake:x;
+    const r=FB.draw(c,id,xx,y,{anim,dir,t:o.t,ph:o.ph,fkk:o.fkk?FB.fkkMode(id):null,scale:o.scale,alpha:o.alpha,tint:o.tint,seed:o.seed,v:o.v}); const H=FB.figH(id,o.scale||1); return r?{W:r.W,H,top:r.top}:{W:20,H}; }
+  return drawChar2D(c,id,x,y,o); }
+const PORT={}; export function setPortrait(id,cv){ if(cv) PORT[id]=cv; else delete PORT[id]; }
+export function drawChar2D(c,id,x,y,o={}){ let im=cimg(id,o.fkk); if(!im) return false; if(o.tint) im=tinted(im,o.tint[0],o.tint[1]);
   const iw=im.width, ih=im.height; const H=charH(id)*(o.scale||1), k=H/ih, W=iw*k; const t=o.t||0, ph=o.ph||0, pose=o.pose||'stand', seed=o.seed||0;
   let bob=0, sq=1, rot=o.lean||0; const hip=HIP[id]||0.58;
   if(pose==='walk'){ const s=Math.sin(ph*7.5); bob=Math.abs(s)*H*0.035; sq=1+0.02*Math.cos(ph*15); rot+=s*0.03; }
@@ -51,7 +58,7 @@ export function drawLying(c,id,b,o={}){ const im=cimg(id,o.fkk); if(!im) return 
   const P0={x:cx+16,y:cy-22}, P1={x:cx-17,y:cy+5}; const L=Math.hypot(P1.x-P0.x,P1.y-P0.y); const Wd=L*iw/ih*1.05; const ux=0.89*Wd, uy=0.45*Wd;
   const flip=o.flip?-1:1; c.save(); const sm=c.imageSmoothingEnabled; c.imageSmoothingEnabled=true;
   c.transform(flip*ux/iw,flip*uy/iw,(P1.x-P0.x)/ih,(P1.y-P0.y)/ih,P0.x,P0.y); c.drawImage(im,-iw/2,0); c.imageSmoothingEnabled=sm; c.restore(); return {x:(P0.x+P1.x)/2,y:(P0.y+P1.y)/2}; }
-export function portrait(id){ return IM['p_'+id]; }
+export function portrait(id){ return PORT[id]||IM['p_'+id]; }
 
 // ---------- kleine gemalte Icons (Laune, Essen, Reaktionen) ----------
 export function icon(c,kind,x,y,s=1,t=0){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round';
@@ -87,7 +94,7 @@ function lvlImg(type,L,world){ const im=IM['b_'+type]; const key=type+L+world; l
   cv._pad=pad; lvlC.set(key,cv); return cv; }
 export function paintRect(b){ const im=IM['b_'+b.type]; if(!im) return null; const P=PB[b.type]||{f:1}; const L=b.lvl||1; const w=b.w, h=b.h;
   const ay=P.ay!=null?P.ay:0.5; const baseW=(P.bw!=null?P.bw:(w+h))*32; const Wd=baseW*P.f*(1+(L-1)*0.045); const k=Wd/im.width; const Hd=im.height*k;
-  let cx, by; if(P.ay!=null){ const c0=iso(b.x+w/2,b.y+h*ay); cx=c0.x; by=c0.y+baseW*0.25; } else { cx=iso(b.x+w/2,b.y+h/2).x; by=iso(b.x+w,b.y+h).y; }
+  let cx, by; if(P.ay!=null){ const c0=(b.rot&1)?iso(b.x+w*ay,b.y+h/2):iso(b.x+w/2,b.y+h*ay); cx=c0.x; by=c0.y+baseW*0.25; } else { cx=iso(b.x+w/2,b.y+h/2).x; by=iso(b.x+w,b.y+h).y; }
   by+=Hd*0.015; return {x:cx-Wd/2,y:by-Hd,w:Wd,h:Hd,k}; }
 export function drawBuilding(c,b,t,world,ghost){ const im=IM['b_'+b.type]; if(!im) return null; const r=paintRect(b); const L=b.lvl||1; b._r=r;
   // weicher Bodenschatten (Licht von links oben)
@@ -95,12 +102,13 @@ export function drawBuilding(c,b,t,world,ghost){ const im=IM['b_'+b.type]; if(!i
   if(!ghost&&!['liege','bank'].includes(b.type)){ c.save(); const g=c.createRadialGradient(m.x+8,m.y+3,2,m.x+8,m.y+3,(b.w+b.h)*24); g.addColorStop(0,'rgba(20,10,40,0.34)'); g.addColorStop(1,'rgba(20,10,40,0)'); c.fillStyle=g; c.translate(m.x+8,m.y+3); c.scale(1,0.5); c.translate(-m.x-8,-m.y-3); c.beginPath(); c.arc(m.x+8,m.y+3,(b.w+b.h)*24,0,7); c.fill(); c.restore(); }
   const cv=lvlImg(b.type,L,world||''); const pad=cv._pad*r.k; let sway=0; if(b.type==='pflanze'||b.type==='schirm') sway=Math.sin(t*0.9+b.x*1.3)*0.012;
   const sm=c.imageSmoothingEnabled; c.imageSmoothingEnabled=true; c.save(); if(b.broken){ c.filter='grayscale(0.6) brightness(0.8)'; }
+  if(b.rot&1){ const mx=r.x+r.w/2; c.translate(mx,0); c.scale(-1,1); c.translate(-mx,0); } // 1.4: gedrehte Gebäude (gemalte Assets: 2 Ansichten)
   if(sway){ c.translate(r.x+r.w/2,r.y+r.h); c.transform(1,0,sway*6,1,0,0); c.drawImage(cv,-r.w/2-pad,-r.h-pad,r.w+pad*2,r.h+pad*2); } else c.drawImage(cv,r.x-pad,r.y-pad,r.w+pad*2,r.h+pad*2);
   c.restore(); c.imageSmoothingEnabled=sm;
   if(L>=3&&!ghost){ for(let i=0;i<5;i++){ const ph=(t*0.35+hash(i,b.id||b.x))%1; const a=Math.sin(ph*Math.PI); star(c,r.x+r.w*(0.1+0.8*hash(i,(b.id||1)+9)),r.y+r.h*(0.55-ph*0.6),1.2+a*1.8,`rgba(255,246,190,${0.85*a})`); } }
   return r; }
 // animierte Extras über den gemalten Gebäuden
-export function paintOverlay(c,b,t,W,G){ const r=b._r; if(!r) return; const T=b.type, L=b.lvl||1; const X=(fx)=>r.x+r.w*fx, Y=(fy)=>r.y+r.h*fy;
+export function paintOverlay(c,b,t,W,G){ const r=b._r; if(!r) return; const T=b.type, L=b.lvl||1; const X=(b.rot&1)?(fx)=>r.x+r.w*(1-fx):(fx)=>r.x+r.w*fx, Y=(fy)=>r.y+r.h*fy;
   switch(T){
   case 'sauna': puff(c,X(0.6),Y(0.06),t,5,'rgba(240,240,245,'); if(L>=3){ c.save(); c.globalCompositeOperation='lighter'; const g=c.createRadialGradient(X(0.45),Y(0.62),2,X(0.45),Y(0.62),r.w*0.4); g.addColorStop(0,`rgba(255,150,60,${0.3+0.1*Math.sin(t*3)})`); g.addColorStop(1,'rgba(255,150,60,0)'); c.fillStyle=g; c.fillRect(r.x,r.y,r.w,r.h); c.restore(); } break;
   case 'dampf': puff(c,X(0.5),Y(0.08),t*0.7,6,'rgba(255,255,255,'); for(let i=0;i<3;i++) puff(c,X(0.2+i*0.3),Y(0.55),t*0.5+i,2,'rgba(230,255,250,'); break;
@@ -114,12 +122,12 @@ export function paintOverlay(c,b,t,W,G){ const r=b._r; if(!r) return; const T=b.
   case 'filter': { if(Math.sin(t*2+b.x)>0.4) puff(c,X(0.3),Y(0.2),t*1.5,2,'rgba(220,235,255,'); break; }
   case 'pflanze': if(L===3){ for(let i=0;i<8;i++){ const on=(Math.floor(t*3)+i)%2; ellipse(c,X(0.3+0.4*hash(i,7)),Y(0.1+0.45*hash(i,8)),1.4,1.4,on?['#ff5','#f5f','#5ff'][i%3]:'rgba(80,80,80,0.6)'); } } break;
   case 'kasse': if(L===3){ for(let i=0;i<6;i++){ if((Math.floor(t*4)+i)%2) ellipse(c,X(0.15+i*0.14),Y(0.12),1.8,1.8,'rgba(255,246,160,0.95)'); } } break;
-  case 'sprung':{ const Hh=L===1?0.55:L===2?0.42:0.3; const cyc=(t*0.33+b.x*0.17)%1; if(b.users>0&&G){ const s={x:X(0.86),y:Y(Hh)}; const id=G.lookAt(b.x+b.y); const pool=iso(b.x+b.w/2,b.y+b.h*0.68);
+  case 'sprung':{ const Hh=L===1?0.55:L===2?0.42:0.3; const cyc=(t*0.33+b.x*0.17)%1; if(b.users>0&&G){ const s={x:X(0.86),y:Y(Hh)}; const id=G.lookAt(b.x+b.y); const pool=(b.rot&1)?iso(b.x+b.w*0.68,b.y+b.h/2):iso(b.x+b.w/2,b.y+b.h*0.68);
       if(cyc<0.25) drawChar(c,id,s.x,s.y,{t,pose:'stand',seed:b.x,shadow:false,scale:0.9,fkk:G.fkk});
       else if(cyc<0.5){ const u=(cyc-0.25)/0.25; const px=s.x+(pool.x-s.x)*u, py=s.y+(pool.y-s.y)*u*u-18*Math.sin(u*Math.PI); c.save(); c.translate(px,py); c.rotate(u*Math.PI*(L===3?2:1)); drawChar(c,id,0,10,{t,pose:'bomb',shadow:false,scale:0.9,fkk:G.fkk}); c.restore(); }
       else if(cyc<0.66){ splashBig(c,pool.x,pool.y+4,(cyc-0.5)/0.16,L); } } break; }
   case 'rutsche':{ if(L===3){ c.save(); c.globalCompositeOperation='lighter'; c.translate(X(0.55),Y(0.08)); c.rotate(t*2); for(let i=0;i<6;i++){ c.rotate(Math.PI/3); ellipse(c,12,0,3,1.5,'rgba(255,63,216,0.6)'); } c.restore(); }
-    if(b.users>0&&G){ const u=(t*0.4+b.x*0.11)%1; const id=G.lookAt(b.x*5+b.y); const pool=iso(b.x+b.w/2,b.y+b.h*0.78);
+    if(b.users>0&&G){ const u=(t*0.4+b.x*0.11)%1; const id=G.lookAt(b.x*5+b.y); const pool=(b.rot&1)?iso(b.x+b.w*0.78,b.y+b.h/2):iso(b.x+b.w/2,b.y+b.h*0.78);
       const path=(v)=>{ const turns=1.6; const a=v*turns*Math.PI*2; const cx=X(0.42), top=Y(0.14), bot=Y(0.86); return {x:cx+Math.cos(a)*r.w*0.24*(1-v*0.2),y:top+(bot-top)*v+Math.sin(a)*r.h*0.05}; };
       if(u<0.8){ const p=path(u/0.8); drawChar(c,id,p.x,p.y+6,{t,pose:'sit',shadow:false,scale:0.75,fkk:G.fkk}); } else if(u<0.9){ const v=(u-0.8)/0.1; const a=path(1); drawChar(c,id,a.x+(pool.x-a.x)*v,a.y+(pool.y-a.y)*v,{t,pose:'sit',shadow:false,scale:0.75,fkk:G.fkk}); } else splashBig(c,pool.x,pool.y,(u-0.9)/0.1,2); } break; }
   }

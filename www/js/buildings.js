@@ -11,7 +11,7 @@ function pole(c,p,h,col='#c9d0d6',w=1.6){ c.strokeStyle=OL; c.lineWidth=w+1.2; c
 export function isFlat(type){ const B=BUILD[type]; return B.floorItem; }
 export function hasBasin(type){ return ['becken_k','becken','kinder','wellen','sprung','rutsche','eiswasser','whirl'].includes(type); }
 // Wasserfläche (für Schwimmer) relativ: [x0,y0,x1,y1]
-export function poolArea(b){ const t=b.type; if(t==='sprung') return [b.x+0.35,b.y+1.0,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='rutsche') return [b.x+0.35,b.y+2.1,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='whirl') return [b.x+0.45,b.y+0.45,b.x+b.w-0.45,b.y+b.h-0.45]; return [b.x+0.35,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; }
+export function poolArea(b){ const t=b.type; if(b.rot&1){ if(t==='sprung') return [b.x+1.0,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='rutsche') return [b.x+2.1,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; } if(t==='sprung') return [b.x+0.35,b.y+1.0,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='rutsche') return [b.x+0.35,b.y+2.1,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='whirl') return [b.x+0.45,b.y+0.45,b.x+b.w-0.45,b.y+b.h-0.45]; return [b.x+0.35,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; }
 
 // ---- Flacher Durchgang: Becken, Holzdeck ----
 export function drawFlat(c,b,t,W,G){ const T=b.type, L=b.lvl||1;
@@ -22,6 +22,8 @@ export function drawFlat(c,b,t,W,G){ const T=b.type, L=b.lvl||1;
   if(T==='wellen'){ const r=poolBasin(c,b,t,W,{depth:16,tile:'#4aa9d8'}); // Wellenstreifen
     const [x0,y0,x1,y1]=poolArea(b); c.save(); c.beginPath(); r.waterPts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)); c.closePath(); c.clip(); const amp=L>=3?1.6:1;
     for(let k=0;k<6;k++){ const yy=y0+((k/6+t*0.12*amp)%1)*(y1-y0); const p=iso(x0,yy), q=iso(x1,yy); c.strokeStyle='rgba(255,255,255,0.5)'; c.lineWidth=2.2*amp; c.beginPath(); c.moveTo(p.x,p.y+5); for(let s=0;s<=10;s++){ const u=s/10; c.lineTo(p.x+(q.x-p.x)*u,p.y+5+(q.y-p.y)*u+Math.sin(u*12+t*3)*1.5); } c.stroke(); } c.restore(); return r; }
+  if(T==='sprung'&&(b.rot&1)){ return poolBasin(c,{...b,x:b.x+0.6,w:b.w-0.6,q:b.q},t,W,{depth:24,tile:'#2f86c4',ladder:false}); }
+  if(T==='rutsche'&&(b.rot&1)){ return poolBasin(c,{...b,x:b.x+1.8,w:b.w-1.8,q:b.q},t,W,{depth:12,tile:L===3?'#3c3c5a':'#5fb7d6',ladder:false}); }
   if(T==='sprung'){ return poolBasin(c,{...b,y:b.y+0.6,h:b.h-0.6,q:b.q},t,W,{depth:24,tile:'#2f86c4',ladder:false}); }
   if(T==='rutsche'){ return poolBasin(c,{...b,y:b.y+1.8,h:b.h-1.8,q:b.q},t,W,{depth:12,tile:L===3?'#3c3c5a':'#5fb7d6',ladder:false}); }
   if(T==='eiswasser'){ return null; }

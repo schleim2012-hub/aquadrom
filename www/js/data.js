@@ -62,12 +62,13 @@ export const STAFF = {
   bademeister:{ name:'Bademeister', lvl:2, cost:500, wage:2, color:'#d8302f', desc:'Wirft Spanner raus, rettet Ertrinkende, pfeift Arschbomben ab.', perk:'Spanner & Unfälle' },
   putzfrau:   { name:'Putzfrau', lvl:2, cost:350, wage:1.5, color:'#e86fa8', desc:'Frau Kowalski. Wischt alles weg – auch deine Ausreden.', perk:'Müll & Algen' },
   hausmeister:{ name:'Techniker', lvl:2, cost:600, wage:2, color:'#2f6fc0', desc:'Hat für alles einen Schlüssel und für nichts Zeit.', perk:'Reparaturen' },
-  roboter:    { name:'Pool-Roboter', lvl:5, cost:1500, wage:0.5, color:'#9aa7b4', desc:'Saugt den Beckenboden – auch offline. Heißt „Kalle 3000“.', perk:'Wasser offline sauber' },
+  security:   { name:'Security Kalle', lvl:3, cost:800, wage:2.5, color:'#18181c', desc:'Sonnenbrille, Knopf im Ohr, null Humor. Hält Spanner fern, bevor sie überhaupt glotzen – und wer doch reinkommt, fliegt.', perk:'Spanner fernhalten' },
+  roboter:    { name:'Pool-Roboter', lvl:5, cost:1500, wage:0.5, color:'#9aa7b4', desc:'Saugt den Beckenboden – auch offline. Heißt „Robo-Rudi 3000“.', perk:'Wasser offline sauber' },
 };
 
 // Besucher-Sammelbuch
 export const GUESTS = [
-  { id:'kumpel', name:'Smiley-Kalle', lvl:1, bonus:'beruhigt nervöse Monster (Hand an die Wange)', quote:'„Ganz ruhig, Leute. Ich hab nur ein Smiley-Shirt und ein Namensschild.“', skin:'#f1c7a5', suit:'#c8202a', hair:'#6a4022' },
+  { id:'kumpel', name:'Smiley-Sven', lvl:1, bonus:'beruhigt nervöse Monster (Hand an die Wange)', quote:'„Ganz ruhig, Leute. Ich hab nur ein Smiley-Shirt und ein Namensschild.“', skin:'#f1c7a5', suit:'#c8202a', hair:'#6a4022' },
   { id:'oma', name:'Oma Hilde', lvl:1, bonus:'+Ruhe, mag Blumen', quote:'„Früher war das Wasser nasser.“', skin:'#efc9b0', suit:'#7a3e8e', hair:'#e8e8e8', cap:'#ff7fb0' },
   { id:'touri', name:'Sonnenbrand-Touri', lvl:1, bonus:'kauft viel Eis', quote:'„Sonnencreme? Is was für Weicheier.“', skin:'#f08a74', suit:'#d6362f', hair:'#e3c36b' },
   { id:'zombie', name:'Büro-Zombie Bernd', lvl:2, bonus:'bleibt ewig, zahlt Tagesticket', quote:'„Mittagspause. Seit 2009. Hab Schwimmflügel, alles gut.“', skin:'#8fc27a', suit:'#2a4a8a', hair:'#3a3a2a' },
@@ -138,3 +139,9 @@ export const TD_ENEMIES = {
   heli:   { name:'Paparazzi-Helikopter', hp:120, speed:4, xp:150, money:250, boss:true, fly:true },
 };
 export const TD_WAVES = 8;
+
+// 1.4: Bauzeiten (Sekunden). Kasse & Startbecken sind sofort da (Startausstattung), Deko 0–30 s
+export function buildTime(type,firstBuild){ const B=BUILD[type]; if(!B) return 0; if(B.floorItem) return 0; if(B.deco){ return B.cost<=60?0:Math.round(Math.min(30,10+B.cost/20)); }
+  if(['liege','bank'].includes(type)) return B.cost<=60?0:20; if(type==='dusche'||type==='filter'||type==='turm') return 60+Math.round(B.cost/10);
+  if(firstBuild&&B.cost<2500) return 300; if(B.cost<800) return 300; return Math.round(Math.min(900,420+(B.cost-800)/8000*480)); }
+export const XP_SEC=5;   // 1 Tages-XP beschleunigt 5 Sekunden Bauzeit

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:'Nunito';src:url(fonts/nunito.ttf);font-weight:200 1000}body{margin:0;background:#3a3550;font-family:sans-serif;color:#fff}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>window.__FBK=+(new URLSearchParams(location.search).get('k')||2.3);</script>
+<script type="module">
+import * as SP from './js/sprites.js';
+import * as FB from './js/figbake.js';
+await document.fonts.load('900 20px Nunito'); await SP.preload();
+const ids=(new URLSearchParams(location.search).get('ids')||'kumpel,oma,touri,zombie,daemonin,teufel,cyborg,tentakel,bademeister,putzfrau,hausmeister,spanner,kalle').split(',');
+const mode=new URLSearchParams(location.search).get('m')||'grid';
+const CV=document.getElementById('c'); CV.width=innerWidth; CV.height=innerHeight; const c=CV.getContext('2d'); c.fillStyle='#6a7a8a'; c.fillRect(0,0,2300,1500);
+// Boden-Raster
+const sc=+(new URLSearchParams(location.search).get('s')||2.2);
+const A=(mode==='grid')?[['stand',0],['stand',1],['stand',2],['stand',3],['walk',0,1],['walk',0,3],['walk',1,5],['wave',1,1],['eat',1,0],['talk',0,1],['shower',1,1],['swim',1,0],['tub',0,0],['sit',1,0],['scared',1,0],['bomb',1,0]]:(new URLSearchParams(location.search).get('a')||'stand').split(';').map(s=>{ const p=s.split(','); return [p[0],+p[1],+(p[2]||0)]; });
+const lie=new URLSearchParams(location.search).get('lie');
+function go(){ let left=0; for(const id of ids) for(const a of A){ const fr=FB.get(FB.key(id,a[0],a[1],a[2]||0)); if(!fr) left++; } if(lie){ for(const id of ids) for(let r=0;r<4;r++){ if(!FB.get(['L',lie,r,id,r%2,0,'-'].join('|'))) left++; } }
+  FB.pump(200); if(left||FB.pending()) return setTimeout(go,10); render(); }
+function render(){ if(mode==='head'){ c.fillStyle='#8a90a0'; c.fillRect(0,0,CV.width,CV.height); let i=0; const cs=+(new URLSearchParams(location.search).get('cs')||300); for(const id of ids){ const fr=FB.get(FB.key(id,A[0][0],A[0][1],A[0][2]||0)); if(fr&&fr.pg>=0){ const pg=FB._page(fr.pg); const hh=fr.h*0.26; const k=cs/Math.max(hh,fr.w*0.6); const X=(i%6)*cs, Y=Math.floor(i/6)*cs; c.drawImage(pg,fr.x+fr.w*0.2,fr.y,fr.w*0.6,hh,X,Y,fr.w*0.6*k,hh*k); c.fillStyle='#fff'; c.fillText(id,X+4,Y+14); } i++; } document.title='done'; return; } c.fillStyle='#8a90a0'; c.fillRect(0,0,CV.width,CV.height); const cw=sc*58, ch=sc*72*(+(new URLSearchParams(location.search).get('rh')||1)); let y=sc*62;
+  if(mode==='lie'){ let yy=sc*50; for(const id of ids){ let xx=sc*70; c.fillStyle='#fff'; c.fillText(id,4,yy-sc*40); for(let r=0;r<4;r++){ c.save(); c.translate(xx,yy); c.scale(sc,sc); c.strokeStyle='rgba(0,0,0,0.25)'; c.beginPath(); c.moveTo(-32,0); c.lineTo(0,-16); c.lineTo(32,0); c.lineTo(0,16); c.closePath(); c.stroke(); FB.lounger(c,+lie,r,0,0,{id,v:r%2}); c.restore(); xx+=sc*110; } yy+=sc*80; } document.title='done'; return; }
+  for(const id of ids){ let x=sc*30; c.fillStyle='#fff'; c.font='14px sans-serif'; c.fillText(id,4,y-sc*55);
+    for(const a of A){ c.save(); c.translate(x,y); c.scale(sc,sc); c.strokeStyle='rgba(0,0,0,0.25)'; c.beginPath(); c.moveTo(-32,0); c.lineTo(0,-16); c.lineTo(32,0); c.lineTo(0,16); c.closePath(); c.stroke(); FB.draw(c,id,0,0,{anim:a[0],dir:a[1],fi:a[2]||0}); c.restore(); x+=cw; }
+    if(lie){ for(let r=0;r<4;r++){ c.save(); c.translate(x+sc*20,y-sc*10); c.scale(sc,sc); FB.lounger(c,+lie,r,0,0,{id,v:r%2}); c.restore(); x+=cw*1.4; } }
+    y+=ch; }
+  document.title='done'; }
+go();
+</script></body></html>
