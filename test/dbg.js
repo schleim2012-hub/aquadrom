@@ -1,0 +1,5 @@
+const {open,shot}=require('./lib.js');
+(async()=>{ const {b,p,errs}=await open(); await p.tap('#t-new'); await p.waitForTimeout(800);
+ await p.tap('#b-td'); await p.waitForTimeout(2000); await p.tap('#td-go'); await p.waitForTimeout(1500);
+ const r=await p.evaluate(async()=>{ const T=__aq.tdTest; T.spawn('spanner'); const st=T.state(); const t0=st.t; const out=[]; for(let n=0;n<30;n++){ const e=st.enemies.find(e=>e.state!=='fly'); if(e){ const q=e.g.position; T.aimAt({x:q.x,y:q.y+1,z:q.z}); } T.shoot(); await new Promise(r=>setTimeout(r,80)); if(n%6==0) out.push({t:st.t.toFixed(2),shots:st.shots.length,en:st.enemies.map(e=>e.state+':'+e.g.position.toArray().map(v=>v.toFixed(1)).join('/')+' hp'+e.hp).join(','),cam:st.cam.position.toArray().map(v=>v.toFixed(1)).join('/'),s0:st.shots[0]&&st.shots[0].m.position.toArray().map(v=>v.toFixed(1)).join('/'),tg:!!(st.shots[0]&&st.shots[0].tg)}); } return {out,kills:st.kills}; });
+ console.log(JSON.stringify(r,null,1)); await shot(p,'dbg'); console.log(errs.join('\n')); await b.close(); })();

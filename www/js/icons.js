@@ -1,0 +1,37 @@
+// Saubere SVG-Icons (einheitlicher Stil, keine Emojis)
+const s=(p,vb='0 0 24 24')=>`<svg viewBox="${vb}" class="ic" aria-hidden="true">${p}</svg>`;
+export const IC={
+  coin:s('<circle cx="12" cy="12" r="9.5" fill="#ffc83a" stroke="#a86a00" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e09a10" stroke-width="1.4"/><path d="M10 8.5h3.2a2 2 0 0 1 0 4H10v-4zm0 4h3.6a2 2 0 0 1 0 4H10z" fill="none" stroke="#8a5200" stroke-width="1.6"/>'),
+  star:s('<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.3" stroke-linejoin="round"/>'),
+  people:s('<circle cx="9" cy="8" r="3.4" fill="#fff"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6z" fill="#fff"/><circle cx="17" cy="9" r="2.6" fill="#bfe9ff"/><path d="M14.5 14.5c3.8-.6 6.4 1.4 7 5.5h-4.6" fill="#bfe9ff"/>'),
+  build:s('<path d="M3 21h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M6 21V7l6-4 6 4v14" fill="#ffd23f" stroke="#7a4a00" stroke-width="1.4" stroke-linejoin="round"/><rect x="9.5" y="13" width="5" height="8" fill="#7a4a00"/><path d="M8 9h8" stroke="#7a4a00" stroke-width="1.4"/>'),
+  whistle:s('<path d="M3 10h9l3-3h4.5a1.5 1.5 0 0 1 0 3H17l-1 1.2A6 6 0 1 1 3 13z" fill="#d7dde3" stroke="#4a5560" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="14" r="2" fill="#4a5560"/><path d="M15 7c-1-2-3-3-5-3" stroke="#d8302f" stroke-width="1.8" fill="none" stroke-linecap="round"/>'),
+  photo:s('<rect x="3" y="6" width="18" height="14" rx="3" fill="#ff7ab8" stroke="#8a1a4a" stroke-width="1.4"/><circle cx="12" cy="13" r="4" fill="#fff" stroke="#8a1a4a" stroke-width="1.4"/><path d="M8 6l1.5-2.5h5L16 6" fill="#ff7ab8" stroke="#8a1a4a" stroke-width="1.4"/>'),
+  fence:s('<path d="M4 8l2-3 2 3v12H4zM10 8l2-3 2 3v12h-4zM16 8l2-3 2 3v12h-4z" fill="#ffd23f" stroke="#7a4a00" stroke-width="1.2"/><path d="M3 11h18M3 16h18" stroke="#7a4a00" stroke-width="1.6"/>'),
+  globe:s('<circle cx="12" cy="12" r="9" fill="#47b8e8" stroke="#0f4f7a" stroke-width="1.4"/><path d="M6 7c3 1 4 3 3 5s1 4 0 6M14 3.5c-1 2 1 3 3 3s3 2 2 4-3 2-3 4 1 3 0 5" fill="none" stroke="#3fa54a" stroke-width="2.4" stroke-linecap="round"/>'),
+  book:s('<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H6a2 2 0 0 0-2 2z" fill="#5a8fd8" stroke="#1d3b7a" stroke-width="1.4"/><path d="M4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1z" fill="#fff" stroke="#1d3b7a" stroke-width="1.4"/><path d="M12 7l1.2 2.4 2.6.3-1.9 1.8.5 2.5L12 12.8 9.6 14l.5-2.5-1.9-1.8 2.6-.3z" fill="#ffd23f"/>'),
+  list:s('<rect x="5" y="4" width="14" height="17" rx="2" fill="#fff" stroke="#4a5560" stroke-width="1.4"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="#d8302f"/><path d="M8 10l1.5 1.5L12 9M8 15l1.5 1.5L12 14" stroke="#14b88a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M14 10.5h3M14 15.5h3" stroke="#4a5560" stroke-width="1.6"/>'),
+  gear:s('<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="#4a5560"/><path d="M10.5 2.5h3l.5 2.6 2 .9 2.2-1.5 2.1 2.1-1.5 2.2.9 2 2.6.5v3l-2.6.5-.9 2 1.5 2.2-2.1 2.1-2.2-1.5-2 .9-.5 2.6h-3l-.5-2.6-2-.9-2.2 1.5-2.1-2.1 1.5-2.2-.9-2-2.6-.5v-3l2.6-.5.9-2L4.7 6.6l2.1-2.1 2.2 1.5 2-.9z" fill="#d7dde3" stroke="#4a5560" stroke-width="1.2" fill-rule="evenodd"/><circle cx="12" cy="12" r="2.4" fill="#d7dde3"/>'),
+  vr:s('<path d="M2 9a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4l-3-3-3 3H5a3 3 0 0 1-3-3z" fill="#2a2340" stroke="#59ffe9" stroke-width="1.4"/><circle cx="7.5" cy="12" r="2.4" fill="#ff3fd8"/><circle cx="16.5" cy="12" r="2.4" fill="#59ffe9"/>'),
+  x:s('<path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'),
+  ok:s('<path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+  up:s('<path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="#7dffb0" stroke="#0a5a30" stroke-width="1.3" stroke-linejoin="round"/>'),
+  move:s('<path d="M12 2l3 3h-2v6h6V9l3 3-3 3v-2h-6v6h2l-3 3-3-3h2v-6H5v2l-3-3 3-3v2h6V5H9z" fill="#fff"/>'),
+  sell:s('<path d="M3 12l9-9h8v8l-9 9z" fill="#ffd23f" stroke="#7a4a00" stroke-width="1.3"/><circle cx="16" cy="8" r="1.6" fill="#7a4a00"/>'),
+  lock:s('<rect x="5" y="10" width="14" height="10" rx="2" fill="#9aa4ad" stroke="#3a4048" stroke-width="1.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#3a4048" stroke-width="2"/>'),
+  sun:s('<circle cx="12" cy="12" r="5" fill="#ffb020"/><g stroke="#ffb020" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g>'),
+  algae:s('<path d="M8 20c-2-4 2-6 0-10s1-6 1-6M14 20c2-3-1-6 1-9s-1-5 0-7" stroke="#5aa21f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="17" cy="14" r="2" fill="#7dc84a"/>'),
+  poo:s('<path d="M6 19h12a3 3 0 0 0 0-6 3 3 0 0 0-2-5 3 3 0 0 0-4-3c.5 1.5-1 3-3 3a3 3 0 0 0-1 5 3 3 0 0 0-2 6z" fill="#8a5a32" stroke="#4a2a10" stroke-width="1.2"/><circle cx="10" cy="14" r="1" fill="#fff"/><circle cx="14" cy="14" r="1" fill="#fff"/>'),
+  clip:s('<rect x="5" y="4" width="14" height="17" rx="2" fill="#3a7bd5" stroke="#1d3b7a" stroke-width="1.4"/><rect x="8" y="8" width="8" height="2" fill="#fff"/><rect x="8" y="12" width="8" height="2" fill="#fff"/><rect x="8" y="16" width="5" height="2" fill="#fff"/>'),
+  vip:s('<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#ffd23f" stroke="#a86a00" stroke-width="1.3" stroke-linejoin="round"/>'),
+  clock:s('<circle cx="12" cy="12" r="9" fill="#fff" stroke="#4a5560" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="#d8302f" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+  sound:s('<path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'),
+};
+export const EVENT_IC={ hitze:IC.sun, algen:IC.algae, kinder:IC.poo, amt:IC.clip, vip:IC.vip };
+export const WIC={
+  pistole:`<svg viewBox="0 0 24 24" class="ic"><path d="M3 8h13l2-2h3v5h-3l-1 1H12l-1.5 7h-4L8 12H3z" fill="#2fd1c5" stroke="#0a4f5a" stroke-width="1.3" stroke-linejoin="round"/><rect x="5" y="9.5" width="6" height="1.6" fill="#ffd23f"/><circle cx="21" cy="14" r="1.2" fill="#bff3ff"/><circle cx="22.5" cy="17" r=".8" fill="#bff3ff"/></svg>`,
+  schlauch:`<svg viewBox="0 0 24 24" class="ic"><path d="M3 18c4 0 4-6 8-6h5" stroke="#d8302f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M15 10h4l2 2-2 2h-4z" fill="#ffd23f" stroke="#7a4a00" stroke-width="1.2"/><path d="M21.5 9l1.5-1.5M22 12h1.8M21.5 15l1.5 1.5" stroke="#bff3ff" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  megafon:`<svg viewBox="0 0 24 24" class="ic"><path d="M3 10h4l10-5v14L7 14H3z" fill="#ffd23f" stroke="#7a4a00" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 14l1.5 5h2.5l-1-5" fill="#d8302f"/><path d="M19.5 8.5a5 5 0 0 1 0 7M21.5 6.5a8 8 0 0 1 0 11" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+  oel:`<svg viewBox="0 0 24 24" class="ic"><rect x="8" y="2.5" width="6" height="3" rx="1" fill="#d8302f"/><path d="M7 7h8l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10z" fill="#ffb020" stroke="#7a4a00" stroke-width="1.3"/><circle cx="11" cy="14" r="3" fill="#fff3c0"/><path d="M18 6l1-2M20 9l2-1M19 12h2.5" stroke="#ffd23f" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  eye:`<svg viewBox="0 0 24 24" class="ic"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="#fff"/><circle cx="12" cy="12" r="3.6" fill="#d8302f"/></svg>`,
+};

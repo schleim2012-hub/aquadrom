@@ -1,0 +1,26 @@
+PASS Titel sichtbar
+PASS Spielstart Hallenbad
+PASS Baumenü Karten — 7 baubar
+PASS Liege per Touch gebaut — 3→4
+PASS Baumodus beendet, Buttons zurück
+PASS Upgrade Becken — 1→2
+PASS Spanner-Tap gibt Geld — +27
+PASS Personal eingestellt — 0→1
+PASS Sauna-Bereich gebaut — {"sauna":{"x":12,"y":0},"eiswasser":{"x":10,"y":1},"dusche_s":{"x":7,"y":3},"dampf":{"x":6,"y":1},"whirl":{"x":4,"y":1},"ruhe":{"x":2,"y":4}}
+PASS Eiswasser-Tauchbecken Name
+PASS Während du weg warst —  Während du weg warst …
+PASS Zeitsprung-Button
+PASS Sammelbuch
+PASS Weltwechsel freibad
+PASS Weltwechsel strand
+PASS Weltwechsel alien
+PASS Weltwechsel liminal
+PASS Eigener Gast importiert
+PASS Touch-Erreichbarkeit HUD
+PASS TD-Shop
+FAIL TD schießen trifft — {"kills":0,"shots":40}
+PASS TD Teleport — 0→1→4
+PASS TD-XP fließt ins Aufbauspiel — {"xp":5762,"lvl":25}→{"xp":6500,"lvl":25}
+PASS Zurück im Aufbau
+ERRORS:
+
