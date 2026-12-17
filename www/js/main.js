@@ -14,6 +14,7 @@ import * as SP from './sprites.js';
 import { iso } from './art.js';
 import { initUI,awayModal,toast,closeModal,refresh,travel,dayModal,starterModal,news15Modal } from './ui.js';
 import { figInit } from './figstore.js';
+import { preload21 } from './models21.js';
 import * as FB from './figbake.js';
 import { dayRollover,rotateB,boostBuild,building,buildLeft,dayScore,moveB } from './game.js';
 import { audioInit,ambience,music,audioOpts,audioSuspend } from './audio.js';
@@ -44,7 +45,7 @@ async function boot(){ loaded=load(); await SP.preload(); await customInit(); aw
   window.goBack=()=>{ if(document.getElementById('mini15')) return true; if(document.getElementById('ed15')){ document.querySelector('#ed15 [data-x]')?.click(); return true; } if(egoActive()){ stopEgo(); return true; } const m=document.getElementById('modal'); if(!m.classList.contains('hidden')){ closeModal(); return true; } if(!document.getElementById('drawer').classList.contains('hidden')){ document.getElementById('dr-close').click(); return true; } if(G.build){ document.getElementById('bb-no').click(); return true; } return false; };
   document.getElementById('loading').remove(); }
 // 1.5: fertig gebackene echte 3D-Figuren laden (kein Backen beim Start/zur Laufzeit), 3D-Modelle für eigene Gäste/Ego-Sicht im Hintergrund
-async function prebakeCast(){ const ld=document.getElementById('loading'); if(ld) ld.textContent='Badegäste duschen vor …'; await Promise.all([FB.loadAtlas(),SP.loadPortraits15()]); }
+async function prebakeCast(){ const ld=document.getElementById('loading'); if(ld) ld.textContent='Badegäste duschen vor …'; await Promise.all([FB.loadAtlas(),SP.loadPortraits15(),preload21().catch(e=>console.warn('glb',e))]); }
 // 1.5: dynamische Auflösung – fällt die Bildrate dauerhaft, wird die Render-Auflösung stufenweise gesenkt (flüssig statt scharf-ruckelig)
 const perfW={n:0,sum:0,t0:0};
 function perfWatch(ms){ if(document.hidden||window.__noAdapt) return; perfW.n++; perfW.sum+=ms; if(perfW.n>=120){ const avg=perfW.sum/perfW.n; perfW.n=0; perfW.sum=0; const cap=G.dprCap||Math.min(window.devicePixelRatio||1,2); if(avg>21&&cap>(G.v20?1:1.25)){ G.dprCap=Math.max(G.v20?1:1.25,cap-0.25); resize(); } else if(avg<14&&cap<2&&(window.devicePixelRatio||1)>cap){ G.dprCap=Math.min(2,cap+0.25); resize(); } } }

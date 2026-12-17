@@ -1,0 +1,30 @@
+PASS Version 1.4 im Titel
+PASS Kein Rückwärts-/Seitwärtslaufen — 0/821 Abweichungen 
+PASS Verschiedene Verhalten aktiv — walk,stand,sit,swim,idle,lie
+PASS Gäste liegen auf Liegen — 7 liegend · walk,swim,idle,swim,sit,swim,swim,idle,swim,walk,lie,walk,sit,swim,lie,lie,idle,lie,lie,lie,idle,lie,walk
+PASS Bauleiste: Drehen-Knopf dreht Vorschau — rot=2
+PASS Gebaut mit Drehung — rot=2
+PASS Baustelle entsteht mit Bauzeit — Rest 300 s
+PASS Großes Projekt 7–15 min — 900 s
+PASS Baustelle antippen zeigt Restzeit + Beschleunigen — 4:56 min
+PASS Beschleunigen mit Tages-XP — XP 150→92, Rest 300→0 s
+PASS Baustelle wird nach Ablauf fertig
+PASS Objekt drehen (Auswahl) — 0→1
+PASS Verschieben-Hinweis
+PASS Objekt verschoben, kostenlos — {"x":18,"y":10,"m":489099,"mv":false}
+PASS Smiley-Sven im Sammelbuch, kein Smiley-Kalle
+PASS Security Kalle anheuerbar
+PASS Security Kalle läuft im Bad — 1x
+PASS Tagesbilanz über Menü —  Tagesbilanz – heute 10.12.2026
+   ★★★☆☆Läuft noch – die Tages-XP gibt’s beim er
+PASS Tagesbilanz einmal pro Kalendertag + Tages-XP — XP 92→342, neuer Tag 2026-12-10
+PASS Kein zweites Mal am selben Tag
+PASS Editor offen mit 3D-Vorschau
+PASS Foto-Zuschnitt (Oval) offen
+PASS Gespeicherte Figur läuft sofort im Bad — u_mxhystwq
+PASS Eigene Figur im Sammelbuch
+PASS Starter-Tages-XP-Hinweis nach Update
+PASS Figur nach Neustart noch da (IndexedDB) — Höllen-Heike
+PASS Keine Konsolenfehler
+
+0 FAIL / 27

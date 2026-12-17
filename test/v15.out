@@ -1,0 +1,16 @@
+PASS Version 1.5 im Titel
+PASS 4 TD entfernt (Button, Modul, Texte, Spielstand) — {"btn":false,"mod":404,"txt":false,"st":false}
+PASS 2 40+ Gäste im Bad — sichtbar 55
+PASS 2 Blickrichtung = Laufrichtung — 0/1157 falsch
+PASS 2 Gast liegt auf Liege
+PASS 2 Modell-Lizenz dokumentiert (CC0) — Aquadrom 1.5 – 3D-Figuren: Herkunft & Lizenz
+===============
+PASS 7 Freischalt-Bedingung Wert UND Gäste in UI — {"need":{"value":6000,"guests":150},"pv":12000,"gs":0,"ok":false,"chip":"🔒 Freibad\n🏗️ 12.000/6.000\n👥 0/150"}
+PASS 7 Hoher Wert ohne Gäste reicht nicht — {"a":false,"c":true,"pv":12000}
+PASS 3 Gesicht automatisch gefunden — ✂️ Schritt 2: Gesicht ausschneiden 🤖 Gesicht automatisch gefunden – passt es? ✕
+PASS 3 Editor-Tabs (Gesicht/Körper/Badekleidung/Haare/Extras/Leben) — 😀 Gesicht|💪 Körper|🩱 Bademode|💇 Haare|🕶️ Extras|🗣️ Name & Leben
+PASS 3 Figur in IndexedDB gespeichert — {"n":1,"last":["Onkel Heinz|frueh|15"]}
+PASS 3 Eigener Gast lebt im Bad — {"x":6.5,"y":16.5,"gid":"u_mxrh4o7m","acts":6}
+PASS 7 Eigener Gast im Bild zentriert — {"sx":445.5,"sy":259.9,"W":891,"H":411,"z":3.2}
+PASS Speicherstand v15 ohne TD — {"v":15,"td":false}
+PASS Keine Konsolenfehler

@@ -8,6 +8,7 @@ import { T, M, texM, box, cyl, THEME } from './world20.js';
 import * as TX from './tex20.js';
 import { loungerModel } from './figbake.js';
 import * as SL from './slide20.js';
+import { GLB21 } from './glbmap21.js';
 // U-förmige offene Rutschenrinne, Boden auf der Kurve, Öffnung immer nach oben
 function halfpipe20(curve,steps){ const N=14, prof=[]; for(let k=0;k<=N;k++){ const a=Math.PI+k/N*Math.PI; prof.push([Math.cos(a)*0.5,(Math.sin(a)+1)*0.42]); }
   const outer=prof.map(([x,y])=>[x*1.1,y*1.06-0.04]).reverse(); const all=prof.concat(outer); const P=all.length; const pos=[], idx=[]; const up=new THREE.Vector3(0,1,0);
@@ -44,7 +45,8 @@ export function buildModel(b,wd,g,u,o={}){ const t=b.type, th=THEME[wd.id]||THEM
   if(b.buildEnd&&b.buildEnd>Date.now()&&!o.ghost){ site(b,g); return; }
   if(hasBasin(t)&&!['whirl','eiswasser'].includes(t)){ poolExtras(b,wd,g,u,o); return; }
   const lw=((rot&1)?b.h:b.w)*T, ld=((rot&1)?b.w:b.h)*T; const r=new THREE.Group(); r.position.set((b.x+b.w/2)*T,0,(b.y+b.h/2)*T); r.rotation.y=rot*PI/2; g.add(r);
-  const f=MODELS[t]; if(f) f(r,{b,L,lw,ld,wd,th,u,o,W:o.W}); else bx(r,lw*0.8,1,ld*0.8,M('#c9c2b0'),0,0,0);
+  const g21=GLB21[t]; let done21=false; try{ done21=!!(g21&&g21(r,{b,L,lw,ld,wd,th,u,o})); }catch(e){ console.warn('glb21',t,e); }
+  const f=MODELS[t]; if(done21){} else if(f) f(r,{b,L,lw,ld,wd,th,u,o,W:o.W}); else bx(r,lw*0.8,1,ld*0.8,M('#c9c2b0'),0,0,0);
   if(t==='zwerg') r.scale.setScalar(0.72);
   else if(f&&!NOFIT.has(t)) fitGrid(r,lw,ld);
   if(b.broken) brokenFx(r,u); }

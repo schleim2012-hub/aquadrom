@@ -20,7 +20,7 @@ class QB{ constructor(){ this.p=[]; this.n=[]; this.u=[]; this.i=[]; }
   geo(){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(this.u,2)); g.setIndex(this.i); return g; } }
 // ---------- Welt-Themen ----------
 export const THEME={
-  hallenbad:{ bg:'radial-gradient(ellipse at 50% 40%, #fbf4e6 0%, #e9dcc6 55%, #c9b79a 100%)', floor:()=>TX.tiles('hbF2',{n:6,cols:['#6e9fcd','#74a3cf','#6a9bca'],accent:'#c9d8e4',accentP:0.025,vary:0.07,grout:'#4a7398',chip:0.06,dirt:0.13}), tileSize:1.6, wall:'#efe2c6', band:()=>TX.tiles('hbW',{n:6,cols:['#3f86b8','#f3f1ea'],pattern:'mosaic',grout:'#c9c2b0',gloss:0.22}), trim:'#2f5f8f', cap:'#e8dcc2', base:'#cdbb98', baseTop:'grass', light:'#ffe6c0', sun:2.7, hemi:['#fff3e0','#9a8f80',1.05], exp:1.05, indoor:true, wallH:3.2, wallOut:1.5, poolTile:['#3f8fc8','#5aa2d4'], poolGrout:'#2f6f9e', rim:'#e2d5b8' },
+  hallenbad:{ bg:'radial-gradient(ellipse at 50% 40%, #fbf4e6 0%, #e9dcc6 55%, #c9b79a 100%)', floor:()=>TX.tiles('hbF3',{n:6,cols:['#e6edf0','#dde6ea','#ebf0f2'],accent:'#9cc2de',accentP:0.03,vary:0.05,grout:'#aebdc6',chip:0.04,dirt:0.08}), tileSize:1.6, wall:'#efe2c6', band:()=>TX.tiles('hbW',{n:6,cols:['#3f86b8','#f3f1ea'],pattern:'mosaic',grout:'#c9c2b0',gloss:0.22}), trim:'#2f5f8f', cap:'#e8dcc2', base:'#cdbb98', baseTop:'grass', light:'#ffe6c0', sun:2.7, hemi:['#fff3e0','#9a8f80',1.05], exp:1.05, indoor:true, wallH:3.2, wallOut:1.5, poolTile:['#3f8fc8','#5aa2d4'], poolGrout:'#2f6f9e', rim:'#e2d5b8' },
   freibad:{ bg:'radial-gradient(ellipse at 50% 35%, #fff6dc 0%, #d9ecd0 55%, #9cc48f 100%)', floor:()=>TX.grass('fbF','#5f9c3a','#86c450'), tileSize:3.2, base:'#8a6a48', baseTop:'grass', light:'#ffe6bc', sun:3.0, hemi:['#f0f4e8','#6a7a3a',1.0], exp:1.0, padB:4.2, padF:1.3, poolTile:['#3aa8e0','#55b8ea'], poolGrout:'#2f86b8', rim:'#efe8d8', deck:()=>TX.pavers('fbD','#e8dcc4') },
   strand:{ bg:'linear-gradient(180deg, #ffd9a8 0%, #ffeccc 40%, #a8e2ef 100%)', floor:()=>TX.sand('stF','#ecd39c'), tileSize:3.2, base:'#d8b878', baseTop:'sand', light:'#ffdcae', sun:3.1, hemi:['#fff2dc','#c0a070',1.05], exp:1.0, padB:3.6, padF:1.2, sea:'#2a9fd0', poolTile:['#3fb8e6','#6ac8ee'], poolGrout:'#2f8fb8', rim:'#f2e6cc', deck:()=>TX.planks('stD','#c89a64',{nails:true}) },
   alien:{ bg:'radial-gradient(circle at 14% 20%, #ffb37a 0, #e0603a 2.6%, rgba(0,0,0,0) 2.9%), radial-gradient(circle at 86% 16%, #b8f0ff 0, #5aa0e0 1.7%, rgba(0,0,0,0) 2%), radial-gradient(circle at 74% 30%, #ff8af0 0, #a040c0 0.8%, rgba(0,0,0,0) 1%), radial-gradient(1px 1px at 30% 12%, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 55% 8%, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 66% 22%, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 8% 40%, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 92% 44%, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 40% 30%, #fff, rgba(0,0,0,0)), radial-gradient(ellipse at 50% 30%, #4a2a7a 0%, #24104a 60%, #0c0620 100%)', floor:()=>TX.sand('alF2','#7a589e',{glow:true}), tileSize:3.2, base:'#4a3266', baseTop:'sand', light:'#e8d4ff', sun:2.2, hemi:['#c8a8ff','#30205a',1.15], exp:1.02, padB:3.6, padF:1.2, sea:'#1fd8c0', poolTile:['#2fd8c8','#7af0e0'], poolGrout:'#1a9a9a', rim:'#c8b0e8', deck:()=>TX.tiles('alD',{n:3,cols:['#5a3a82','#6a4a92'],grout:'#59ffe9',gloss:0.25}) },
@@ -41,6 +41,7 @@ function jointOK(W,a,b){ if(a<0||b<0||a===b) return false; const A=W.b.find(x=>x
   return !(A.x+A.w<B.x||B.x+B.w<A.x||A.y+A.h<B.y||B.y+B.h<A.y); }
 export function isWater(PC,x,z){ const i=Math.floor(x/T*Q), j=Math.floor(z/T*Q); if(i<0||j<0||i>=PC.gw||j>=PC.gh) return 0; return PC.cells[j*PC.gw+i]; }
 // ---------- Umgebung ----------
+export const ENV21={on:true};
 export function buildEnv(wd,land,W,grp,upd,PC,o={}){ const th=THEME[wd.id]||THEME.hallenbad; const [lx0,ly0,lx1,ly1]=land; const X0=lx0*T, Z0=ly0*T, X1=lx1*T, Z1=ly1*T;
   // Boden (ohne Wasserzellen)
   const fq=new QB(); const s=th.tileSize; const cw=T/Q;
@@ -53,14 +54,14 @@ export function buildEnv(wd,land,W,grp,upd,PC,o={}){ const th=THEME[wd.id]||THEM
   buildPools(th,W,grp,upd,PC,land);
   // Sockel (Diorama)
   const th2w=0.3; const padB=th.indoor?(th.wallOut||0.18)+th2w+0.07:(th.padB||0.55), padF=th.indoor?0.55:(th.padF||0.55), bh=2.4; const bx0=X0-padB, bz0=Z0-padB, bx1=X1+padF, bz1=Z1+padF;
-  const sideT=sockelTex(wd,th);
-  const sideM=texM(sideT,{roughness:0.9}); const sk=new THREE.Group(); grp.add(sk);
+  const sideT=sockelTex(wd,th); const NOS=!o.ego&&ENV21.on;
+  const sideM=texM(sideT,{roughness:0.9}); const sk=new THREE.Group(); if(!NOS) grp.add(sk);
   const sides=[[bx1-bx0,(bx0+bx1)/2,bz1,0],[bz1-bz0,bx1,(bz0+bz1)/2,Math.PI/2],[bx1-bx0,(bx0+bx1)/2,bz0,Math.PI],[bz1-bz0,bx0,(bz0+bz1)/2,-Math.PI/2]];
   for(const [L,x,z,ry] of sides){ if(wd.id==='strand'||wd.id==='alien'){ if(ry===Math.PI/2) continue; } const q=sideT.clone(); q.needsUpdate=true; q.repeat.set(L/5,1); const m=new THREE.Mesh(new THREE.PlaneGeometry(L,bh),texM(q,{roughness:0.9})); m.position.set(x,-bh/2,z); m.rotation.y=ry; sk.add(m); }
   // Randstreifen (Gras/Sand/Fliese) zwischen Land und Sockelkante
   const rimTop=th.indoor?th.floor():th.baseTop==='grass'?TX.grass('rim'+wd.id,'#5f9c3a','#7fbf4a'):th.floor(); const rs=th.indoor?th.tileSize:3;
   const rq=new QB(); const ring=[[bx0,bz0,bx1,Z0],[bx0,Z1,bx1,bz1],[bx0,Z0,X0,Z1],[X1,Z0,bx1,Z1]]; for(const [a0,c0,a1,c1] of ring){ if((wd.id==='strand'||wd.id==='alien')&&a0===X1) continue; rq.quad([a0,0,c0],[a0,0,c1],[a1,0,c1],[a1,0,c0],[0,1,0],[[a0/rs,-c0/rs],[a0/rs,-c1/rs],[a1/rs,-c1/rs],[a1/rs,-c0/rs]]); }
-  const rimM=new THREE.Mesh(rq.geo(),texM(rimTop,{roughness:th.indoor?0.28:0.95,normalScale:new THREE.Vector2(0.6,0.6)})); rimM.receiveShadow=true; rimM.position.y=-0.005; grp.add(rimM);
+  const rimM=new THREE.Mesh(rq.geo(),texM(rimTop,{roughness:th.indoor?0.28:0.95,normalScale:new THREE.Vector2(0.6,0.6)})); rimM.receiveShadow=true; rimM.position.y=-0.005; if(!NOS||th.indoor) grp.add(rimM);
   // Sockel-Kante (Abschlussleiste)
   const edgeM=M(TX.shade(th.base,0.15).replace('rgb','rgb'),{roughness:0.8}); for(const [L,x,z,ry] of sides){ if((wd.id==='strand'||wd.id==='alien')&&ry===Math.PI/2) continue; const e=box(L+0.1,0.16,0.12,edgeM,x,-0.06,z,sk,{r:0.04}); e.rotation.y=ry; }
   const geom={X0,Z0,X1,Z1,bx0,bz0,bx1,bz1,oB:th.wallOut||0.18,doors:[]};

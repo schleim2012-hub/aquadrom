@@ -1,0 +1,41 @@
+PASS Version 1.5 im Titel
+PASS 4 TD entfernt (Button, Modul, Texte, Spielstand) — {"btn":false,"mod":404,"txt":false,"st":false}
+PASS 2 40+ Gäste im Bad — sichtbar 55
+PASS 2 Blickrichtung = Laufrichtung — 0/1172 falsch
+PASS 2 Gast liegt auf Liege
+PASS 2 Modell-Lizenz dokumentiert (CC0) — Aquadrom 1.5 – 3D-Figuren: Herkunft & Lizenz
+===============
+PASS 7 Freischalt-Bedingung Wert UND Gäste in UI — {"need":{"value":6000,"guests":150},"pv":12000,"gs":0,"ok":false,"chip":"🔒 Freibad\n🏗️ 12.000/6.000\n👥 0/150"}
+PASS 7 Hoher Wert ohne Gäste reicht nicht — {"a":false,"c":true,"pv":12000}
+PASS 6 Störenfriede gespawnt — {"tr":3,"ann":true,"water":28,"sauna":90,"heat":70,"thought":true}
+PASS 6 Durchsage-Banner
+PASS 6 Security Kalle wirft Störenfried raus — kicked 1 {"st":[["idle",null,0]],"tr":[["handtuch","play","walk",17,0],["boxjunge","play","stand",17,0],["meckeroma","play","walk",17,0]]}
+PASS 6 Gedankenblasen aktiv — {"th":11,"L":"{\"date\":\"2026-12-17\",\"vomit\":0,\"slip\":0,\"krawall\":3,\"kalle\":1,\"salt\":0,\"ann\":1,\"offers\":0,\"offerNames\":[],\"vipOk\":0,\"vipBad\":0,\"strike\":0,\"hot\":0,\"cold\":0,\"sponsor\":null}"}
+PASS 6 Betrieb: Wasser/Sauna/Salz/Personal — 🔧 Betrieb 🌡️ Wassertemperatur 28 °C 26–30 °C mögen die Gäste. Kalt = kurze Bad
+PASS 6 Tageszeitung mit Schlagzeilen — Nr. 103 Ruhrpott-Kurier 0,50 DM 01.01.2000 · Unabhängig, aber nicht ganz dicht LIEGEN-MAFI
+PASS 4 Angebots-Liste — 6 Angebote
+PASS 4 Buchen bringt Geld und sperrt Bereich — {"ok":true,"closed":true,"earned":374,"id":28}
+FAIL Ausnahme — page.screenshot: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/google-chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --autoplay-policy=no-user-gesture-required --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir=/tmp/playwright_chromiumdev_profile-XhFfMm --remote-debugging-pipe --no-startup-window
+<launched> pid=474184
+[pid=474184][err] [474184:474209:1217/121230.793436:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474209:1217/121230.795281:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474209:1217/121230.795313:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474209:1217/121230.795327:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474209:1217/121230.945434:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474209:1217/121230.945464:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=474184][err] [474184:474184:1217/121230.949592:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[pid=474184] <gracefully close start>
+[pid=474184] <forcefully close>
+[pid=474184] <kill>
+[pid=474184] <will force kill>
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+ Browser logs:
+PASS Keine Konsolenfehler
+
+SUMME: 17/18 bestanden

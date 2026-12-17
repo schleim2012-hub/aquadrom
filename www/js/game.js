@@ -7,7 +7,7 @@ import * as BK from './bake.js';
 import { WORLDS,BUILD,STAFF,GUESTS,VISITOR_LINES,SPANNER_LINES,KICK_LINES,EVENTS,buildTime,XP_SEC } from './data.js';
 import * as FB from './figbake.js';
 import { customGuests,customGuest } from './figstore.js';
-import { S,save,cur,worldDef,landRect,count,nid,needXp,landCost,maxLand,today,newDay } from './state.js';
+import { startRect,S,save,cur,worldDef,landRect,count,nid,needXp,landCost,maxLand,today,newDay } from './state.js';
 import { sfx } from './audio.js';
 import { customFor } from './custom.js';
 import * as V20 from './view20.js';
@@ -24,7 +24,7 @@ G.splashSfx=(b)=>{ if(R()<0.5) sfx('splash',0.6); };
 
 export function initGame(canvas){ cv=canvas; c=cv.getContext('2d'); G.v20=!window.__no20&&V20.init20(); floorCv=document.createElement('canvas'); resize(); window.addEventListener('resize',resize); setupInput(); enterWorld(S.world,true); }
 export function resize(){ const D=window.devicePixelRatio||1; G.dpr=Math.min(D,G.dprCap||2); G.W=cv.clientWidth; G.H=cv.clientHeight; cv.width=Math.round(G.W*G.dpr); cv.height=Math.round(G.H*G.dpr); c.imageSmoothingEnabled=false; G.floorDirty=true; }
-export function enterWorld(id,first){ S.world=id; wd=worldDef(id); for(const b of S.worlds[id].b){ if(b.buildEnd&&b.buildEnd<=Date.now()){ delete b.buildEnd; delete b.buildStart; } } G.vis=[]; G.spanners=[]; G.fx=[]; G.acc=[]; G.sel=null; G.build=null; G.event=null; G.floorDirty=true; rebuildOcc(); syncStaff(); fitCam(); G.spawnT=1; G.spannerT=20+R()*20;
+export function enterWorld(id,first){ S.world=id; wd=worldDef(id); for(const b of S.worlds[id].b){ if(b.buildEnd&&b.buildEnd<=Date.now()){ delete b.buildEnd; delete b.buildStart; } } G.vis=[]; G.spanners=[]; G.fx=[]; G.acc=[]; G.sel=null; G.build=null; G.event=null; G.floorDirty=true; rebuildOcc(); syncStaff(); fitCam(); G.spawnT=1; G.spannerT=60+R()*60;
   // Startbesetzung, damit es sofort wuselt
   const n=Math.min(maxVisitors(), 3+Math.floor(maxVisitors()*0.4)); if(isOpen()) for(let i=0;i<n;i++) spawnVisitor(true);
   G.ui.world&&G.ui.world(); }
@@ -32,9 +32,10 @@ export function W(){ return cur(); }
 export function WD(){ return wd; }
 export function land(){ return landRect(wd,cur().land,cur().s20); }
 export function isOpen(W=cur()){ return W.open!==false; }
-export function entrance(){ const [x0,,,y1]=(cur().s20&&wd.start20)||wd.start; return {x:x0+2,y:y1-1}; }
+export function entrance(){ const [x0,,,y1]=startRect(wd,cur().s20); return {x:x0+2,y:y1-1}; }
+export function zMin(){ return G.W<G.H?0.27:0.42; }
 export function fitCam(){ let [x0,y0,x1,y1]=land(); if(G.v20){ x0-=1.1; y0-=1.1; x1+=0.4; y1+=0.4; } const a=iso(x0,y0),b=iso(x1,y0),cc=iso(x1,y1),d=iso(x0,y1); const minx=Math.min(a.x,d.x), maxx=Math.max(b.x,cc.x), miny=a.y-60, maxy=cc.y+10;
-  const z=Math.min((G.W-40)/(maxx-minx),(G.H-110)/(maxy-miny)); G.cam.z=clamp(z,0.45,2.2); G.cam.x=(minx+maxx)/2; G.cam.y=(miny+maxy)/2-12/G.cam.z; }
+  const z=Math.min((G.W-40)/(maxx-minx),(G.H-110)/(maxy-miny)); G.cam.z=clamp(z,zMin(),2.2); G.cam.x=(minx+maxx)/2; G.cam.y=(miny+maxy)/2-12/G.cam.z; }
 
 // ---------- Belegung & Wege ----------
 export function rebuildOcc(){ occ=[]; for(let y=0;y<wd.gh;y++){ occ.push(new Array(wd.gw).fill(0)); } for(const b of cur().b){ if(BUILD[b.type].floorItem) continue; for(let yy=b.y;yy<b.y+b.h;yy++) for(let xx=b.x;xx<b.x+b.w;xx++) if(occ[yy]&&xx<wd.gw) occ[yy][xx]=b.id; if(b.slide) for(const c of SL.tilesOf(b)) if(occ[c.y]&&c.x>=0&&c.x<wd.gw) occ[c.y][c.x]=b.id; } G.floorDirty=true; }
@@ -228,7 +229,7 @@ function spawnSpanner(papa){ const [x0,y0,x1,y1]=land(); const W=cur(); let spot
   if(!spot) return; G.spanners.push({ id:nid(), gx:spot.x+0.5, gy:spot.y+0.5, age:0, hp:papa?3:1, papa, line:pick(SPANNER_LINES), peek:0 }); if(!papa&&R()<0.5) say(G.spanners[G.spanners.length-1],'Hehe…',2); }
 export function kickSpanner(sp,mult=1,who){ if(sp.out) return; sp.hp--; const p=iso(sp.gx,sp.gy); if(sp.hp>0){ floatText(p.x,p.y-40,'Noch '+sp.hp+'x!','#fff'); sfx('hit'); return; }
   sp.out=true; const val=(6+S.level*2.2)*(sp.papa?4:1)*mult*(G.event&&G.event.id==='hitze'?2:1); earn(val,p.x,p.y-46); addXp(sp.papa?20:5); S.stats.kicks++; if(S.day) S.day.kicks++; sfx('kick'); setTimeout(()=>sfx('boing'),120);
-  G.fx.push({k:'fly',x:p.x,y:p.y,vx:(R()<0.5?-1:1)*(120+R()*80),vy:-260,rot:0,t:0,papa:sp.papa}); floatText(p.x,p.y-60,who?who+' '+pick(KICK_LINES):pick(KICK_LINES),'#ff6b6b'); G.spanners=G.spanners.filter(x=>x!==sp); }
+  G.fx.push({k:'fly',x0:p.x,y0:p.y,x:p.x,y:p.y,vx:(R()<0.5?-1:1)*(120+R()*80),vy:-260,rot:0,t:0,papa:sp.papa}); floatText(p.x,p.y-60,who?who+' '+pick(KICK_LINES):pick(KICK_LINES),'#ff6b6b'); G.spanners=G.spanners.filter(x=>x!==sp); }
 
 // ---------- Events ----------
 export function startEvent(id){ if(!isOpen()) return; const E=EVENTS[id]; const W=cur(); G.event={id,t:E.dur,dur:E.dur}; sfx(id==='amt'||id==='kinder'?'siren':'open');
@@ -271,7 +272,7 @@ export function tick(dt){ if(G.paused) return; dt=Math.min(dt,0.1); G.t+=dt; con
   if(R()<dt*G.vis.length/400) { const v=pick(G.vis); if(v&&v.state==='walk') dropLitter(v.gx,v.gy); }
   if(W.dirt.length>6&&R()<dt*0.3){ const v=pick(G.vis); if(v){ v.mood-=3; if(R()<0.3) say(v,pick(VISITOR_LINES.dirt)); } }
   // Spanner
-  if(S.level>=1){ G.spannerT-=dt*(G.event&&G.event.id==='hitze'?2:1); if(G.spannerT<=0){ if(G.spanners.length<3) spawnSpanner(S.level>=8&&R()<0.2); G.spannerT=(25+R()*35-Math.min(15,S.level))*(1+0.7*(W.staff.security||0)); } }
+  if(S.level>=1){ G.spannerT-=dt*(G.event&&G.event.id==='hitze'?2:1); if(G.spannerT<=0){ if(G.spanners.length<(S.level>=12?2:1)&&G.vis.length>=3) spawnSpanner(S.level>=8&&R()<0.15); G.spannerT=(110+R()*120-Math.min(30,S.level*1.5))*(1+0.7*(W.staff.security||0)); } }
   // 1.4: Baustellen, Tagesstatistik
   G.bcT=(G.bcT||0)+dt; if(G.bcT>0.5){ G.bcT=0; checkBuilds(); }
   G.dsT=(G.dsT||0)+dt; if(G.dsT>10&&S.day){ G.dsT=0; S.day.dirtSum+=W.dirt.length; S.day.dirtN++; if(S.day.date!==today()&&G.ui.dayRoll) G.ui.dayRoll(); }
@@ -310,13 +311,17 @@ function toGrid(wx,wy){ const a=wx/(TW/2), b=wy/(TH/2); return {x:(b+a)/2, y:(b-
 export function screenOf(wx,wy){ return {x:(wx-G.cam.x)*G.cam.z+G.W/2, y:(wy-G.cam.y)*G.cam.z+G.H/2}; }
 function setupInput(){ cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()}); if(ptrs.size===1) gest={k:'pan',moved:0,cx:G.cam.x,cy:G.cam.y}; if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const mx=(a.x+b.x)/2, my=(a.y+b.y)/2; const r=cv.getBoundingClientRect(); gest={k:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y),z:G.cam.z,moved:99,fw:toWorld(mx-r.left,my-r.top),cx0:mx-r.left,cy0:my-r.top}; } G.vel={x:0,y:0}; });
   cv.addEventListener('pointermove',e=>{ const p=ptrs.get(e.pointerId); if(!p) return; p.x=e.clientX; p.y=e.clientY; if(!gest) return;
-    if(gest.k==='pan'&&ptrs.size===1){ const dx=p.x-p.sx, dy=p.y-p.sy; gest.moved=Math.max(gest.moved,Math.hypot(dx,dy)); if(gest.moved>8){ if(G.build&&G.build.drag){ const w=toWorld(p.x,p.y-30), g=toGrid(w.x,w.y); const [bw,bh]=bsize(G.build.type,G.build.rot||0); G.build.x=Math.round(g.x-bw/2); G.build.y=Math.round(g.y-bh/2); } else { const nx=gest.cx-dx/G.cam.z, ny=gest.cy-dy/G.cam.z; const now=performance.now(), dtm=Math.max(1,now-(gest.lt||now-16)); G.vel={x:(nx-G.cam.x)/dtm*16,y:(ny-G.cam.y)/dtm*16}; gest.lt=now; G.cam.x=nx; G.cam.y=ny; clampCam(); } } }
-    if(gest.k==='pinch'&&ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); const r=cv.getBoundingClientRect(); const mx=(a.x+b.x)/2-r.left, my=(a.y+b.y)/2-r.top; G.cam.z=clamp(gest.z*d/gest.d,0.4,2.8); G.cam.x=gest.fw.x-(mx-G.W/2)/G.cam.z; G.cam.y=gest.fw.y-(my-G.H/2)/G.cam.z; clampCam(); } });
-  const up=e=>{ const p=ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if(!p||!gest) return; if(gest.k!=='pan'||gest.moved<9||(G.build&&G.build.drag)||performance.now()-(gest.lt||0)>80) G.vel={x:0,y:0}; if(gest.k==='pan'&&gest.moved<9&&performance.now()-p.t<500) tap(p.x,p.y); if(G.build) G.build.drag=false; if(ptrs.size===0) gest=null; else if(ptrs.size===1&&gest.k==='pinch'){ const q=[...ptrs.values()][0]; q.sx=q.x; q.sy=q.y; gest={k:'pan',moved:99,cx:G.cam.x,cy:G.cam.y}; } };
+    if(gest.k==='pan'&&ptrs.size===1){ const dx=p.x-p.sx, dy=p.y-p.sy; gest.moved=Math.max(gest.moved,Math.hypot(dx,dy)); if(gest.moved>8){ if(G.build){ const w=toWorld(p.x,p.y-34), g=toGrid(w.x,w.y); const [bw,bh]=bsize(G.build.type,G.build.rot||0); const nx=Math.round(g.x-bw/2), ny=Math.round(g.y-bh/2); if(nx!==G.build.x||ny!==G.build.y){ G.build.x=nx; G.build.y=ny; G.build.placed=true; G.ui.buildGhost&&G.ui.buildGhost(); } G.vel={x:0,y:0}; } else { const nx=gest.cx-dx/G.cam.z, ny=gest.cy-dy/G.cam.z; const now=performance.now(), dtm=Math.max(1,now-(gest.lt||now-16)); G.vel={x:(nx-G.cam.x)/dtm*16,y:(ny-G.cam.y)/dtm*16}; gest.lt=now; G.cam.x=nx; G.cam.y=ny; clampCam(); } } }
+    if(gest.k==='pinch'&&ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); const r=cv.getBoundingClientRect(); const mx=(a.x+b.x)/2-r.left, my=(a.y+b.y)/2-r.top; G.cam.z=clamp(gest.z*d/gest.d,zMin()*0.9,2.8); G.cam.x=gest.fw.x-(mx-G.W/2)/G.cam.z; G.cam.y=gest.fw.y-(my-G.H/2)/G.cam.z; clampCam(); } });
+  const up=e=>{ const p=ptrs.get(e.pointerId); ptrs.delete(e.pointerId); if(!p||!gest) return; if(gest.k!=='pan'||gest.moved<9||G.build||performance.now()-(gest.lt||0)>80) G.vel={x:0,y:0}; if(gest.k==='pan'&&gest.moved<9&&performance.now()-p.t<500) tap(p.x,p.y); if(G.build) G.build.drag=false; if(ptrs.size===0) gest=null; else if(ptrs.size===1&&gest.k==='pinch'){ const q=[...ptrs.values()][0]; q.sx=q.x; q.sy=q.y; gest={k:'pan',moved:99,cx:G.cam.x,cy:G.cam.y}; } };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',e=>{ ptrs.delete(e.pointerId); gest=null; });
-  cv.addEventListener('wheel',e=>{ const r=cv.getBoundingClientRect(); const fw=toWorld(e.clientX-r.left,e.clientY-r.top); G.cam.z=clamp(G.cam.z*(e.deltaY<0?1.1:0.9),0.4,2.8); G.cam.x=fw.x-(e.clientX-r.left-G.W/2)/G.cam.z; G.cam.y=fw.y-(e.clientY-r.top-G.H/2)/G.cam.z; clampCam(); e.preventDefault(); },{passive:false}); }
+  cv.addEventListener('wheel',e=>{ const r=cv.getBoundingClientRect(); const fw=toWorld(e.clientX-r.left,e.clientY-r.top); G.cam.z=clamp(G.cam.z*(e.deltaY<0?1.1:0.9),zMin()*0.9,2.8); G.cam.x=fw.x-(e.clientX-r.left-G.W/2)/G.cam.z; G.cam.y=fw.y-(e.clientY-r.top-G.H/2)/G.cam.z; clampCam(); e.preventDefault(); },{passive:false}); }
 function clampCam(){ const a=iso(0,0), b=iso(wd.gw,0), cc=iso(wd.gw,wd.gh), d=iso(0,wd.gh); G.cam.x=clamp(G.cam.x,d.x,b.x); G.cam.y=clamp(G.cam.y,a.y-80,cc.y); }
 export function tapAt(sx,sy){ tap(sx,sy); }
+// 2.1: Bau-Geist startet sichtbar in Bildmitte auf dem nächsten freien Platz
+export function ghostStart(type,rot=0,near){ const c=near||(()=>{ const w=toWorld(G.W/2,G.H*0.45); return toGrid(w.x,w.y); })(); const [bw,bh]=bsize(type,rot); const [x0,y0,x1,y1]=land(); let cx=Math.round(c.x-bw/2), cy=Math.round(c.y-bh/2); cx=clamp(cx,x0,x1-bw); cy=clamp(cy,y0,y1-bh);
+  for(let r=0;r<20;r++){ for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue; const x=cx+dx, y=cy+dy; if(x<x0||y<y0||x+bw>x1||y+bh>y1) continue; try{ if(!canPlace(type,x,y,undefined,rot)) return {x,y}; }catch(e){} } } return {x:cx,y:cy}; }
+export function ghostFollow(){ if(!G.build) return; const w=toWorld(G.W/2,G.H*0.45), g=toGrid(w.x,w.y); return g; }
 function tap(sx,sy){ const w=toWorld(sx,sy); const g=toGrid(w.x,w.y); const gx=Math.floor(g.x), gy=Math.floor(g.y); const W=cur();
   if(G.build){ const [bw,bh]=bsize(G.build.type,G.build.rot||0); G.build.x=Math.round(g.x-bw/2); G.build.y=Math.round(g.y-bh/2); G.build.placed=true; sfx('click'); G.ui.buildGhost&&G.ui.buildGhost(); return; }
   if(G.moving){ const b=G.moving; const x=Math.round(g.x-b.w/2), y=Math.round(g.y-b.h/2); if(moveB(b,x,y)){ G.moving=null; sfx('build'); G.ui.toast('Verschoben!','good'); G.ui.moveDone&&G.ui.moveDone(); G.ui.select(b); } return; }
@@ -325,7 +330,7 @@ function tap(sx,sy){ const w=toWorld(sx,sy); const g=toGrid(w.x,w.y); const gx=M
   const hitR=26/G.cam.z; for(const sp of G.spanners){ const p=iso(sp.gx,sp.gy); if(Math.hypot(w.x-p.x,w.y-(p.y-18))<hitR){ kickSpanner(sp); return; } }
   for(const v of G.vis){ if(v.drown){ const p=iso(v.gx,v.gy); if(Math.hypot(w.x-p.x,w.y-p.y+6)<hitR*1.2){ v.drown=0; addXp(8); S.stats.helps++; S.rep=clamp(S.rep+1,0,100); sfx('whistle'); floatText(p.x,p.y-30,'Gerettet! Held!','#7dffb0'); say(v,'Danke, Bademeister!'); return; } } }
   // Müll
-  for(let i=W.dirt.length-1;i>=0;i--){ const d=W.dirt[i]; const p=iso(d.x,d.y); if(Math.hypot(w.x-p.x,w.y-p.y)<20/G.cam.z+6){ W.dirt.splice(i,1); S.stats.cleans++; if(S.day) S.day.cleans++; addXp(2); sfx('clean'); G.fx.push({k:'sparkle',x:p.x,y:p.y,t:0}); floatText(p.x,p.y-14,'Sauber!','#bff'); return; } }
+  for(let i=W.dirt.length-1;i>=0;i--){ const d=W.dirt[i]; const p=iso(d.x,d.y); if(Math.hypot(w.x-p.x,w.y-p.y)<30/G.cam.z+8){ W.dirt.splice(i,1); S.stats.cleans++; if(S.day) S.day.cleans++; addXp(2); const coin=1+((R()*3)|0); S.money+=coin; S.rep=clamp(S.rep+0.2,0,100); sfx('clean'); G.fx.push({k:'sparkle',x:p.x,y:p.y,t:0}); floatText(p.x,p.y-14,'+'+coin+' Kohle · Sauber!','#bff'); G.ui.refresh&&G.ui.refresh(); return; } }
   // VIP / Besucher antippen -> Spruch
   for(const v of G.vis){ if(v.hide) continue; const p=iso(v.gx,v.gy); if(Math.hypot(w.x-p.x,w.y-(p.y-16))<14/G.cam.z+4){ const gd=GUESTS.find(x=>x.id===v.gid)||customGuest(v.gid); if(gd){ say(v,gd.quote.replace(/[„“]/g,''),3.5); G.ui.guestInfo&&G.ui.guestInfo(v,gd); sfx('click'); return; } } }
   // Gebäude
@@ -579,7 +584,7 @@ export function render(){ BK.newFrame(G.bakeMs||7); FB.pump(G.figMs||6); if(G.ve
     else if(G.moving){ const b=G.moving; const pts=[iso(b.x,b.y),iso(b.x+b.w,b.y),iso(b.x+b.w,b.y+b.h),iso(b.x,b.y+b.h)]; c.save(); c.setLineDash([4,3]); c.lineDashOffset=-t*24; poly(c,pts,'rgba(89,255,233,0.18)','#59ffe9',2); c.restore(); } }
   // FX
   for(const f of G.fx){ if(f.k==='txt'){ const a=1-f.t/1.6; c.save(); c.globalAlpha=Math.min(1,a*1.6); c.font='bold 11px "Nunito",sans-serif'; c.textAlign='center'; c.lineWidth=3; c.strokeStyle='rgba(20,20,30,0.85)'; c.strokeText(f.text,f.x,f.y-f.t*26); c.fillStyle=f.col; c.fillText(f.text,f.x,f.y-f.t*26); c.restore(); }
-    else if(f.k==='fly'){ c.save(); c.translate(f.x,f.y); c.rotate(f.rot); SP.drawChar(c,f.cid||'spanner',0,20,{t,anim:'scared',dir:0,scale:f.papa?1.1:1}); c.restore(); }
+    else if(f.k==='fly'){ if(G.v20){ const q=Math.min(1,f.t/0.6); if(q<1){ c.save(); for(let i=0;i<7;i++){ const a=i/7*6.283+f.x*0.01; const r=(6+q*22); c.fillStyle='rgba(255,255,255,'+(0.75*(1-q))+')'; c.beginPath(); c.arc(f.x0+Math.cos(a)*r,f.y0-14+Math.sin(a)*r*0.55,5+q*6,0,7); c.fill(); } c.restore(); } } else { c.save(); c.translate(f.x,f.y); c.rotate(f.rot); SP.drawChar(c,f.cid||'spanner',0,20,{t,anim:'scared',dir:0,scale:f.papa?1.1:1}); c.restore(); } }
     else if(f.k==='splash'){ SP.splashBig(c,f.x,f.y,f.t/0.7,f.L||1); }
     else if(f.k==='dust'){ ellipse(c,f.x,f.y,3+f.t*6,2+f.t*3,`rgba(220,210,190,${0.6*(1-f.t)})`); }
     else if(f.k==='spark'){ star(c,f.x,f.y,3*(1-f.t)+0.5,'#ffd23f'); }

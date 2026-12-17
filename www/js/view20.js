@@ -7,6 +7,7 @@ import { BUILD } from './data.js';
 import * as FB from './figbake.js';
 import { T, THEME, buildEnv, poolCells, M } from './world20.js';
 import { buildModel, ghostify } from './models20.js';
+import { buildOutside } from './env21.js';
 import { poolArea as poolAreaOf } from './buildings.js';
 const TW=64, TH=32;
 let R=null, scene, cam, cv, world, envGrp, bldGrp, figGrp, ghostGrp, sun, hemi, upd=[], sig='', bsig=new Map(), bobj=new Map(), PC=null, th=null, curW=null, pmrem=null, ready=false;
@@ -37,14 +38,14 @@ let shadowDirty=true; let occSig=''; let aoM=null;
 function aoBlobs(W){ if(!aoM){ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); x.filter='blur(14px)'; x.fillStyle='rgba(0,0,0,0.55)'; x.beginPath(); x.roundRect(26,26,76,76,18); x.fill(); const t=new THREE.CanvasTexture(c); const g=new THREE.PlaneGeometry(1,1); g.rotateX(-Math.PI/2); aoM=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:'#000000',opacity:0.75}),400); aoM.renderOrder=1; aoM.frustumCulled=false; scene.add(aoM); }
   const d=new THREE.Object3D(); let n=0; for(const b of W.b){ const B=BUILD[b.type]; if(B.pool||B.floorItem||n>=400) continue; d.position.set((b.x+b.w/2)*T,0.006,(b.y+b.h/2)*T); d.rotation.set(0,0,0); d.scale.set(b.w*T*1.55,1,b.h*T*1.55); d.updateMatrix(); aoM.setMatrixAt(n++,d.matrix); } aoM.count=n; aoM.instanceMatrix.needsUpdate=true; }
 export function sync(G,W,wd,land){ if(!ready) return; const es=envSig(W,wd,land);
-  if(es!==sig||curW!==wd.id){ sig=es; curW=wd.id; for(const o of envGrp.children.slice()) disposeTree(o); envGrp.clear(); upd=[]; PC=poolCells(W,wd); th=buildEnv(wd,land,W,envGrp,upd,PC); applyTheme(wd,land); shadowDirty=true; occSig=''; }
+  if(es!==sig||curW!==wd.id){ sig=es; curW=wd.id; for(const o of envGrp.children.slice()) disposeTree(o); envGrp.clear(); upd=[]; PC=poolCells(W,wd); th=buildEnv(wd,land,W,envGrp,upd,PC); try{ buildOutside(wd,land,W,envGrp,upd); }catch(e){ console.warn('env21',e); } applyTheme(wd,land); shadowDirty=true; occSig=''; }
   { const os=W.b.map(b=>b.x+','+b.y+','+b.w+','+b.h).join(';'); if(os!==occSig){ occSig=os; maskDeco(envGrp,W); try{ aoBlobs(W); }catch(e){} shadowDirty=true; } }
   const seen=new Set(); for(const b of W.b){ if(BUILD[b.type].floorItem) { seen.add(b.id); continue; } seen.add(b.id); const s=bSig(b,W); if(bsig.get(b.id)===s) continue; bsig.set(b.id,s); const old=bobj.get(b.id); if(old){ bldGrp.remove(old.g); disposeTree(old.g); } const g=new THREE.Group(); const u=[]; try{ buildModel(b,wd,g,u,{W}); }catch(e){ console.warn('model',b.type,e); } g.userData.bid=b.id; bldGrp.add(g); bobj.set(b.id,{g,u}); shadowDirty=true; }
   for(const [id,o] of bobj) if(!seen.has(id)){ bldGrp.remove(o.g); disposeTree(o.g); bobj.delete(id); bsig.delete(id); shadowDirty=true; } }
 export function resetWorld(){ sig=''; curW=null; for(const [id,o] of bobj){ bldGrp.remove(o.g); disposeTree(o.g); } bobj.clear(); bsig.clear(); }
 function disposeTree(o){ o.traverse(m=>{ if(m.geometry) m.geometry.dispose(); }); }
 function applyTheme(wd,land){ const t=THEME[wd.id]||THEME.hallenbad; document.body.style.background=t.bg; hemi.color.set(t.hemi[0]); hemi.groundColor.set(t.hemi[1]); hemi.intensity=t.hemi[2]; sun.color.set(t.light); sun.intensity=t.sun; R.toneMappingExposure=t.exp;
-  const [x0,y0,x1,y1]=land; const cx=(x0+x1)/2*T, cz=(y0+y1)/2*T, r=Math.max(x1-x0,y1-y0)*T*0.75+6; sun.position.set(cx-r*0.55,r*1.3,cz+r*0.35); sun.target.position.set(cx,0,cz); const sc=sun.shadow.camera; sc.left=-r; sc.right=r; sc.top=r; sc.bottom=-r; sc.near=0.5; sc.far=r*4; sc.updateProjectionMatrix();
+  const [x0,y0,x1,y1]=land; const cx=(x0+x1)/2*T, cz=(y0+y1)/2*T, r=Math.max(x1-x0,y1-y0)*T*0.75+20; sun.position.set(cx-r*0.55,r*1.3,cz+r*0.35); sun.target.position.set(cx,0,cz); const sc=sun.shadow.camera; sc.left=-r; sc.right=r; sc.top=r; sc.bottom=-r; sc.near=0.5; sc.far=r*4; sc.updateProjectionMatrix();
   scene.environmentIntensity=t.indoor?0.55:0.45; }
 export function poolGrid(){ return PC; }
 // ---------- Figuren als Billboards aus dem Figuren-Atlas ----------
@@ -68,7 +69,7 @@ export function figures(G,cap){ const ppm=pxPerM(G)/G.cam.z; // Welt-px pro Mete
 // ---------- Bau-Geist ----------
 let ghostKey='';
 function ghost(G){ const gb=G.build; if(!gb||!BUILD[gb.type]){ if(ghostKey){ ghostGrp.clear(); ghostKey=''; } return; } const [w,h]=(gb.rot&1)?[BUILD[gb.type].size[1],BUILD[gb.type].size[0]]:BUILD[gb.type].size; const k=gb.type+'|'+(gb.rot||0)+'|'+gb.x+'|'+gb.y+'|'+(gb.err?1:0);
-  if(k===ghostKey) return; ghostKey=k; for(const o of ghostGrp.children.slice()) disposeTree(o); ghostGrp.clear(); const fake={id:-1,type:gb.type,x:gb.x,y:gb.y,w,h,rot:gb.rot||0,lvl:1,q:1}; const g=new THREE.Group(); try{ buildModel(fake,{id:curW},g,[],{ghost:true}); }catch(e){} ghostify(g,gb.err?'#ff5040':'#50ff8c'); ghostGrp.add(g); }
+  if(k===ghostKey) return; ghostKey=k; for(const o of ghostGrp.children.slice()) disposeTree(o); ghostGrp.clear(); const fake={id:-1,type:gb.type,x:gb.x,y:gb.y,w,h,rot:gb.rot||0,lvl:1,q:1}; const g=new THREE.Group(); try{ buildModel(fake,{id:curW},g,[],{ghost:true}); }catch(e){} ghostify(g,gb.err?'#ff5040':'#50ff8c'); ghostGrp.add(g); { const col=gb.err?'#ff4a3a':'#3dff8a'; const fp=new THREE.Mesh(new THREE.PlaneGeometry(w*T-0.08,h*T-0.08),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.38,depthWrite:false})); fp.rotation.x=-Math.PI/2; fp.position.set((gb.x+w/2)*T,0.04,(gb.y+h/2)*T); fp.renderOrder=3; ghostGrp.add(fp); const eg=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w*T,0.02,h*T)),new THREE.LineBasicMaterial({color:col})); eg.position.set((gb.x+w/2)*T,0.05,(gb.y+h/2)*T); ghostGrp.add(eg); } }
 // ---------- Bild ----------
 let lastT=0;
 export function frame(G,W,wd,land,t){ if(!ready) return; const D=G.dpr; if(cv.width!==Math.round(G.W*D)||cv.height!==Math.round(G.H*D)){ R.setPixelRatio(D); R.setSize(G.W,G.H,false); }

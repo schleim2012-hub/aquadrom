@@ -4,7 +4,7 @@ import { thumb3d } from './view20.js';
 import { layout as SLY } from './slide20.js';
 import { WORLDS,BUILD,BUILD_ORDER,CATS,STAFF,GUESTS,EVENTS,QUESTS } from './data.js';
 import { S,save,cur,worldDef,needXp,landCost,maxLand,newWorld,currentQuest,questStat,count,reset } from './state.js';
-import { G,place,upgrade,sell,buyLand,hire,fire,trainStaff,wages,fmt,maxVisitors,entryFee,enterWorld,offline,startEvent,addXp,WD,fitCam,rotateB,building,buildLeft,boostBuild,boostCost,fmtDur,dayScore,dayRollover } from './game.js';
+import { G,place,upgrade,sell,buyLand,hire,fire,trainStaff,wages,fmt,maxVisitors,entryFee,enterWorld,offline,startEvent,addXp,WD,fitCam,rotateB,building,buildLeft,boostBuild,boostCost,fmtDur,dayScore,dayRollover,ghostStart } from './game.js';
 import { openEditor15 } from './editor15.js';
 import { needHTML, unlockOK, chipText } from './unlock15.js';
 import { newspaperHTML, F as F15 } from './fun15.js';
@@ -19,6 +19,8 @@ import { setVolume as musSetVol, setOn as musSetOn } from './music20.js';
 import { SLOTS,customItems,setSlot,setCrop,clearSlot } from './custom.js';
 import { IC,EVENT_IC } from './icons.js';
 import { icon3d } from './icons3d.js';
+import { gi } from './icons21.js';
+const G21=(n,c)=>'<i class="g21 '+(c||'')+'">'+gi(n)+'</i>';
 const $=s=>document.querySelector(s);
 const el=(tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; };
 let buildCat='alle', CB={};
@@ -26,24 +28,25 @@ export function initUI(cbs){ CB=cbs||{};
   const hud=el('div','','');
   hud.id='hud'; hud.innerHTML=`
    <div id="top-left">
-     <div class="pill money" id="p-money">${IC.coin}<b id="v-money">0</b><small id="v-rate"></small></div>
+     <div class="pill money" id="p-money">${G21('two-coins','coin')}<b id="v-money">0</b><small id="v-rate"></small></div>
      <div class="pill lvl" id="p-lvl"><div class="lv"><b id="v-lvl">1</b></div><div class="xpbar"><i id="v-xp"></i></div></div>
-     <div class="pill" id="p-rep">${IC.star}<b id="v-rep">50</b></div>
-     <div class="pill" id="p-vis">${IC.people}<b id="v-vis">0</b><small id="v-cap">/0</small></div>
+     <div class="pill" id="p-rep">${G21('round-star','star')}<b id="v-rep">50</b></div>
+     <div class="pill" id="p-vis">${G21('person','vis')}<b id="v-vis">0</b><small id="v-cap">/0</small></div>
+     <div class="pill" id="p-clean" title="Sauberkeit">${G21('broom','clean')}<b id="v-clean">100%</b></div>
    </div>
    <div id="top-right">
-     <button class="ibtn" id="b-day" aria-label="Tagesbilanz">${IC.star}</button>
-     <button class="ibtn" id="b-worlds" aria-label="Welten">${IC.globe}</button>
-     <button class="ibtn menu" id="b-menu" aria-label="Menü"><i class="burger"><b></b><b></b><b></b></i></button>
+     <button class="ibtn" id="b-day" aria-label="Tagesbilanz">${G21('podium','day')}</button>
+     <button class="ibtn" id="b-worlds" aria-label="Welten">${G21('world')}</button>
+     <button class="ibtn menu" id="b-menu" aria-label="Menü">${G21('hamburger-menu')}</button>
    </div>
    <div id="quest-chip"></div>
    <div id="event-banner" class="hidden"></div>
    <div id="toasts"></div>
    <div id="bottom-left">
-     <button class="mbtn main" id="b-build">${IC.build}<span>Bauen</span></button>
-     <button class="mbtn" id="b-staff">${IC.whistle}<span>Personal</span></button>
-     <button class="mbtn" id="b-ev"><i class="ic e">🎪</i><span>Events</span></button>
-     <button class="mbtn" id="b-ego"><i class="ic e">👁️</i><span>Ego</span></button>
+     <button class="mbtn main" id="b-build"><i class="t21 c-build">${gi('crane')}</i><span>Bauen</span></button>
+     <button class="mbtn" id="b-staff"><i class="t21 c-staff">${gi('whistle')}</i><span>Personal</span></button>
+     <button class="mbtn" id="b-ev"><i class="t21 c-ev">${gi('party-flags')}</i><span>Events</span></button>
+     <button class="mbtn" id="b-ego"><i class="t21 c-ego">${gi('swimfins')}</i><span>Ego</span></button>
    </div>
    <div id="menu20" class="hidden"><div class="m20box"><h3>Menü</h3><div class="m20grid">
      <button class="m20" id="b-guests">${IC.photo}<span>Eigene Gäste</span></button>
@@ -55,11 +58,13 @@ export function initUI(cbs){ CB=cbs||{};
      <button class="m20" id="b-opts">${IC.gear}<span>Optionen</span></button>
    </div></div></div>
    <div id="sel-panel" class="hidden"></div>
-   <div id="build-bar" class="hidden"><button class="cbtn no" id="bb-no">${IC.x}</button><button class="cbtn rot" id="bb-rot" aria-label="Drehen"><i>⟳</i><span>Drehen</span></button><div id="bb-info"></div><button class="cbtn ok" id="bb-ok">${IC.ok}<span>Bauen</span></button></div>
+   <div id="build-bar" class="hidden"><button class="cbtn no" id="bb-no">${G21('split-cross')}</button><button class="cbtn rot" id="bb-rot" aria-label="Drehen">${G21('clockwise-rotation')}<span>Drehen</span></button><div id="bb-info"></div><button class="cbtn ok" id="bb-ok">${G21('check-mark')}<span>Bauen</span></button></div>
    <div id="drawer" class="hidden"><div class="tabs" id="dr-tabs"></div><div class="cards" id="dr-cards"></div><button class="close" id="dr-close">${IC.x}</button></div>
    <div id="modal" class="hidden"><div class="mbox"><button class="close" id="m-close">${IC.x}</button><div id="m-body"></div></div></div>`;
-  document.body.appendChild(hud); document.body.classList.add('v20');
-  const ic3=()=>{ const map={'b-build':'build','b-staff':'whistle','b-guests':'photo','b-land':'fence','b-worlds':'globe','b-book':'book','b-quests':'list','b-opts':'gear'}; let ok=true; for(const [id,n] of Object.entries(map)){ const b=document.getElementById(id); if(!b||b.querySelector('img.ic3')) continue; const u=icon3d(n); if(!u){ ok=false; continue; } const old=b.querySelector('svg,.ic'); const im=document.createElement('img'); im.className='ic3'; im.src=u; im.alt=''; if(old) old.replaceWith(im); else b.prepend(im); } if(!ok) setTimeout(ic3,300); }; setTimeout(ic3,50);
+  document.body.appendChild(hud); document.body.classList.add('v20','v21');
+  // 2.1: Body-Zustände für Layout (Hinweis-Banner nie über offenen Menüs)
+  const vis=id=>{ const e=document.getElementById(id); return !!e&&!e.classList.contains('hidden'); }; const syncCls=()=>{ const B=document.body.classList; B.toggle('drawer',vis('drawer')); B.toggle('building',vis('build-bar')); B.toggle('modal21',vis('modal')||vis('menu20')); }; setInterval(syncCls,150); new MutationObserver(syncCls).observe(hud,{subtree:true,attributes:true,attributeFilter:['class']});
+  const ic3=()=>{ const map={'b-guests':'photo','b-land':'fence','b-book':'book','b-quests':'list','b-opts':'gear'}; let ok=true; for(const [id,n] of Object.entries(map)){ const b=document.getElementById(id); if(!b||b.querySelector('img.ic3')) continue; const u=icon3d(n); if(!u){ ok=false; continue; } const old=b.querySelector('svg,.ic'); const im=document.createElement('img'); im.className='ic3'; im.src=u; im.alt=''; if(old) old.replaceWith(im); else b.prepend(im); } if(!ok) setTimeout(ic3,300); }; setTimeout(ic3,50);
   $('#b-build').onclick=()=>{ sfx('open'); openDrawer(); }; $('#dr-close').onclick=()=>closeDrawer();
   $('#b-staff').onclick=()=>{ sfx('open'); staffModal(); }; $('#b-guests').onclick=()=>{ sfx('open'); guestsModal(); }; $('#b-land').onclick=()=>{ sfx('open'); landModal(); };
   $('#b-worlds').onclick=()=>{ sfx('open'); worldsModal(); }; $('#b-book').onclick=()=>{ sfx('open'); bookModal(); }; $('#b-quests').onclick=()=>{ sfx('open'); questModal(); }; $('#b-day').onclick=()=>{ sfx('open'); dayModal(); }; $('#b-opts').onclick=()=>{ sfx('open'); optsModal(); };
@@ -68,12 +73,12 @@ export function initUI(cbs){ CB=cbs||{};
   $('#m-close').onclick=()=>closeModal(); $('#modal').addEventListener('pointerdown',e=>{ if(e.target.id==='modal') closeModal(); });
   $('#bb-no').onclick=()=>{ G.build=null; G.moving=null; $('#build-bar').classList.add('hidden'); openDrawer(); };
   $('#bb-rot').onclick=()=>{ if(!G.build) return; G.build.rot=((G.build.rot||0)+1)&3; sfx('click'); buildGhost(); };
-  $('#bb-ok').onclick=()=>{ if(!G.build) return; const b=place(G.build.type,G.build.x,G.build.y,G.build.rot||0); if(b){ const B=BUILD[G.build.type]; if(!(B.cost<=150&&S.money>=B.cost)){ G.build=null; $('#build-bar').classList.add('hidden'); } else { G.build.placed=false; } buildGhost(); } };
+  $('#bb-ok').onclick=()=>{ if(!G.build) return; const b=place(G.build.type,G.build.x,G.build.y,G.build.rot||0); if(b){ const B=BUILD[G.build.type]; if(!(B.cost<=150&&S.money>=B.cost)){ G.build=null; $('#build-bar').classList.add('hidden'); } else { const gs=ghostStart(G.build.type,G.build.rot||0,{x:G.build.x+0.5,y:G.build.y+0.5}); G.build.x=gs.x; G.build.y=gs.y; G.build.placed=true; } buildGhost(); } };
   G.ui={ toast, refresh, select, levelUp, event:eventBanner, buildGhost, world:()=>{ refresh(); closeDrawer(); select(null); }, guestInfo, dayRoll:()=>{ const r=dayRollover(); if(r) dayModal(r); }, moveDone:()=>{ $('#move-hint')&&$('#move-hint').remove(); } };
   refresh(); setInterval(refreshLight,250);
 }
 export function toast(msg,kind='',dur){ const t=el('div','toast '+kind,msg); $('#toasts').appendChild(t); const d=dur||(kind==='ann'||kind==='ev'?5200:2800); setTimeout(()=>t.classList.add('out'),d); setTimeout(()=>t.remove(),d+500); while($('#toasts').children.length>2) $('#toasts').firstChild.remove(); }
-function refreshLight(){ if(!S) return; $('#v-money').textContent=fmt(S.money); const n=needXp(S.level); $('#v-lvl').textContent=S.level; $('#v-xp').style.width=Math.min(100,S.xp/n*100)+'%'; $('#v-rep').textContent=Math.round(S.rep); $('#v-vis').textContent=G.vis.length; $('#v-cap').textContent='/'+maxVisitors();
+function refreshLight(){ if(!S) return; $('#v-money').textContent=fmt(S.money); const n=needXp(S.level); $('#v-lvl').textContent=S.level; $('#v-xp').style.width=Math.min(100,S.xp/n*100)+'%'; $('#v-rep').textContent=Math.round(S.rep); { const dn=(cur().dirt||[]).length; const cl=Math.max(0,100-dn*6); const ce=$('#v-clean'); if(ce){ ce.textContent=cl+'%'; ce.style.color=cl<50?'#ff8a7a':cl<80?'#ffd23f':''; } } $('#v-vis').textContent=G.vis.length; $('#v-cap').textContent='/'+maxVisitors();
   const r=cur().rate||0; $('#v-rate').textContent=r>0.05?'+'+(r*60).toFixed(0)+'/min':'';
   const q=currentQuest(); const chip=$('#quest-chip'); if(q){ const v=questStat(q); if(v>=q.goal){ S.quest++; S.money+=q.money; addXp(q.xp); sfx('win'); toast('Auftrag erledigt: '+q.text+' · +'+fmt(q.money)+' Kohle, +'+q.xp+' XP','good'); save(); }
     chip.innerHTML=`${IC.list}<span>${q.text}</span><b>${Math.min(v,q.goal)}/${q.goal}</b><i style="width:${Math.min(100,v/q.goal*100)}%"></i>`; chip.classList.remove('hidden'); } else chip.classList.add('hidden');
@@ -93,7 +98,7 @@ function closeDrawer(){ $('#drawer').classList.add('hidden'); if(!G.build){ $('#
 function fillCards(){ const box=$('#dr-cards'); const sl=box.scrollLeft; box.innerHTML=''; const wd=WD();
   for(const k of BUILD_ORDER){ const B=BUILD[k]; if(buildCat!=='alle'&&B.cat!==buildCat) continue; if(B.worlds&&!B.worlds.includes(S.world)&&S.world!=='liminal') continue; const locked=S.level<B.lvl; const poor=S.money<B.cost;
     const c=el('button','card'+(locked?' locked':poor?' poor':''),`<canvas width="200" height="150"></canvas><b>${B.name}</b><span class="cost">${locked?IC.lock+' Level '+B.lvl:IC.coin+fmt(B.cost)}</span>`); c.dataset.type=k;
-    c.onclick=()=>{ if(locked){ toast(B.name+' gibt’s ab Level '+B.lvl,'bad'); sfx('bad'); return; } if(poor){ toast('Zu wenig Kohle für '+B.name,'bad'); sfx('bad'); return; } sfx('click'); G.build={type:k,x:0,y:0,placed:false,rot:0}; closeDrawer(); $('#build-bar').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#b-td').classList.add('hidden'); buildGhost(); };
+    c.onclick=()=>{ if(locked){ toast(B.name+' gibt’s ab Level '+B.lvl,'bad'); sfx('bad'); return; } if(poor){ toast('Zu wenig Kohle für '+B.name,'bad'); sfx('bad'); return; } sfx('click'); const gs=ghostStart(k,0); G.build={type:k,x:gs.x,y:gs.y,placed:true,rot:0}; closeDrawer(); $('#build-bar').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#b-td')?.classList.add('hidden'); buildGhost(); };
     box.appendChild(c); const cv=c.querySelector('canvas'); thumb20(cv,k,1,wd); if(locked) c.title=B.desc; }
   box.scrollLeft=sl; }
 function buildGhost(){ if(!G.build){ $('#build-bar').classList.add('hidden'); $('#bottom-left').classList.remove('hidden'); } refreshLight(); }

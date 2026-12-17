@@ -86,7 +86,9 @@ function blit(c,fr,x,y,o){ if(!fr||fr.pg<0) return false; const pg=pages[fr.pg];
   else c.drawImage(pg,fr.x,fr.y,fr.w,fr.h,X,Yy,dw,dh);
   if(o.alpha!=null||o.tint) c.restore(); RES.W=dw; RES.H=dh; RES.top=Yy; return RES; }
 const RES={W:0,H:0,top:0};
-export function draw(c,id,x,y,o={}){ let anim=o.anim||'stand'; if(!NF[anim]) anim='stand'; const n=NF[anim]; let fi; const seed=o.seed||0;
+// 2.1: einheitliche, realistische Größen (Erwachsene ≈1,60–1,90 m, Kinder deutlich kleiner)
+const NORM=new Map(); export function normH(id){ if(NORM.has(id)) return NORM.get(id); const sp=specOf(id); if(!sp){ return 1; } const h=sp.h||1; const t=sp.kid?Math.min(0.7,Math.max(0.56,h)):sp.monster?Math.min(1.12,Math.max(0.9,h)):Math.min(1.07,Math.max(0.93,h)); const f=t/h; NORM.set(id,f); return f; }
+export function draw(c,id,x,y,o={}){ { const nf=normH(id); if(nf!==1) o=Object.assign({},o,{scale:(o.scale||1)*nf}); } let anim=o.anim||'stand'; if(!NF[anim]) anim='stand'; const n=NF[anim]; let fi; const seed=o.seed||0;
   if(anim==='walk') fi=Math.floor(((o.ph||0)/0.8)*n+seed)%n; else fi=Math.floor((o.t||0)*(FPS[anim]||1)+seed*0.37)%n; if(fi<0) fi+=n; if(o.fi!=null) fi=o.fi%n;
   const fid=o.fkk?(id+'#'+o.fkk):id; const dir=o.dir??1; let fr=get(key(fid,anim,dir,fi,o.v||0));
   if(!fr&&o.fkk){ fr=frames.get(key(id,anim,dir,fi,o.v||0)); }

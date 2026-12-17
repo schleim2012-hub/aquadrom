@@ -46,6 +46,7 @@ class IB{ constructor(){ this.g=new Map(); }
   build(grp,o={}){ const d=new THREE.Object3D(); let n=0; for(const e of this.g.values()){ const m=new THREE.InstancedMesh(geo(e.gk),e.mat,e.list.length); const tl=[]; e.list.forEach((a,i)=>{ d.position.set(a[0],a[1],a[2]); d.rotation.set(a[7],a[6],a[8],'YXZ'); d.scale.set(a[3],a[4],a[5]); d.updateMatrix(); m.setMatrixAt(i,d.matrix); if(a[9]) tl.push([i,a[9][0],a[9][1],d.matrix.clone()]); }); m.castShadow=o.cast!==false; m.receiveShadow=true; if(tl.length) m.userData.decal=tl; m.instanceMatrix.needsUpdate=true; m.computeBoundingSphere(); m.userData.deco=1; grp.add(m); n+=e.list.length; } return n; } }
 // Boden-Deko unter Gebäuden ausblenden (billig: nur Matrizen)
 const ZM=new THREE.Matrix4().makeScale(0,0,0);
+export const START_EMPTY=true; // 2.1: keine vorplatzierten Spinde/Duschen/Bänke/Bodenkram im Bad
 export function maskDeco(grp,W){ const occ=new Set(); for(const b of W.b){ for(let y=b.y;y<b.y+b.h;y++) for(let x=b.x;x<b.x+b.w;x++) occ.add(x+','+y); }
   grp.traverse(o=>{ const L=o.userData&&o.userData.decal; if(!L) return; for(const [i,tx,ty,mx] of L) o.setMatrixAt(i,occ.has(tx+','+ty)?ZM:mx); o.instanceMatrix.needsUpdate=true; }); }
 function hash(s){ let h=7; for(const ch of s) h=(h*31+ch.charCodeAt(0))%2147483647; return h||7; }
@@ -107,21 +108,21 @@ function hallenbad(c){ const {D,F,g,rr}=c; const {X0,Z0,X1,Z1,oB}=g; const nz=Z0
   const nearDoor=(dir,u)=>g.doors.some(d=>d.dir===dir&&Math.abs(d.u-u)<0.95);
   const shower=(x,z,alongN)=>{ const dx=alongN?0:1, dz=alongN?1:0; D.add('cyl',chrome,x,1.05,z,0.025,2.1,0.025); D.add('box',chrome,x+dx*0.14,2.08,z+dz*0.14,alongN?0.03:0.28,0.03,alongN?0.28:0.03); D.add('cyl',chrome,x+dx*0.28,2.04,z+dz*0.28,0.085,0.05,0.085); D.add('box',chrome,x+dx*0.03,1.1,z+dz*0.03,0.1,0.14,0.1); F.add('disk',drain,x+dx*0.38,0.008,z+dz*0.38,0.07,1,0.07); F.add('disk',wet,x+dx*0.42+(rr()-0.5)*0.2,0.006,z+dz*0.42+(rr()-0.5)*0.2,0.32+rr()*0.2,1,0.28); };
   // Nordgang
-  let k=0; for(let x=wx+1.1;x<X1-0.5;x+=1.75,k++){ if(nearDoor('n',x)){ plant(c,x+0.8,nz+0.35,0.75,pm); continue; } const m=k%5;
+  let k=0; for(let x=wx+1.1;x<X1-0.5;x+=1.75,k++){ if(nearDoor('n',x)){ continue; } const m=k%5; if(START_EMPTY&&m!==4){ continue; }
     if(m===0||m===3){ bench(c,x,nz+0.42,true,1.5,wood,steel); D.add('box',tw[k%5],x-0.42,1.15,nz+0.03,0.36,0.62,0.025); D.add('box',tw[(k+2)%5],x+0.42,1.15,nz+0.03,0.36,0.62,0.025); D.add('cyl6',chrome,x-0.42,1.48,nz+0.04,0.015,0.08,0.015); D.add('cyl6',chrome,x+0.42,1.48,nz+0.04,0.015,0.08,0.015); }
     else if(m===1) plant(c,x,nz+0.42,1.15,pm);
     else if(m===2){ for(const s of [-0.55,0,0.55]) shower(x+s,nz,true); D.add('box',M('#9fc6e0',{transparent:true,opacity:0.35,roughness:0.05}),x+0.85,1.0,nz+0.4,0.03,1.8,0.75); D.add('box',M('#9fc6e0',{transparent:true,opacity:0.35,roughness:0.05}),x-0.85,1.0,nz+0.4,0.03,1.8,0.75); }
     else { D.add('torus',red,x,1.45,nz+0.06,0.22,0.22,0.22,0,-Math.PI/2); D.add('box',M('#ffffff'),x,1.45,nz+0.06,0.06,0.5,0.03); plant(c,x+0.55,nz+0.35,0.8,pm); D.add('box',M('#e8e4da',{roughness:0.4}),x-0.45,0.5,nz+0.22,0.35,1.0,0.35); D.add('box',M('#5aa0d8',{roughness:0.2,transparent:true,opacity:0.8}),x-0.45,1.15,nz+0.22,0.22,0.3,0.22); } }
   // Westgang: Spinde, Bänke, Pflanzen, Duschen
-  k=0; for(let z=nz+1.25;z<Z1-0.6;z+=1.85,k++){ const m=k%4;
+  k=0; for(let z=nz+1.25;z<Z1-0.6;z+=1.85,k++){ const m=k%4; if(START_EMPTY) continue;
     if(m<2){ for(let s=0;s<3;s++){ const zz=z-0.5+s*0.5, cm=lockC[(k>>1)%3]; D.add('box',cm,wx+0.24,0.95,zz,0.46,1.9,0.47); D.add('box',drain,wx+0.472,1.64,zz,0.01,0.025,0.28); D.add('box',drain,wx+0.472,1.57,zz,0.01,0.025,0.28); D.add('box',chrome,wx+0.478,1.0,zz+0.15,0.02,0.12,0.035); D.add('box',M('#f6f2e8'),wx+0.474,1.32,zz,0.01,0.07,0.12); } bench(c,wx+1.0,z,false,1.3,wood,steel); }
     else if(m===2) plant(c,wx+0.42,z,1.25,pm); else for(const s of [-0.55,0,0.55]) shower(wx,z+s,false); }
-  plant(c,wx+0.45,nz+0.45,1.5,pm); plant(c,wx+1.1,nz+0.4,0.9,pm);
+  if(!START_EMPTY){ plant(c,wx+0.45,nz+0.45,1.5,pm); plant(c,wx+1.1,nz+0.4,0.9,pm); }
   aoStrips(c,nz,wx,X1,Z1);
   // Boden: Zierband aus dunklen Fliesen entlang der Hallenkante (unter Gebäuden ausgeblendet)
   { const bandM=M('#2f5f94',{roughness:0.3}), bandL=M('#e8eef2',{roughness:0.3}); const [lx0,ly0,lx1,ly1]=c.land; eachFree(c,(tx,ty)=>{ const e=[]; if(ty===ly0) e.push('n'); if(ty===ly1-1) e.push('s'); if(tx===lx0) e.push('w'); if(tx===lx1-1) e.push('e'); for(const d of e){ const cx=(tx+0.5)*T, cz=(ty+0.5)*T, o=T/2-0.42; if(d==='n'||d==='s'){ const z=cz+(d==='n'?-o:o); F.add('flat',bandM,cx,0.004,z,T,1,0.26,0,0,0,[tx,ty]); F.add('flat',bandL,cx,0.0045,z+(d==='n'?0.17:-0.17),T,1,0.05,0,0,0,[tx,ty]); } else { const x=cx+(d==='w'?-o:o); F.add('flat',bandM,x,0.004,cz,0.26,1,T,0,0,0,[tx,ty]); F.add('flat',bandL,x+(d==='w'?0.17:-0.17),0.0045,cz,0.05,1,T,0,0,0,[tx,ty]); } } }); }
   // Boden: Pfützen, Abläufe
-  const wet2=M('#d8eeff',{transparent:true,opacity:0.22,roughness:0.02,depthWrite:false}); eachFree(c,(tx,ty)=>{ const r=rr(); if(r<0.12) F.add('disk',wet2,(tx+0.2+rr()*0.6)*T,0.005,(ty+0.2+rr()*0.6)*T,0.25+rr()*0.35,1,0.18+rr()*0.25,rr()*3,0,0,[tx,ty]); else if(r<0.17) F.add('flat',drain,(tx+0.5)*T,0.006,(ty+0.5)*T,0.2,1,0.2,0,0,0,[tx,ty]); }); }
+  const wet2=M('#d8eeff',{transparent:true,opacity:0.22,roughness:0.02,depthWrite:false}); eachFree(c,(tx,ty)=>{ const r=rr(); if(r<0.12) F.add('disk',wet2,(tx+0.2+rr()*0.6)*T,0.005,(ty+0.2+rr()*0.6)*T,0.25+rr()*0.35,1,0.18+rr()*0.25,rr()*3,0,0,[tx,ty]); else if(r<0.17&&!START_EMPTY) F.add('flat',drain,(tx+0.5)*T,0.006,(ty+0.5)*T,0.2,1,0.2,0,0,0,[tx,ty]); }); }
 
 // ---------- Freibad ----------
 function freibad(c){ const {D,F,g,rr,grp,th}=c; const {X0,Z0,X1,Z1,bx0,bz0,bx1,bz1}=g;
@@ -278,8 +279,8 @@ function hallExtra(c){ const {D,F,g,rr,PC}=c; const {X0,Z0,X1,Z1}=g; const pool=
   const yel=M('#ffd23f',{roughness:0.5}), drn=M('#5a646c',{metalness:0.6,roughness:0.4}), wet=M('#e8f6ff',{transparent:true,opacity:0.28,roughness:0.02,depthWrite:false}), kb=[M('#ff7a3a',{roughness:0.6}),M('#3a9ad8',{roughness:0.6}),M('#ffd23f',{roughness:0.6})], ball=M('#ff4f6a',{roughness:0.4});
   eachFree(c,(tx,ty)=>{ const r=rr(), x=(tx+0.2+rr()*0.6)*T, z=(ty+0.2+rr()*0.6)*T, tl=[tx,ty];
     if(r<0.14) F.add('disk',wet,x,0.005,z,0.25+rr()*0.35,1,0.18+rr()*0.25,rr()*3,0,0,tl);
-    else if(r<0.2) F.add('cyl',drn,x,0.006,z,0.09,0.01,0.09,0,0,0,tl);
-    else if(r<0.225){ D.add('box',yel,x,0.22,z-0.06,0.28,0.45,0.02,0,-0.25,0,tl); D.add('box',yel,x,0.22,z+0.06,0.28,0.45,0.02,0,0.25,0,tl); }
+    else if(START_EMPTY){ } else if(r<0.2) F.add('cyl',drn,x,0.006,z,0.09,0.01,0.09,0,0,0,tl);
+    else if(START_EMPTY){ } else if(r<0.225){ D.add('box',yel,x,0.22,z-0.06,0.28,0.45,0.02,0,-0.25,0,tl); D.add('box',yel,x,0.22,z+0.06,0.28,0.45,0.02,0,0.25,0,tl); }
     else if(r<0.245){ for(let i=0;i<3;i++) D.add('box',kb[(rr()*3)|0],x,0.02+i*0.035,z,0.32,0.03,0.22,rr()*0.3,0,0,tl); }
     else if(r<0.255) D.add('sph',ball,x,0.12,z,0.12,0.12,0.12,0,0,0,tl); }); }
 export function buildDeco(wd,th,land,W,grp,upd,PC,o,g){ const D=new IB(), F=new IB(); let sd=hash(wd.id); const rr=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };

@@ -1,0 +1,5 @@
+import fs from 'fs'; import {execSync} from 'child_process';
+const P=JSON.parse(fs.readFileSync('picks.json')); const C={c1:JSON.parse(fs.readFileSync('c1.json')),c2:JSON.parse(fs.readFileSync('c2.json')),c3:JSON.parse(fs.readFileSync('c3.json'))}; fs.mkdirSync('raw',{recursive:true}); const meta={};
+await Promise.all(Object.entries(P).map(async([n,[f,k,i]])=>{ const a=C[f][k][i]; if(!a){console.log('fehlt',n);return;} meta[n]={id:a.id,name:a.name,author:a.author,license:a.lic,url:'https://www.blenderkit.com/asset-gallery-detail/'+a.id+'/'};
+  if(fs.existsSync('raw/'+n+'.glb')) return; const j=await (await fetch(a.gltf+'?scene_uuid=6a1f2b9e-0000-4000-8000-000000000001')).json(); const u=j.filePath; const b=Buffer.from(await (await fetch(u)).arrayBuffer()); fs.writeFileSync('raw/'+n+'.glb',b); }));
+fs.writeFileSync('meta.json',JSON.stringify(meta,null,1)); console.log(Object.keys(meta).length);

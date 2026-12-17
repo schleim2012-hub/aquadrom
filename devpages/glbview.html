@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#fff"><canvas id="c"></canvas><script type="module">
+import * as THREE from '../www/lib/three.module.js'; import {GLTFLoader} from '../www/lib/GLTFLoader.js'; import {MeshoptDecoder} from '../www/lib/meshopt_decoder.module.js'; import {RoomEnvironment} from '../www/lib/RoomEnvironment.js';
+const q=new URLSearchParams(location.search); const dir=q.get('dir')||'art-src/bk/raw/'; const names=q.get('n').split(','); const S=+(q.get('s')||220), COLS=+(q.get('cols')||8); const rows=Math.ceil(names.length/COLS);
+const cv=document.getElementById('c'); const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true}); R.setSize(COLS*S,rows*S); R.setScissorTest(true); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.ACESFilmicToneMapping;
+const L=new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const pm=new THREE.PMREMGenerator(R); const env=pm.fromScene(new RoomEnvironment(),0.04).texture; const stats={};
+for(let i=0;i<names.length;i++){ const n=names[i]; const sc=new THREE.Scene(); sc.background=new THREE.Color('#e8eef0'); sc.environment=env; sc.add(new THREE.HemisphereLight('#fff','#888',1.2)); const d=new THREE.DirectionalLight('#fff',2); d.position.set(5,10,7); sc.add(d);
+  console.log('L',n); try{ const g=await L.loadAsync('../'+dir+n+'.glb'); const o=g.scene; sc.add(o); const bb=new THREE.Box3().setFromObject(o); const sz=bb.getSize(new THREE.Vector3()); let tris=0, mats=new Set(), tex=new Set(), meshes=0; o.traverse(m=>{ if(m.isMesh){ meshes++; const ge=m.geometry; tris+=(ge.index?ge.index.count:ge.attributes.position.count)/3; (Array.isArray(m.material)?m.material:[m.material]).forEach(mt=>{ mats.add(mt.uuid); for(const k of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']) if(mt[k]&&mt[k].image) tex.add(mt[k].image.width+'x'+mt[k].image.height); }); } });
+    stats[n]={size:[sz.x,sz.y,sz.z].map(v=>+v.toFixed(2)),min:[bb.min.x,bb.min.y,bb.min.z].map(v=>+v.toFixed(2)),tris:Math.round(tris),meshes,mats:mats.size,tex:[...tex].join(' '),anim:g.animations.length};
+    const c=bb.getCenter(new THREE.Vector3()); const r=Math.max(sz.x,sz.y,sz.z)*0.75; const cam=new THREE.OrthographicCamera(-r,r,r,-r,-100,100); const F=new THREE.Vector3(1,0.8,1).normalize(); cam.position.copy(c).addScaledVector(F,20); cam.lookAt(c);
+    const x=(i%COLS)*S, y=(rows-1-Math.floor(i/COLS))*S; R.setViewport(x,y,S,S); R.setScissor(x,y,S,S); R.render(sc,cam);
+  }catch(e){ stats[n]={err:String(e)}; } }
+window.STATS=stats; window.DONE=true;
+</script></body></html>

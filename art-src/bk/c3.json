@@ -1,0 +1,2699 @@
+{
+ "dusche2": [
+  {
+   "id": "d2f47279-47f9-4c70-9fa8-e01a076ee9eb",
+   "name": "Shower Head",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3427,
+   "sz": 20060,
+   "dim": [
+    0.2,
+    1.34,
+    0.47
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/d2f4727947f94c709fa8e01a076ee9eb/files/thumbnail_40c5d414-5103-4f49-bc7d-a38c3c373890.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/a713ce0b-9091-42fd-8f52-eda566fd453a/",
+   "author": "Abraham Ballesteros",
+   "sc": 4.2
+  },
+  {
+   "id": "9ca486a8-3569-469a-8579-910ce25a360f",
+   "name": "Modern Shower",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2726,
+   "sz": 88784,
+   "dim": [
+    0.22,
+    2.16,
+    0.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9ca486a83569469a8579910ce25a360f/files/thumbnail_82023864-3369-474a-87e1-f40ed5e5c941.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/ab93a1a8-5e03-405f-b2eb-91a837ea46b7/",
+   "author": "Rina Bothma",
+   "sc": 4.15
+  },
+  {
+   "id": "f3fa9826-be4d-4fac-a98f-a07cb4979f04",
+   "name": "Shower door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2220,
+   "sz": 326360,
+   "dim": [
+    1.42,
+    0.15,
+    2.21
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f3fa9826be4d4faca98fa07cb4979f04/files/thumbnail_4ef4d341-8e76-4aec-a3fb-502438cd3147.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/cdb5f6db-0151-41aa-a3c9-8f44c472d8de/",
+   "author": "Mesk911 ",
+   "sc": 4.07
+  },
+  {
+   "id": "88fc48cd-03a8-40d3-9e3e-ea2380d261be",
+   "name": "Frosted Shower Panel",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 46,
+   "sz": 19648,
+   "dim": [
+    1.7,
+    2.97,
+    1.76
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/88fc48cd03a840d39e3eea2380d261be/files/thumbnail_1648131d-32f1-4e3c-83b2-8fc21ada9bfa.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e7b229a9-9ac6-4570-b06e-8bcc60f94771/",
+   "author": "MR POLY ",
+   "sc": 3.9
+  },
+  {
+   "id": "9e8856fc-539f-4710-a983-9080c0482eb1",
+   "name": "Shower faucet - IDDIS Slide",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3491,
+   "sz": 317760,
+   "dim": [
+    0.26,
+    0.15,
+    0.52
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9e8856fc539f4710a9839080c0482eb1/files/thumbnail_943e773d-cbcc-4e01-8d65-cd72748e055a.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b55fbbce-66de-4c0a-977e-ac03bbc04b37/",
+   "author": "Sam Mos",
+   "sc": 3.466666666666667
+  },
+  {
+   "id": "1e6e4496-cf9c-4455-8bfc-86e6484b6a1c",
+   "name": "Shower Set",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 59598,
+   "sz": 221728,
+   "dim": [
+    0.45,
+    1.52,
+    0.59
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1e6e4496cf9c44558bfc86e6484b6a1c/files/thumbnail_f6e68981-9241-41a1-8105-daaa147d7edf.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e9d3906c-55c9-4641-a8b2-8746627a7e89/",
+   "author": "Abraham Ballesteros",
+   "sc": 3.25
+  },
+  {
+   "id": "37372689-3a6b-400e-848e-ec36bce9943e",
+   "name": "Shower set",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 33675,
+   "sz": 175304,
+   "dim": [
+    0.6,
+    2.05,
+    0.61
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/373726893a6b400e848eec36bce9943e/files/thumbnail_f7fd1a1b-8c8a-49fb-a102-4eba60f6bb21.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f7ae9103-58dc-4cc4-829e-f814f54a9ac0/",
+   "author": "Abraham Ballesteros",
+   "sc": 3.2
+  },
+  {
+   "id": "666b6d7f-141d-4ed6-a9bb-1d8919b80666",
+   "name": "Shower set",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 54488,
+   "sz": 254200,
+   "dim": [
+    0.41,
+    1.34,
+    0.51
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/666b6d7f141d4ed6a9bb1d8919b80666/files/thumbnail_e4d80c6d-bf37-441a-a576-64d0130181b8.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/1b812bfb-f899-48a0-88e6-112b14bbeafe/",
+   "author": "Abraham Ballesteros",
+   "sc": 3.2
+  },
+  {
+   "id": "dd441b73-b459-48ca-ac9a-43573dc36ed7",
+   "name": "Shower corner",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 26654,
+   "sz": 742920,
+   "dim": [
+    0.73,
+    0.73,
+    2.09
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/dd441b73b45948caac9a43573dc36ed7/files/thumbnail_23d90c43-a95a-4244-a5fe-44758e3f980c.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/67d7b909-217a-4259-87ae-cfff9f575791/",
+   "author": "Jan Holinka",
+   "sc": 3.2
+  },
+  {
+   "id": "13b37967-9c41-475f-a1e8-a85f84cb2b8e",
+   "name": "Shower Set",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 59616,
+   "sz": 300256,
+   "dim": [
+    0.66,
+    1.76,
+    0.52
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/13b379679c41475fa1e8a85f84cb2b8e/files/thumbnail_4e4fc5f2-1861-46fc-ac52-347f2a67588b.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/169f1a1b-e16e-45a5-9f18-516565e314d3/",
+   "author": "Abraham Ballesteros",
+   "sc": 3.15
+  },
+  {
+   "id": "720946ff-bdac-44a7-b6b1-eb0ce4329916",
+   "name": "Bathtube",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6017,
+   "sz": 790460,
+   "dim": [
+    1.65,
+    0.88,
+    0.81
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/720946ffbdac44a7b6b1eb0ce4329916/files/thumbnail_16c83d4c-17ea-4d4d-930a-9fbc780c64fb.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/90a8e49d-5070-48bf-8a1f-21c889de8499/",
+   "author": "Mohammad Saeed",
+   "sc": 3
+  },
+  {
+   "id": "cae5bb5d-af8a-473a-a0b7-ec387563a411",
+   "name": "Bathtube",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6017,
+   "sz": 797940,
+   "dim": [
+    1.65,
+    0.88,
+    0.81
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/cae5bb5daf8a473aa0b7ec387563a411/files/thumbnail_df150415-661f-4831-9d18-928b2362de9f.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/0da52d4c-23fb-44c1-99a1-794febab7f6a/",
+   "author": "Mohammad Saeed",
+   "sc": 2.9
+  }
+ ],
+ "schirm2": [
+  {
+   "id": "df3f6ecf-08e7-4b02-8f44-3046762de452",
+   "name": "Sliding patio door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6032,
+   "sz": 380120,
+   "dim": [
+    1.77,
+    0.16,
+    2.02
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/df3f6ecf08e74b028f443046762de452/files/thumbnail_6c98aa6a-3bc8-4e51-b447-c7c09c29ccec.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/18e1a135-8087-4d50-aff8-affd215795b1/",
+   "author": "Flareworks Studio",
+   "sc": 4.8
+  },
+  {
+   "id": "b4ddef10-6be1-4816-8dbb-659a92406bc0",
+   "name": "Outdoor garden stool",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3462,
+   "sz": 463804,
+   "dim": [
+    0.4,
+    0.4,
+    0.48
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b4ddef106be148168dbb659a92406bc0/files/thumbnail_942cb67b-b5eb-4820-8dc8-8e43cb561f3c.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b605d0ad-96ee-477e-b5dc-4478a3bcb5a7/",
+   "author": "Kate White",
+   "sc": 4.678571428571429
+  },
+  {
+   "id": "c93a2917-1c54-44c9-b8fe-a5d17adc92b4",
+   "name": "Sliding multi pane window",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3968,
+   "sz": 784996,
+   "dim": [
+    2.42,
+    0.08,
+    1.51
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c93a29171c5444c9b8fea5d17adc92b4/files/thumbnail_a499c007-c8a8-4228-a4d9-44183f26ec51.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b818d71e-694a-46c8-b614-8af69c712cad/",
+   "author": "Flareworks Studio",
+   "sc": 4.5
+  },
+  {
+   "id": "0c5cbe11-9dba-4271-b610-5d2dedd49a81",
+   "name": "Garden Grass Free",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1,
+   "sz": 307500,
+   "dim": [
+    2,
+    2,
+    0
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0c5cbe119dba4271b6105d2dedd49a81/files/thumbnail_37cf4098-6301-48e0-bf4b-121966e79255.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/56cb37ec-3ad8-433f-aa38-464a610e695d/",
+   "author": "Amanpreet Bajwa",
+   "sc": 4.25
+  },
+  {
+   "id": "67b96d5d-117c-4395-8525-d8e76a963682",
+   "name": "IKEA Nämmarö Outdoor Folding Chair",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4547,
+   "sz": 200212,
+   "dim": [
+    0.5,
+    0.51,
+    0.81
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/67b96d5d117c43958525d8e76a963682/files/thumbnail_f5789a16-ef2f-4716-9e95-759991d1287e.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/54898c4d-b598-4464-8de1-2e370385be3a/",
+   "author": "Mohammed Hossain",
+   "sc": 4.199999999999999
+  },
+  {
+   "id": "8914b9c7-8ed2-4382-b6d2-6c4edee6073f",
+   "name": "Modern Pergola",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2280,
+   "sz": 573740,
+   "dim": [
+    5.75,
+    8.15,
+    3.96
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/8914b9c78ed24382b6d26c4edee6073f/files/thumbnail_476dcc95-2b4d-4226-a9cc-8bf26c07a30e.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/32e2e2cf-686b-44ba-91bf-a85b3efd3e78/",
+   "author": "FortaMesh Moezzi",
+   "sc": 3.95
+  },
+  {
+   "id": "f1e40154-97e5-4b46-a0fd-6024f59814f4",
+   "name": "Stella garden Spot Light",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2065,
+   "sz": 92752,
+   "dim": [
+    0.05,
+    0.38,
+    0.57
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f1e4015497e54b46a0fd6024f59814f4/files/thumbnail_20a9f22e-18fe-4ecc-8d7a-452b7302a162.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c9c9eb2a-4dac-433b-bfc2-bec0f49f921e/",
+   "author": "maikon oribka",
+   "sc": 3.8
+  },
+  {
+   "id": "e6fea9e8-0e65-4426-a247-e7fb7d828f1d",
+   "name": "Pergola garden",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1566,
+   "sz": 518304,
+   "dim": [
+    3.47,
+    5.72,
+    3.48
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e6fea9e80e654426a247e7fb7d828f1d/files/thumbnail_4f4c3f32-9d34-48e0-ae36-8bb7eb8a9712.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e231ed2a-519b-4ec2-bdbc-7a9dbb851c08/",
+   "author": "Tomasz Czerniak",
+   "sc": 3.716666666666667
+  },
+  {
+   "id": "bbd52785-8e7a-443c-bde0-5f86efd42c04",
+   "name": "IKEA Äpplarö Bench",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1374,
+   "sz": 510268,
+   "dim": [
+    1.12,
+    0.4,
+    0.43
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/bbd527858e7a443cbde05f86efd42c04/files/thumbnail_9439beef-ae7d-4c24-98c3-107fc5a51f96.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/afeaf428-bc9c-4bef-a98a-acd8bc0ae352/",
+   "author": "Mohammed Hossain",
+   "sc": 3.7
+  },
+  {
+   "id": "1ba37168-d21d-4d9f-a514-34992bbc2e03",
+   "name": "Garden Shovel",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 14745,
+   "sz": 241460,
+   "dim": [
+    0.37,
+    1.62,
+    0.1
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1ba37168d21d4d9fa51434992bbc2e03/files/thumbnail_5a924b50-6363-49c4-9615-68a76c97c6b6.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/70f99148-a267-4548-aad3-3ab1f660879d/",
+   "author": "Adeel afzal",
+   "sc": 3.6500000000000004
+  },
+  {
+   "id": "08b78d93-d350-4351-a2c9-e66e6faf3c6c",
+   "name": "White sliding double door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 37781,
+   "sz": 607624,
+   "dim": [
+    0.16,
+    1.56,
+    2.03
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/08b78d93d3504351a2c9e66e6faf3c6c/files/thumbnail_66e30417-0ca2-42b9-a33e-0b314c1f494e.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/15be329b-d419-41a9-9aeb-a87e5a5ef1dd/",
+   "author": "Flareworks Studio",
+   "sc": 3.5444444444444443
+  },
+  {
+   "id": "cbbf1525-d61c-435b-8ddc-67430cbbbccb",
+   "name": "Blu Dot Ridge Outdoor Lounge Chair",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 986,
+   "sz": 176020,
+   "dim": [
+    1.03,
+    0.91,
+    0.78
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/cbbf1525d61c435b8ddc67430cbbbccb/files/thumbnail_5c518445-6213-4a56-9f54-293792ee9cfa.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/27381175-696c-44b0-a9dc-096ae4e43b69/",
+   "author": "Mohammed Hossain",
+   "sc": 3.25
+  }
+ ],
+ "kabine": [
+  {
+   "id": "5a0213d5-0a6f-46f5-ba8c-cd4cb6c0a92d",
+   "name": "Basic Toilet Water Closet",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 4463,
+   "sz": 287440,
+   "dim": [
+    0.67,
+    0.42,
+    0.85
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/5a0213d50a6f46f5ba8ccd4cb6c0a92d/files/thumbnail_16e5a751-d263-4469-a52a-2c04431400bf.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/9bed472e-d8ca-4800-a573-e41d1aea2882/",
+   "author": "/Unwrapped ",
+   "sc": 5.5
+  },
+  {
+   "id": "f4756589-6735-4065-9f4a-0dba40f5ec51",
+   "name": "Toilet paper dispenser",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 345,
+   "sz": 6004,
+   "dim": [
+    0.13,
+    0.15,
+    0.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f4756589673540659f4a0dba40f5ec51/files/thumbnail_556eb173-48c8-4f22-a296-bd2abafba827.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/1379244e-919e-4ee7-b620-98ac8c7dc048/",
+   "author": "Remy Drijkoningen",
+   "sc": 5.316666666666666
+  },
+  {
+   "id": "b4367fa0-7a4c-4940-8338-17a4179115f4",
+   "name": "Toilet (Wall Hung Toilet)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1627,
+   "sz": 176636,
+   "dim": [
+    0.4,
+    0.93,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b4367fa07a4c4940833817a4179115f4/files/thumbnail_6d5a708d-f031-49ac-aa33-2826f5a4b0d4.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/957ae26f-ab4c-412c-a573-c479d09993d4/",
+   "author": "Mohammad Saeed",
+   "sc": 4.65
+  },
+  {
+   "id": "42de42b1-3ff7-45ed-8d05-6b89ef34c6e2",
+   "name": "Toilet (Wall Hung Toilet)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1627,
+   "sz": 191096,
+   "dim": [
+    0.4,
+    0.93,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/42de42b13ff745ed8d056b89ef34c6e2/files/thumbnail_f654013d-cb29-4991-81a1-12b05927f65b.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c1d41dc1-2563-4c4e-ba89-77d491f50a71/",
+   "author": "Mohammad Saeed",
+   "sc": 4.6
+  },
+  {
+   "id": "bd13bd28-5b63-46c1-b972-3ea46cc3f45c",
+   "name": "Toilet (Wall Hung Toilet)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1627,
+   "sz": 180876,
+   "dim": [
+    0.4,
+    0.93,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/bd13bd285b6346c1b9723ea46cc3f45c/files/thumbnail_fd836f6c-1160-4e0c-b5df-2d78653fdfda.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/131ce25f-3004-4db1-8cc0-de43649b13b5/",
+   "author": "Mohammad Saeed",
+   "sc": 4.4
+  },
+  {
+   "id": "3bec0994-b2f2-45c0-944f-02f73421bb59",
+   "name": "Plastic Toilet Brush",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2440,
+   "sz": 140116,
+   "dim": [
+    0.12,
+    0.12,
+    0.37
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/3bec0994b2f245c0944f02f73421bb59/files/thumbnail_7aca1c80-ee81-445d-a8ad-d32d776f5364.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/a110b355-0218-4696-8ef8-8d672d9ba847/",
+   "author": "FriskyTater ",
+   "sc": 4.35
+  },
+  {
+   "id": "91256c23-64bd-43f9-b38f-44096a719906",
+   "name": "Wall Hung Toilet",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4338,
+   "sz": 531916,
+   "dim": [
+    0.49,
+    1.27,
+    0.74
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/91256c2364bd43f9b38f44096a719906/files/thumbnail_1b9ab91f-2f5d-4c58-b9da-370f8c210393.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c40c1675-070b-47c5-b8e2-0fa9edf35310/",
+   "author": "Abin Suresh",
+   "sc": 4.2
+  },
+  {
+   "id": "23f38727-187c-4e74-8bdc-7aaa3529d754",
+   "name": "Wall hung toilet",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4583,
+   "sz": 157696,
+   "dim": [
+    0.36,
+    0.93,
+    0.55
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/23f38727187c4e748bdc7aaa3529d754/files/thumbnail_79d8a744-c758-4e7e-b870-6cfef66eb94d.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/da2da2cc-9a0a-457e-b4be-03a9075c86ad/",
+   "author": "Agustin Paternoster",
+   "sc": 4.199999999999999
+  },
+  {
+   "id": "4fb4a38a-8755-48d5-bb3b-7d3b21dec061",
+   "name": "Toilet (Wall Hung Toilet)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1627,
+   "sz": 176636,
+   "dim": [
+    0.4,
+    0.93,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/4fb4a38a875548d5bb3b7d3b21dec061/files/thumbnail_aa73e3fb-8b1e-4652-827d-97fb813fe221.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5aab7745-00a9-4c0f-837d-ca91b6f15f81/",
+   "author": "Mohammad Saeed",
+   "sc": 4.15
+  },
+  {
+   "id": "0e4a2f46-1084-4657-aea7-4bba9f641104",
+   "name": "Squat toilet",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 1470,
+   "sz": 29732,
+   "dim": [
+    0.6,
+    0.5,
+    0.26
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0e4a2f4610844657aea74bba9f641104/files/thumbnail_86f44efb-1c88-402f-b58f-9e353ba30eba.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d54808ea-ec4c-4394-870a-a72e0f0a1298/",
+   "author": "Hamed Rashidi",
+   "sc": 3.95
+  },
+  {
+   "id": "fbf8264b-bac0-41af-9acf-af6156e3ed06",
+   "name": "Toilet (Wall Hung Toilet)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1627,
+   "sz": 186824,
+   "dim": [
+    0.4,
+    0.93,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/fbf8264bbac041af9acfaf6156e3ed06/files/thumbnail_835320ef-7aaa-44da-aad0-ca9ca29078eb.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/1f5bba6a-72b8-45c1-8b9a-770b49a83914/",
+   "author": "Mohammad Saeed",
+   "sc": 3.9499999999999997
+  },
+  {
+   "id": "96c5c364-51e0-42f3-8631-2174e028a51d",
+   "name": "Empty",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 588,
+   "sz": 168464,
+   "dim": [
+    0.17,
+    0.16,
+    0.1
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/96c5c36451e042f386312174e028a51d/files/thumbnail_292ae4e5-39d9-4f06-81f6-cd5809c78c73.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/78999178-f04a-4930-9a60-0aa0e7c957cc/",
+   "author": "Michal Stetina",
+   "sc": 3.9000000000000004
+  }
+ ],
+ "gebaeude": [
+  {
+   "id": "7cf970b3-74d3-457b-bf18-8cd074c0ac64",
+   "name": "Old Japanese Store",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 249,
+   "sz": 393260,
+   "dim": [
+    8.16,
+    8.21,
+    6.16
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/7cf970b374d3457bbf188cd074c0ac64/files/thumbnail_cb8da1c1-000b-426f-83c4-abad1a7b68be.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/fc7b742e-5904-4c27-ac93-c2ff829511a3/",
+   "author": "Fridqeir Haynura",
+   "sc": 6.199999999999999
+  },
+  {
+   "id": "534d7f87-bfab-4709-af38-1ed7271670c0",
+   "name": "Store",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 5163,
+   "sz": 108912,
+   "dim": [
+    9.38,
+    19.66,
+    8.71
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/534d7f87bfab4709af381ed7271670c0/files/thumbnail_c67989c5-230f-4a1f-bdb9-9acca72e8b24.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5d72f5ad-0b9a-4a24-a6bd-b995ce1f2d7a/",
+   "author": "Alexander ",
+   "sc": 6.029999999999999
+  },
+  {
+   "id": "8300f698-cdba-4cd9-98cd-a705878c6a46",
+   "name": "Commercial building lowpoly 09",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 3071,
+   "sz": 222372,
+   "dim": [
+    1.58,
+    1.59,
+    0.87
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/8300f698cdba4cd998cda705878c6a46/files/thumbnail_a8d3cd0a-6b2b-4ea9-b5ef-323714fbc567.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/07986bdf-136d-4f85-9b6f-0350ed612eb3/",
+   "author": "sahra javid",
+   "sc": 5.7333333333333325
+  },
+  {
+   "id": "af8705b8-9d84-41ca-b19f-be8e48f06c53",
+   "name": "Medieval Building",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 58118,
+   "sz": 1032304,
+   "dim": [
+    12.9,
+    10.07,
+    10.54
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/af8705b89d8441cab19fbe8e48f06c53/files/thumbnail_17c882d5-2388-4bf3-8ac1-f0c08e596e71.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d4060578-bf04-4e21-9e98-05d71a988515/",
+   "author": "Reza NeoMasyaf",
+   "sc": 5.6
+  },
+  {
+   "id": "e8a2f615-14bf-4b14-9919-4ff0221163b9",
+   "name": "Brazilian Mixed-Use Commercial Building",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 798,
+   "sz": 901804,
+   "dim": [
+    9.97,
+    9.09,
+    11.14
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e8a2f61514bf4b1499194ff0221163b9/files/thumbnail_6b8d2188-b188-48d3-89dd-caed4c3130d6.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/08561a07-b25b-4d7b-95ab-7b290c16699b/",
+   "author": "Guinter Ramos",
+   "sc": 4.45
+  },
+  {
+   "id": "e001aa29-79d4-474a-b995-b66b4080f8dd",
+   "name": "Rubbish Bin Store Garbage",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 1494,
+   "sz": 349100,
+   "dim": [
+    5.86,
+    4.21,
+    3.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e001aa2979d4474ab995b66b4080f8dd/files/thumbnail_bf91a827-da6f-4ef9-bef0-1912615ecd13.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/716ad706-8cd0-4557-94a3-6660141aadc0/",
+   "author": "Kamil Macieja",
+   "sc": 4.1
+  },
+  {
+   "id": "78693b5d-b268-4482-a3da-82a25dcd9cf5",
+   "name": "Modern Church Building",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 193,
+   "sz": 1309676,
+   "dim": [
+    6.94,
+    11.69,
+    6.82
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/78693b5db2684482a3da82a25dcd9cf5/files/thumbnail_a2cbed28-4ddd-4bbe-b359-26c904326eac.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/1b36026f-d5f4-4f6a-b8da-92e053b081ca/",
+   "author": "Guinter Ramos",
+   "sc": 4.05
+  },
+  {
+   "id": "849f8b95-d185-491d-a5e7-85671db8d4e3",
+   "name": "Fire Sprinkler Ceiling Mounted",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4049,
+   "sz": 425996,
+   "dim": [
+    0.06,
+    0.06,
+    0.04
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/849f8b95d185491da5e785671db8d4e3/files/thumbnail_33bfe770-af9e-437f-bcf3-82948716b618.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/cc032750-f202-4572-928b-17a676dec2d2/",
+   "author": "FriskyTater ",
+   "sc": 3.7666666666666666
+  },
+  {
+   "id": "dd135f43-f39c-4765-b227-3915226d0b2c",
+   "name": "Hanging Shop Sign Stand",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6690,
+   "sz": 500472,
+   "dim": [
+    0.49,
+    0.49,
+    1.09
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/dd135f43f39c4765b2273915226d0b2c/files/thumbnail_24fee6d1-6320-4df4-bb44-2561f5f008d3.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/97b30a48-76d2-41ef-bd3e-07b4640b3c33/",
+   "author": "Lea Khushika",
+   "sc": 3.6999999999999997
+  },
+  {
+   "id": "e77b8027-843a-4c42-956b-b903bf0441ad",
+   "name": "Desk",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 153,
+   "sz": 608484,
+   "dim": [
+    1.73,
+    0.73,
+    0.74
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e77b8027843a4c42956bb903bf0441ad/files/thumbnail_aea7b705-e31b-425c-8d9a-8e5b9455caad.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/2343c577-f38d-448f-88e3-6ca0b9caf850/",
+   "author": "Ján Staňo",
+   "sc": 3.633333333333333
+  },
+  {
+   "id": "66dc35aa-ae8e-417e-ad51-fa3892d50caf",
+   "name": "Lego building toy blocks",
+   "lic": "royalty_free",
+   "style": "anime",
+   "fc": 11142,
+   "sz": 441820,
+   "dim": [
+    0.08,
+    0.02,
+    0.03
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/66dc35aaae8e417ead51fa3892d50caf/files/thumbnail_563ef452-9ab3-4b74-b78e-0df4b116e188.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/4ba82e5e-6da4-4fa7-9de8-7be354a5df59/",
+   "author": "(Cartoon Style) Mojin Pastel",
+   "sc": 3.6
+  },
+  {
+   "id": "1060b379-0019-4f5f-ba15-1b422234816c",
+   "name": "Metal Window Grille",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 150,
+   "sz": 142356,
+   "dim": [
+    1.24,
+    0.07,
+    1
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1060b37900194f5fba151b422234816c/files/thumbnail_3b290290-97b0-4e35-8a59-5240141ac057.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/ec3c151a-effc-4374-b797-f3fa5faa32f7/",
+   "author": "Adeel afzal",
+   "sc": 3.55
+  }
+ ],
+ "fassade": [
+  {
+   "id": "74ffd6eb-c25a-4c95-8259-4f1d94119ae5",
+   "name": "Rust glass door",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 628,
+   "sz": 109464,
+   "dim": [
+    2.05,
+    0.46,
+    2.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/74ffd6ebc25a4c9582594f1d94119ae5/files/thumbnail_86c42fc3-eee1-4672-9f30-d71c6ee6099a.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/0d662f3d-63ce-4474-b60a-499be85c2c9c/",
+   "author": "Free poly",
+   "sc": 5
+  },
+  {
+   "id": "69eba973-1a47-4a91-b828-3ee8accda169",
+   "name": "Green rust glass door",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 628,
+   "sz": 165080,
+   "dim": [
+    2.05,
+    0.46,
+    2.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/69eba9731a474a91b8283ee8accda169/files/thumbnail_17202917-ac14-4fc3-aa8a-cd150ffd18d8.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e89eb596-9068-43c8-a5e2-e33777e860d9/",
+   "author": "Free poly",
+   "sc": 4.9
+  },
+  {
+   "id": "6ede020d-4b92-472f-9f43-3406721d9926",
+   "name": "Entrance Roof",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 6229,
+   "sz": 418008,
+   "dim": [
+    3.23,
+    2.9,
+    3.79
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6ede020d4b92472f9f433406721d9926/files/thumbnail_88eecb73-7b5b-41ea-9e7d-3bffec0f6b35.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f6645b4c-5f07-44e6-adfe-e57e04a32fd1/",
+   "author": "Reza NeoMasyaf",
+   "sc": 4.75
+  },
+  {
+   "id": "1b244232-66c0-48d2-903f-541cffbb5341",
+   "name": "Entrance Roof",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 7573,
+   "sz": 346952,
+   "dim": [
+    3.24,
+    2.93,
+    3.64
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1b24423266c048d2903f541cffbb5341/files/thumbnail_3d30d8fa-b76b-448c-b149-7fca9e98b39b.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/714bc84c-67d7-463a-85f7-8c4940e9803f/",
+   "author": "Reza NeoMasyaf",
+   "sc": 4.65
+  },
+  {
+   "id": "e4e51ec5-4428-412e-b4e1-5ad70eebc3f3",
+   "name": "Glass Door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3065,
+   "sz": 386816,
+   "dim": [
+    0.91,
+    0.16,
+    2.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e4e51ec54428412eb4e15ad70eebc3f3/files/thumbnail_56cc6022-c1cf-4d78-b474-f58cd5a23dc1.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f24e18e2-535f-4602-9783-6222accfb30e/",
+   "author": "Calebe Moreira",
+   "sc": 4.59
+  },
+  {
+   "id": "44be1e58-5deb-4a3b-bf04-388081c14a50",
+   "name": "Entrance Roof",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 6693,
+   "sz": 319156,
+   "dim": [
+    3.24,
+    2.93,
+    3.76
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/44be1e585deb4a3bbf04388081c14a50/files/thumbnail_0ea29f73-c89a-4edf-971d-51856eb9c783.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/35c94fb7-90b3-4b38-b0fc-da4e4ea8a450/",
+   "author": "Reza NeoMasyaf",
+   "sc": 4.449999999999999
+  },
+  {
+   "id": "693de827-1159-4856-875f-d4cbc12e1278",
+   "name": "Glass Interior Door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 5950,
+   "sz": 101768,
+   "dim": [
+    1.06,
+    0.14,
+    2.26
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/693de82711594856875fd4cbc12e1278/files/thumbnail_17504a05-d201-4c0a-b394-0e0efc62f27c.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/35d7d043-9212-4ec8-ad93-96c650846f16/",
+   "author": "Ken Xie",
+   "sc": 4.2
+  },
+  {
+   "id": "fbae559e-2258-465d-810e-9b2f7108c8b8",
+   "name": "Wood Glass Double Door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 754,
+   "sz": 335484,
+   "dim": [
+    1.7,
+    0.15,
+    2.64
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/fbae559e2258465d810e9b2f7108c8b8/files/thumbnail_630af112-25aa-4d47-9313-26c46e47219f.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/9ff2ac9e-2273-4bad-9a95-bf3f7c428837/",
+   "author": "LTD Archviz Studio ",
+   "sc": 4.2
+  },
+  {
+   "id": "c95935b4-2c18-428e-8f7d-a2db0a881293",
+   "name": "Glass Metal Door",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 654,
+   "sz": 1519568,
+   "dim": [
+    2.52,
+    0.21,
+    2.45
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c95935b42c18428e8f7da2db0a881293/files/thumbnail_34fb408e-d690-4e45-a9a2-f63bda772e45.jpg.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/2900e61e-4e33-4a4c-956a-9ab8150c1735/",
+   "author": "Free poly",
+   "sc": 3.6500000000000004
+  },
+  {
+   "id": "bc56da24-c68e-4a2a-8b06-678d6576374d",
+   "name": "Cupboard 900  450 1800 mm Half Glass Door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 248,
+   "sz": 71980,
+   "dim": [
+    0.9,
+    0.45,
+    1.81
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/bc56da24c68e4a2a8b06678d6576374d/files/thumbnail_1da169c8-4627-4990-a75b-c0b1d7177167.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/7701cc3a-60ca-403c-ae37-d7e3dea2afa0/",
+   "author": "The Doctor By Design ",
+   "sc": 3.5666666666666664
+  },
+  {
+   "id": "b54701c9-8bdf-422b-9178-0a0dd975e2ce",
+   "name": "Window with sliding door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 546,
+   "sz": 716408,
+   "dim": [
+    2.2,
+    0.15,
+    2.1
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b54701c98bdf422b91780a0dd975e2ce/files/thumbnail_c78be56d-3043-4520-b59c-9aeae2a44338.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/cebd6d64-dd29-44c7-8c62-d6106819952d/",
+   "author": "Robert Restu Pambudi",
+   "sc": 3.48
+  },
+  {
+   "id": "f3fa9826-be4d-4fac-a98f-a07cb4979f04",
+   "name": "Shower door",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2220,
+   "sz": 326360,
+   "dim": [
+    1.42,
+    0.15,
+    2.21
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f3fa9826be4d4faca98fa07cb4979f04/files/thumbnail_4ef4d341-8e76-4aec-a3fb-502438cd3147.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/cdb5f6db-0151-41aa-a3c9-8f44c472d8de/",
+   "author": "Mesk911 ",
+   "sc": 3.4699999999999998
+  }
+ ],
+ "bus": [
+  {
+   "id": "1519a074-1306-4f44-9235-4f62f06a144e",
+   "name": "Monster Truck Blue",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 4693,
+   "sz": 122980,
+   "dim": [
+    2.93,
+    5.44,
+    3.28
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1519a07413064f4492354f62f06a144e/files/thumbnail_1b2d6fcb-534a-4d34-a17e-4f5bcda0ca93.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/7d59d29a-96a5-4d50-b934-b25f8ca3ba71/",
+   "author": "Ceyhun Sevilmiş",
+   "sc": 7.949999999999999
+  },
+  {
+   "id": "a78e3a9b-710a-4958-a2d3-f55e781cb10e",
+   "name": "Monster Truck Orange",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 4693,
+   "sz": 125244,
+   "dim": [
+    2.93,
+    5.44,
+    3.28
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/a78e3a9b710a4958a2d3f55e781cb10e/files/thumbnail_47b03cac-48b0-44fc-8e7b-d73f6a13fc0c.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/3c66e570-f599-4fb6-ba10-855d5cf0a469/",
+   "author": "Ceyhun Sevilmiş",
+   "sc": 7.733333333333334
+  },
+  {
+   "id": "e84f656e-acf0-4e07-81f0-bc81c265cf08",
+   "name": "Low poly tanker truck",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 108,
+   "sz": 48804,
+   "dim": [
+    2.73,
+    7.45,
+    2.88
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e84f656eacf04e0781f0bc81c265cf08/files/thumbnail_695a14b6-cf80-4fb7-998d-1c73cb387b7e.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b53fcf38-e893-48cb-a52c-0d669aad3138/",
+   "author": "Gabriel Dobrachinski",
+   "sc": 7.65
+  },
+  {
+   "id": "3b6557cd-c3c2-4364-a1da-e2560aaad1cd",
+   "name": "Monster Truck Orange",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 4693,
+   "sz": 124536,
+   "dim": [
+    2.93,
+    5.44,
+    3.28
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/3b6557cdc3c24364a1dae2560aaad1cd/files/thumbnail_9d3f8980-1e8d-41ed-a567-4f3abb84b4af.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5375e805-ddab-4af1-8a68-4e055795645c/",
+   "author": "Ceyhun Sevilmiş",
+   "sc": 7.55
+  },
+  {
+   "id": "eecfa352-7208-4bd7-928e-27c3960d67e8",
+   "name": "Low poly box truck",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 178,
+   "sz": 49192,
+   "dim": [
+    2.4,
+    7.45,
+    3.44
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/eecfa35272084bd7928e27c3960d67e8/files/thumbnail_32dd6624-820d-41d1-820c-f614b9a444ad.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/6b08fe4b-7575-4c1e-a8e3-f2b31e0f54ea/",
+   "author": "Gabriel Dobrachinski",
+   "sc": 7.5
+  },
+  {
+   "id": "9a140faa-799c-4305-8c0c-b66fd5fdf12b",
+   "name": "Low-poly chiller truck",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 858,
+   "sz": 155924,
+   "dim": [
+    2.88,
+    6.87,
+    3.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9a140faa799c43058c0cb66fd5fdf12b/files/thumbnail_d8b7edb4-b80e-43a5-aa02-44eb8e740c81.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c2e89805-4945-4de7-8114-f7bb86c8ca64/",
+   "author": "imiserygoat ",
+   "sc": 7.1
+  },
+  {
+   "id": "ddcb8045-b0c5-4da2-8e4b-be62b2b1a373",
+   "name": "Low-poly long-truck",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1966,
+   "sz": 261692,
+   "dim": [
+    3.15,
+    11.93,
+    3.94
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ddcb8045b0c54da28e4bbe62b2b1a373/files/thumbnail_be090625-5b2e-4715-b947-94e314d2d56c.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/6471866e-fa92-4d41-a885-cea08368ed70/",
+   "author": "imiserygoat ",
+   "sc": 7.05
+  },
+  {
+   "id": "e91c8292-5569-4951-96f9-46f928e59852",
+   "name": "Pick Up 3D Illustration",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 2027,
+   "sz": 289736,
+   "dim": [
+    2.2,
+    4.28,
+    2.2
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e91c82925569495196f946f928e59852/files/thumbnail_897c4808-aca6-4ad1-bf01-fc563fc73917.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f8207d96-e017-4608-85b4-d93f329694d0/",
+   "author": "Robert Restu Pambudi",
+   "sc": 7.05
+  },
+  {
+   "id": "0d3e0308-a963-4768-bdb9-0e16614e60e5",
+   "name": "Low-poly tipper truck",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1838,
+   "sz": 284176,
+   "dim": [
+    2.71,
+    6.9,
+    2.94
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0d3e0308a9634768bdb90e16614e60e5/files/thumbnail_3f3fadec-3454-4f23-9249-49a44df0c6ee.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c162d8e1-f3ae-4cc4-84e2-c8371b80e910/",
+   "author": "imiserygoat ",
+   "sc": 7
+  },
+  {
+   "id": "c831ddc9-29df-493b-b63b-23bb0166b1b5",
+   "name": "Mexican Bus Stop (Parabus) lowpoly",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 22339,
+   "sz": 197944,
+   "dim": [
+    3.02,
+    6.34,
+    2.79
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c831ddc929df493bb63b23bb0166b1b5/files/thumbnail_cdbfe36f-d68e-4c1f-aa3a-1c6a8adbf5d4.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d341a042-c775-440f-b5cc-544929b4472c/",
+   "author": "Orlando Ibarra",
+   "sc": 4.95
+  },
+  {
+   "id": "6d24af77-beaf-4938-abca-166ac39138cd",
+   "name": "Taiwan Bus Station",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2367,
+   "sz": 128648,
+   "dim": [
+    4.87,
+    1.77,
+    2.44
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6d24af77beaf4938abca166ac39138cd/files/thumbnail_7fd855a4-191d-4917-814c-2379e5c38eb3.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/67aeee8b-baf2-4312-8e88-d67526fb45d4/",
+   "author": "Tamamo Yoru",
+   "sc": 4.5
+  },
+  {
+   "id": "9ee65449-a793-4f6e-859f-b0d406d42963",
+   "name": "Loading dock",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 487,
+   "sz": 72020,
+   "dim": [
+    0.88,
+    3.57,
+    4.95
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9ee65449a7934f6e859fb0d406d42963/files/thumbnail_88f1680d-723f-4841-a5de-f36abf7d1eab.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e948b1db-7fcf-422b-acd7-db08b79b0055/",
+   "author": "Antoine Bagattini",
+   "sc": 3.5
+  }
+ ],
+ "verkehr": [
+  {
+   "id": "1b775f58-e2e5-432c-9d9f-72971d7ff944",
+   "name": "Traffic Cone Sign Low-Poly",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 208,
+   "sz": 163836,
+   "dim": [
+    0.4,
+    0.4,
+    0.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1b775f58e2e5432c9d9f72971d7ff944/files/thumbnail_e961c704-631e-46d5-97f3-f98d963b9f0e.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/11b702fe-f6e9-46bf-bf4d-6a4c431187f2/",
+   "author": "Dane J",
+   "sc": 7.4
+  },
+  {
+   "id": "3b5d2ac1-66d1-4057-9035-d88feb8237b7",
+   "name": "Healing light animation",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1698,
+   "sz": 800544,
+   "dim": [
+    1.55,
+    1.55,
+    2.81
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/3b5d2ac166d140579035d88feb8237b7/files/thumbnail_eb42572a-f9e4-494f-bcb7-091874f7b1ef.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/83cf65bf-df4d-49c3-addb-ea5920a2732c/",
+   "author": "Klo Works",
+   "sc": 7.300000000000001
+  },
+  {
+   "id": "f78d7200-bba4-4449-92a4-79d9c57d5a38",
+   "name": "Traffic Cone (Low Poly)",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 308,
+   "sz": 43416,
+   "dim": [
+    0.41,
+    0.41,
+    0.5
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f78d7200bba4444992a479d9c57d5a38/files/thumbnail_e1f0f300-21f1-4141-b41f-47b08dcb643d.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/752e4fbf-3002-4939-a2d7-6b9795a99e4f/",
+   "author": "Oyster Studio",
+   "sc": 7.3
+  },
+  {
+   "id": "c702a0a4-3718-4585-b8a7-0ffcaeaf2367",
+   "name": "Low Poly Street Pack",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 16454,
+   "sz": 204232,
+   "dim": [
+    3.3,
+    2.8,
+    1.42
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c702a0a437184585b8a70ffcaeaf2367/files/thumbnail_4b2895ab-3a0d-485c-bc06-52e05ab184ca.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/01547fc0-8981-41bf-8766-9c72d249b903/",
+   "author": "Zuhaib Khoso",
+   "sc": 7.216666666666667
+  },
+  {
+   "id": "730f9990-b01a-4c9c-b30c-98d79f55f40c",
+   "name": "Traffic Cone Warning LowPoly",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 224,
+   "sz": 148808,
+   "dim": [
+    0.4,
+    0.4,
+    0.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/730f9990b01a4c9cb30c98d79f55f40c/files/thumbnail_8f0df6c9-d10b-433e-b1d0-d21ab3470d13.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5fc9831e-e6bf-4c97-bdae-9ef8e2a0bdb1/",
+   "author": "Dane J",
+   "sc": 6.95
+  },
+  {
+   "id": "b91bb5b3-3e1f-4e87-b65f-c957fa500b32",
+   "name": "Traffic Light",
+   "lic": "royalty_free",
+   "style": "anime",
+   "fc": 2987,
+   "sz": 625348,
+   "dim": [
+    0.93,
+    0.67,
+    2.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b91bb5b33e1f4e87b65fc957fa500b32/files/thumbnail_15181987-295a-46b2-bc2a-d74f8849ed00.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/96583d7c-023c-4162-bcad-03711d4ac16e/",
+   "author": "3dquads blender",
+   "sc": 6.5
+  },
+  {
+   "id": "4d2cf9e5-526a-4034-82ac-5dbf5ee304c9",
+   "name": "Traffic Cone Orange",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 684,
+   "sz": 233492,
+   "dim": [
+    0.45,
+    0.45,
+    0.91
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/4d2cf9e5526a403482ac5dbf5ee304c9/files/thumbnail_8e9a3700-3dff-4afb-9e85-6fd40b4b39b2.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f87d14db-0bf0-4245-bad8-92a283711eba/",
+   "author": "Iteration Unlimited ",
+   "sc": 4.6
+  },
+  {
+   "id": "f90ef72d-25da-4af0-9f9a-e413874ea0f5",
+   "name": "Traffic Cone",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 684,
+   "sz": 217904,
+   "dim": [
+    0.45,
+    0.45,
+    0.91
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f90ef72d25da4af09f9ae413874ea0f5/files/thumbnail_36a83767-0ddc-4973-9ad8-57184bace5fd.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/4d432f65-dcd1-4896-8a5f-710aa1d48b7d/",
+   "author": "Iteration Unlimited ",
+   "sc": 4.55
+  },
+  {
+   "id": "f37cc6f2-d352-48f1-a031-c1bd98298297",
+   "name": "Traffic Cone Blue",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 684,
+   "sz": 252108,
+   "dim": [
+    0.45,
+    0.45,
+    0.91
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f37cc6f2d35248f1a031c1bd98298297/files/thumbnail_63558caf-faed-4b8c-b4d3-69240b524001.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/063b33b8-6d8e-45f9-9c97-e6b80038a35e/",
+   "author": "Iteration Unlimited ",
+   "sc": 4.45
+  },
+  {
+   "id": "9eb8168b-87d9-46a3-9503-b96545c47d81",
+   "name": "Traffic Cone Green",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 684,
+   "sz": 244236,
+   "dim": [
+    0.45,
+    0.45,
+    0.91
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9eb8168b87d946a39503b96545c47d81/files/thumbnail_4f377c17-0074-4ad1-b7e7-9656d6dde998.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/661aa215-a7bf-4d10-9de3-41c531dcaf6e/",
+   "author": "Iteration Unlimited ",
+   "sc": 4.4
+  },
+  {
+   "id": "542b0b77-d849-4b37-a750-a6670267eb5b",
+   "name": "Traffic Light",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2614,
+   "sz": 67204,
+   "dim": [
+    0.36,
+    0.64,
+    3.76
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/542b0b77d8494b37a750a6670267eb5b/files/thumbnail_c55352fc-ccec-4d6b-a73c-62b853c61427.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/bcd5820b-84d6-4a7d-a8dc-114dd207cb86/",
+   "author": "N9 Studio",
+   "sc": 4.35
+  },
+  {
+   "id": "a64917f2-f1b9-4b96-9ee4-699242fa7abe",
+   "name": "Street/Park Lamp",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2108,
+   "sz": 95236,
+   "dim": [
+    0.31,
+    0.49,
+    3
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/a64917f2f1b94b969ee4699242fa7abe/files/thumbnail_db2c3c8d-2a68-4f82-8c99-950ad464fa6b.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/a6bc5f9a-9f2d-49ee-a0dd-b35ca0f8fd37/",
+   "author": "Raul Camilov",
+   "sc": 4.199999999999999
+  }
+ ],
+ "hecke": [
+  {
+   "id": "0f2bfc11-d580-4b61-8ed3-e4b71ca521dc",
+   "name": "White Flower",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 5896,
+   "sz": 623732,
+   "dim": [
+    0.3,
+    0.44,
+    0.56
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0f2bfc11d5804b618ed3e4b71ca521dc/files/thumbnail_13295e69-08c3-4d11-bbd7-ecd6af01f5e0.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c47003a1-6fee-4fa7-b769-5d15e7019c8b/",
+   "author": "Salman Ramezani",
+   "sc": 7.449999999999999
+  },
+  {
+   "id": "0b20033f-50c3-467c-abc1-b211e8dc444e",
+   "name": "Yellow Flower",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 9484,
+   "sz": 440176,
+   "dim": [
+    0.28,
+    0.45,
+    0.55
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0b20033f50c3467cabc1b211e8dc444e/files/thumbnail_62dd317d-538a-4534-9e4c-3e0bfb1bcdb2.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/53fad065-3edd-4d18-8f56-2dedce2bdb9a/",
+   "author": "Salman Ramezani",
+   "sc": 7.322727272727273
+  },
+  {
+   "id": "2bd6db3a-83eb-4573-9dbd-687736c52b8f",
+   "name": "Flower Sunflower Medium",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 346,
+   "sz": 308292,
+   "dim": [
+    0.83,
+    0.88,
+    2.24
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/2bd6db3a83eb45739dbd687736c52b8f/files/thumbnail_c1823a37-ddb6-4c3e-b0b0-bccbe2a3e341.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/6601716d-ee1d-4ee2-b222-00950bbc0b0e/",
+   "author": "Amanpreet Bajwa",
+   "sc": 6.5
+  },
+  {
+   "id": "37762c15-9b7e-45ce-a44f-52c97844655d",
+   "name": "Small Flower Box",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 5894,
+   "sz": 246300,
+   "dim": [
+    1.22,
+    0.99,
+    0.75
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/37762c159b7e45cea44f52c97844655d/files/thumbnail_207bec68-a79c-4e30-97a5-ef7ba40b0bc6.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/cb2cc698-6afa-4bf4-a027-0391c83902b9/",
+   "author": "Reza NeoMasyaf",
+   "sc": 6.5
+  },
+  {
+   "id": "b90f0c24-0cb6-4f42-8d9f-1939ca30c0f1",
+   "name": "Large Flower Box",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 9429,
+   "sz": 275216,
+   "dim": [
+    1.75,
+    0.99,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b90f0c240cb64f428d9f1939ca30c0f1/files/thumbnail_85b25b84-6a7a-4aba-9616-b7785f638b8f.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/af5bfe9d-f010-4492-9e9d-71ff78a41a04/",
+   "author": "Reza NeoMasyaf",
+   "sc": 5.8
+  },
+  {
+   "id": "97be7ab1-0d8b-4918-bbbf-1efb65e83501",
+   "name": "Blue flowered-dark purple leaved tree",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 20794,
+   "sz": 1650504,
+   "dim": [
+    6.45,
+    6.93,
+    7.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/97be7ab10d8b4918bbbf1efb65e83501/files/thumbnail_22ee3f3b-49bc-486f-961f-64e1a8fc251e.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/19ae0737-cf4c-4316-9ceb-3947363c6fef/",
+   "author": "Sharif Miah",
+   "sc": 5.4
+  },
+  {
+   "id": "9434e1bd-c307-4a48-b9a4-e9f32382ea21",
+   "name": "Stylized Fluffy Flowered Weed",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 15637,
+   "sz": 1115308,
+   "dim": [
+    0.19,
+    0.24,
+    1.17
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9434e1bdc3074a48b9a4e9f32382ea21/files/thumbnail_b0a1c97c-450e-4880-b66a-328a67738646.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/3096a665-d9e8-4660-97a3-e19f93087fd1/",
+   "author": "Ragiscal ",
+   "sc": 5.4
+  },
+  {
+   "id": "c95efc90-9252-4718-965a-4f69d444519e",
+   "name": "Large planter with plants",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 43012,
+   "sz": 592024,
+   "dim": [
+    4.18,
+    0.48,
+    1.08
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c95efc9092524718965a4f69d444519e/files/thumbnail_45879f5a-49d6-4382-8bcc-65b40fd57841.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/0a39ecc2-be65-483a-94e8-b139f35b73d5/",
+   "author": "Lowpolylines Parussa",
+   "sc": 5.4
+  },
+  {
+   "id": "66ec4201-31a6-4cfe-9d1b-50ff2b58367d",
+   "name": "Wooden Half Barrel",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 2304,
+   "sz": 440216,
+   "dim": [
+    0.63,
+    0.63,
+    0.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/66ec420131a64cfe9d1b50ff2b58367d/files/thumbnail_f8531b69-eb31-411c-9e28-c70c6d91e7c3.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/91d5f719-05bc-4535-a174-81262ddc208f/",
+   "author": "Reza NeoMasyaf",
+   "sc": 5.1
+  },
+  {
+   "id": "4b073af6-3f95-43b8-afd8-33e27e2f750c",
+   "name": "Yellow flowered-light green leaved tree",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 24789,
+   "sz": 1809424,
+   "dim": [
+    5.82,
+    5.62,
+    7.33
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/4b073af63f9543b8afd833e27e2f750c/files/thumbnail_3a14660f-5d7f-4047-b740-1ba0246cdd19.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/13a19b1e-853b-4026-8187-1366b7d49a21/",
+   "author": "Sharif Miah",
+   "sc": 5.050000000000001
+  },
+  {
+   "id": "ab36c4aa-5907-4652-8f10-301522876301",
+   "name": "Wooden Water Half Barrel",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 2560,
+   "sz": 205640,
+   "dim": [
+    0.63,
+    0.63,
+    0.41
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ab36c4aa590746528f10301522876301/files/thumbnail_6d37d605-0c65-4565-b760-76b934ec0029.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/001ffa37-c898-42d8-98c6-e47665c44cb9/",
+   "author": "Reza NeoMasyaf",
+   "sc": 4.949999999999999
+  },
+  {
+   "id": "fdedfd39-b903-4af6-9c9d-664c1d0efb18",
+   "name": "Yellow flowered-light green leaved tree",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 27308,
+   "sz": 1795824,
+   "dim": [
+    2.3,
+    2.3,
+    2.88
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/fdedfd39b9034af69c9d664c1d0efb18/files/thumbnail_2a0b26c2-c80d-4e9e-a498-b66e194de433.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/958eda95-fcb7-4b37-8d6c-0cc4e99f6a91/",
+   "author": "Sharif Miah",
+   "sc": 4.9
+  }
+ ],
+ "surf": [
+  {
+   "id": "d9726fe5-75c6-495b-b7de-b5d3672ed7a7",
+   "name": "LifeBuoy",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3120,
+   "sz": 490088,
+   "dim": [
+    0.75,
+    0.73,
+    0.14
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/d9726fe575c6495bb7deb5d3672ed7a7/files/thumbnail_d507a1f4-5360-42c3-894e-d566996d701a.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/dd07b0fc-7bbd-4515-9cff-618d6242fcd8/",
+   "author": "Banula Perera",
+   "sc": 5
+  },
+  {
+   "id": "f5d110fd-b3c2-492b-b71f-1050ab16ca9d",
+   "name": "Life Ring",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4544,
+   "sz": 620008,
+   "dim": [
+    0.67,
+    0.7,
+    0.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f5d110fdb3c2492bb71f1050ab16ca9d/files/thumbnail_902267e8-e6ea-4cbe-b3fa-0853f7baf121.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/fcb2b8b3-397c-496d-9790-cb62ca1f3b1a/",
+   "author": "Giorgi Samukashvili",
+   "sc": 4.35
+  }
+ ],
+ "tiki": [
+  {
+   "id": "18234d54-abac-488c-9ffe-6c50f6d98baa",
+   "name": "Island Art Figurine",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1206,
+   "sz": 1500896,
+   "dim": [
+    0.4,
+    0.22,
+    0.25
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/18234d54abac488c9ffe6c50f6d98baa/files/thumbnail_812581e5-4be5-4564-8cc8-b6a422563bea.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/273b4399-55dc-49e4-9b1f-80a2cdaf9c92/",
+   "author": "Liam Xee",
+   "sc": 5.4
+  },
+  {
+   "id": "46c7ebf9-9853-490f-98e0-7cdb35b6ecdf",
+   "name": "Beach Ball",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1276,
+   "sz": 89376,
+   "dim": [
+    0.39,
+    0.4,
+    0.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/46c7ebf99853490f98e07cdb35b6ecdf/files/thumbnail_ef6b6960-de0d-4b70-a448-f44626ec88f4.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/24878a1a-7b7e-4fea-a3e5-131a502d3d48/",
+   "author": "Miklós Malinovszky",
+   "sc": 4.833333333333333
+  },
+  {
+   "id": "4c7b8523-600a-4387-8ac2-7e44646549f4",
+   "name": "Audio Reactive Bars",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 1,
+   "sz": 2064,
+   "dim": [
+    3.14,
+    0.14,
+    0.65
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/4c7b8523600a43878ac27e44646549f4/files/thumbnail_03eb753c-fe9e-4b4c-9b8f-b731168fb050.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/bb375534-4473-4ec0-b3cf-f960478e3ab0/",
+   "author": "Bipro Fx",
+   "sc": 4.55
+  },
+  {
+   "id": "00055979-35ca-4057-8058-89012df5a804",
+   "name": "Beach Folding Chair",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1896,
+   "sz": 411912,
+   "dim": [
+    1,
+    0.61,
+    0.73
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0005597935ca4057805889012df5a804/files/thumbnail_db1339cc-eff6-4962-a811-357a35237244.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/8f11bdec-3091-4801-9345-33f8fc9b8907/",
+   "author": "Adam Kořistka",
+   "sc": 4.516666666666667
+  },
+  {
+   "id": "904dcaff-d62a-4dbf-8825-3d899ef937f4",
+   "name": "Rope Barrier fence",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4704,
+   "sz": 335340,
+   "dim": [
+    5.77,
+    0.13,
+    0.9
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/904dcaffd62a4dbf88253d899ef937f4/files/thumbnail_3147059c-57ec-47e1-a753-d4053804cd87.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/364d1ef3-62c4-4bd2-9a8f-7a1f9e9e917e/",
+   "author": "Felipe de Melo",
+   "sc": 3.7
+  },
+  {
+   "id": "6bc2af84-e500-4f0c-a42a-9d14d76d6401",
+   "name": "Colorful Inflatable Beach Ball",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3582,
+   "sz": 186616,
+   "dim": [
+    0.32,
+    0.32,
+    0.33
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6bc2af84e5004f0ca42a9d14d76d6401/files/thumbnail_91520885-b20c-4154-85f9-89fe800eb434.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/7141133e-4435-4508-a618-1ce130af3a58/",
+   "author": "Mohammed Hossain",
+   "sc": 3.6
+  },
+  {
+   "id": "ccb9fa60-72c8-44e1-932a-c860e13fb6db",
+   "name": "Blue Striped beach chair",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 8941,
+   "sz": 566488,
+   "dim": [
+    1.04,
+    0.88,
+    0.7
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ccb9fa6072c844e1932ac860e13fb6db/files/thumbnail_3f3d2fed-5445-4f35-83ca-e2908c9a9e25.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f7660ba3-7862-4951-8e0a-c6383433eed5/",
+   "author": "Kin Chen",
+   "sc": 3.5
+  },
+  {
+   "id": "360e2e3c-089d-40b9-8a4e-96dcf63a3cd9",
+   "name": "Kitchen Counter 001",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2930,
+   "sz": 142960,
+   "dim": [
+    2,
+    0.91,
+    1.1
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/360e2e3c089d40b98a4e96dcf63a3cd9/files/thumbnail_7b3c1b57-60cf-4e6d-bfd5-acf679cea76d.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/1f97c2c0-1618-46b5-907e-e1477ae6afe7/",
+   "author": "Johnrey Lingad",
+   "sc": 3.05
+  },
+  {
+   "id": "aec5952d-eb6a-4fc9-87a4-583390da9b6d",
+   "name": "Seashell (scan)",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 51722,
+   "sz": 528656,
+   "dim": [
+    0.14,
+    0.08,
+    0.05
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/aec5952deb6a4fc987a4583390da9b6d/files/thumbnail_d0ec1760-5e6a-457d-803c-46a1206219c8.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/3eda6208-0b14-4265-94f1-37c71289419e/",
+   "author": "GL3D Gabriela Linhares",
+   "sc": 2.933333333333333
+  },
+  {
+   "id": "c4467dcb-fb3c-4fb2-b737-fd214c71c9d2",
+   "name": "Sun Lounger",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 11843,
+   "sz": 534812,
+   "dim": [
+    0.67,
+    1.55,
+    0.82
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c4467dcbfb3c4fb2b737fd214c71c9d2/files/thumbnail_da5b7c3a-4f3d-404d-b7c6-cbe382cb6ade.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/10971c99-30c4-45ba-9b81-386e66131c40/",
+   "author": "Dal Roron",
+   "sc": 2.9
+  },
+  {
+   "id": "c0b7a262-b09c-4613-9bdf-fc34847aa501",
+   "name": "Stools Alta Allana",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 5410,
+   "sz": 232200,
+   "dim": [
+    0.44,
+    0.55,
+    1.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c0b7a262b09c46139bdffc34847aa501/files/thumbnail_ee08c32e-1042-4ed2-85e5-3e12fd5a1c2f.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/3ddf474e-e658-43f7-915f-3a881ca2c9f1/",
+   "author": "jhon maycon",
+   "sc": 2.9
+  },
+  {
+   "id": "993488e7-9184-4052-97e2-e0d3af8c3a5f",
+   "name": "Counter Desk CAMP - laminated",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 270,
+   "sz": 50176,
+   "dim": [
+    3.96,
+    0.62,
+    0.93
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/993488e79184405297e2e0d3af8c3a5f/files/thumbnail_0c273d97-1f4c-4ee3-8886-7ff3dd9d7ccd.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/92e72fff-a048-46c1-8f8b-b34e2d292f39/",
+   "author": "Parametr Studio",
+   "sc": 2.883333333333333
+  }
+ ],
+ "kristall": [
+  {
+   "id": "eeeddb54-1f4b-4983-a975-df965614f431",
+   "name": "Stylized Crystal Monolith",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 14,
+   "sz": 16652,
+   "dim": [
+    0.13,
+    0.12,
+    0.26
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/eeeddb541f4b4983a975df965614f431/files/thumbnail_6f2890d3-4e7b-44d6-9003-66fc4a12fae6.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d1f90fd5-928d-459e-b137-cb21a9dbfcda/",
+   "author": "Dennis Hafemann",
+   "sc": 7.300000000000001
+  },
+  {
+   "id": "6aaf4a6c-2cf4-48eb-bf03-7ca0e24b98a7",
+   "name": "Fantasy Mushroom",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 720,
+   "sz": 64412,
+   "dim": [
+    0.26,
+    0.25,
+    0.46
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6aaf4a6c2cf448ebbf037ca0e24b98a7/files/thumbnail_6cddb66f-dbd5-4aea-8924-45c82e4d6689.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/0c4854e0-d4e2-4c10-b66d-9d4c45ec4c77/",
+   "author": "Azuria Mukhammedova",
+   "sc": 6.716666666666667
+  },
+  {
+   "id": "50db044f-53b1-4060-bc50-bfc1b6d191b7",
+   "name": "Magical Fantasy Mushroom",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 126,
+   "sz": 91644,
+   "dim": [
+    0.16,
+    0.11,
+    0.27
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/50db044f53b14060bc50bfc1b6d191b7/files/thumbnail_212a950e-d71a-4153-b558-672db61eb3f1.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/91802c8c-f7a2-4031-9125-7c2ecf6fd408/",
+   "author": "Azuria Mukhammedova",
+   "sc": 6.55
+  },
+  {
+   "id": "e2e9d9a0-2c4d-4eac-ba00-2a8d59c236a2",
+   "name": "Magical Fantasy Mushroom",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 1416,
+   "sz": 185620,
+   "dim": [
+    0.26,
+    0.25,
+    0.46
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e2e9d9a02c4d4eacba002a8d59c236a2/files/thumbnail_755573ac-b81d-4283-aa55-08dc40f2aca9.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/114fd3cd-3e34-4891-9241-96183eaff039/",
+   "author": "Azuria Mukhammedova",
+   "sc": 6.5166666666666675
+  },
+  {
+   "id": "d3b86ec3-debc-436e-a7d4-84e00bb45165",
+   "name": "Realistic Crystal Model",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6,
+   "sz": 244,
+   "dim": [
+    -20000000,
+    -20000000,
+    -20000000
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/d3b86ec3debc436ea7d484e00bb45165/files/thumbnail_7c2becc7-257d-4e18-aae8-7ac6597114c3.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c703f238-cf8c-4257-bc7c-60fc7aeec631/",
+   "author": "sivix gamer",
+   "sc": 5.8500000000000005
+  },
+  {
+   "id": "dd21e2e3-1f4f-4577-8d30-38e2c979c947",
+   "name": "Red Crystal",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 868,
+   "sz": 10368,
+   "dim": [
+    0.14,
+    0.05,
+    0.04
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/dd21e2e31f4f45778d3038e2c979c947/files/thumbnail_9f7d1609-fadd-41bc-b4ab-3c8118ba4e7c.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/9fcf88bf-aa06-4810-aa9d-f5a175ff5632/",
+   "author": "zack aoki",
+   "sc": 5.800000000000001
+  },
+  {
+   "id": "713bef39-0b14-4243-a1d4-8f7649628afe",
+   "name": "Fantasy-Magic Mashroom",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 6298,
+   "sz": 435608,
+   "dim": [
+    1.3,
+    1.3,
+    1.17
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/713bef390b144243a1d48f7649628afe/files/thumbnail_3ccad29b-57d9-45ef-91f3-6815d7945fff.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e1fdaaea-ace8-4994-8faa-6f9037fbc592/",
+   "author": "Azuria Mukhammedova",
+   "sc": 5.37
+  },
+  {
+   "id": "b16e1059-23ce-4e52-9270-9f0f00d031a6",
+   "name": "Mushroom",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1165,
+   "sz": 38400,
+   "dim": [
+    0.15,
+    0.16,
+    0.08
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b16e105923ce4e5292709f0f00d031a6/files/thumbnail_bdeb2ee6-0b23-42fe-aee8-372fb3c11ad2.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/75f8a50e-2d52-4356-b9a3-a3856253ee08/",
+   "author": "ali alipour",
+   "sc": 5.199999999999999
+  },
+  {
+   "id": "b7f663a0-e7e1-4db9-a1ec-b09f668d230d",
+   "name": "Low Poly Chili Leaf Tree",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 147,
+   "sz": 220588,
+   "dim": [
+    2.68,
+    2.76,
+    5.16
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/b7f663a0e7e14db9a1ecb09f668d230d/files/thumbnail_34561bda-e76b-414b-aab3-b750dd36af57.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/dd85b1c8-da47-414c-ad5d-ef8d2acb3597/",
+   "author": "Liam Xee",
+   "sc": 5.1
+  },
+  {
+   "id": "80c43b0f-9ffa-413c-831d-4f9b28d346aa",
+   "name": "Mushroom rigged game ready",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2260,
+   "sz": 624144,
+   "dim": [
+    2.52,
+    2.05,
+    2.44
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/80c43b0f9ffa413c831d4f9b28d346aa/files/thumbnail_2ced852d-490b-43d5-8924-5a219ea246b2.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/28521c04-4ef2-46ed-bec3-aa948390bc34/",
+   "author": "Silent Wolf",
+   "sc": 4.8
+  },
+  {
+   "id": "6cbc45e1-2a93-443e-9629-765cde94da20",
+   "name": "Mushroom 1",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 190,
+   "sz": 235072,
+   "dim": [
+    0.11,
+    0.11,
+    0.09
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6cbc45e12a93443e9629765cde94da20/files/thumbnail_5d0cb55f-0462-4138-9d0b-2071519dc2e1.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e62f7f73-c381-4592-9f62-15a79bac5956/",
+   "author": "GraphicNTT Arnone",
+   "sc": 4.8
+  },
+  {
+   "id": "ac114e13-544f-46a3-aa5f-50a1886c4122",
+   "name": "Mushroom 2",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 230,
+   "sz": 254164,
+   "dim": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ac114e13544f46a3aa5f50a1886c4122/files/thumbnail_a778a01d-aabf-426e-a561-9729396be686.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d527c749-9b42-4d5e-82d2-4e9aed460341/",
+   "author": "GraphicNTT Arnone",
+   "sc": 4.6499999999999995
+  }
+ ],
+ "sauna": [
+  {
+   "id": "9dfb5575-7843-43e0-aea1-53b3f48523fa",
+   "name": "Wooden vat",
+   "lic": "royalty_free",
+   "style": "anime",
+   "fc": 4049,
+   "sz": 256916,
+   "dim": [
+    0.41,
+    0.34,
+    0.5
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9dfb5575784343e0aea153b3f48523fa/files/thumbnail_01633134-1b83-41c2-9159-622027410966.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/6ef2ba59-4f72-4d38-b600-3b6f5935385b/",
+   "author": "Aiden zhou",
+   "sc": 8.25
+  },
+  {
+   "id": "1c1b0511-3c41-4032-a5b2-6f0d1f2bd79b",
+   "name": "Cartoony Wooden Bucket",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 378,
+   "sz": 5372,
+   "dim": [
+    0.38,
+    0.38,
+    0.35
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1c1b05113c414032a5b26f0d1f2bd79b/files/thumbnail_685055e0-5d13-4788-8598-2edc3e96639a.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/909f333c-f848-405a-ac51-1987080670e0/",
+   "author": "SaTales ",
+   "sc": 8.049999999999999
+  },
+  {
+   "id": "98ec791c-a2e2-4818-b292-707f47caaccd",
+   "name": "Bed",
+   "lic": "royalty_free",
+   "style": "other",
+   "fc": 3632,
+   "sz": 514660,
+   "dim": [
+    1.15,
+    2.02,
+    0.83
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/98ec791ca2e24818b292707f47caaccd/files/thumbnail_ca6a0815-3204-4d1b-8ebc-9fc9d979bff5.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/271b839e-2016-4fb4-b145-a4619908846d/",
+   "author": "Phixer Art",
+   "sc": 8.016666666666667
+  },
+  {
+   "id": "de59d8e6-baca-4a05-8d90-486a48ae1837",
+   "name": "Bucket",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1946,
+   "sz": 810324,
+   "dim": [
+    0.42,
+    0.37,
+    0.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/de59d8e6baca4a058d90486a48ae1837/files/thumbnail_442340ac-4ee2-456c-92bb-f4fa18c52482.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/243ed36c-50a0-4220-a44e-6457f3746541/",
+   "author": "Adam Krhanek",
+   "sc": 7.7
+  },
+  {
+   "id": "9cb98bbe-911f-4382-9022-7f6b2038a7bf",
+   "name": "Wooden beer mug",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 2370,
+   "sz": 41068,
+   "dim": [
+    0.15,
+    0.18,
+    0.13
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9cb98bbe911f438290227f6b2038a7bf/files/thumbnail_311709ee-5ce2-466a-bcd0-1cd7482b7a8b.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/6916d362-b002-47e9-bba8-c1766cdf2ad5/",
+   "author": "stray designer",
+   "sc": 7.3500000000000005
+  },
+  {
+   "id": "9692d8e0-2857-4f36-8ce7-a9467b42f7af",
+   "name": "Wooden Well",
+   "lic": "royalty_free",
+   "style": "3d_graphics",
+   "fc": 8534,
+   "sz": 337384,
+   "dim": [
+    1.89,
+    1.47,
+    2
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9692d8e028574f368ce7a9467b42f7af/files/thumbnail_495cb275-fe82-4f7a-94b5-dc82b3322891.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/dd1d057c-0a41-4112-b824-7650a76178d7/",
+   "author": "Reza NeoMasyaf",
+   "sc": 6.6000000000000005
+  },
+  {
+   "id": "c59e29df-87e0-4bd8-9b8c-29297d8e1c02",
+   "name": "Wooden Bucket",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 1082,
+   "sz": 376648,
+   "dim": [
+    0.36,
+    0.36,
+    0.55
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c59e29df87e04bd89b8c29297d8e1c02/files/thumbnail_429bc266-7e6e-4af1-80ab-87fb18f28261.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/4d4c52c4-51ab-4e89-8acb-7d4864cb92d7/",
+   "author": "Alejandra Licona",
+   "sc": 6.199999999999999
+  },
+  {
+   "id": "0cdb5d3e-f0e6-47b1-b3b9-1934af60a7cc",
+   "name": "Bucket",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 469,
+   "sz": 119060,
+   "dim": [
+    0.6,
+    0.28,
+    0.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0cdb5d3ef0e647b1b3b91934af60a7cc/files/thumbnail_5c33aeeb-bbd7-4242-886b-bf14b82c52e3.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/9f9eb44d-4604-45af-884f-be80d27f435e/",
+   "author": "ali alipour",
+   "sc": 6.1
+  },
+  {
+   "id": "16917d01-df4e-4a63-9fe5-9a58c0d7d5b2",
+   "name": "Bucket",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2044,
+   "sz": 1095296,
+   "dim": [
+    0.45,
+    0.45,
+    0.54
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/16917d01df4e4a639fe59a58c0d7d5b2/files/thumbnail_b1aa4937-820a-4439-bc45-3efecd0c7940.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/adb748e0-dee4-4979-b032-246f2e3aa4d3/",
+   "author": "Alojis studio Bdl",
+   "sc": 4.95
+  },
+  {
+   "id": "d7015d2f-d16f-4e8f-9d20-ef9b1e1c4e62",
+   "name": "Wooden Barrel",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 2146,
+   "sz": 1409764,
+   "dim": [
+    0.68,
+    0.68,
+    0.89
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/d7015d2fd16f4e8f9d20ef9b1e1c4e62/files/thumbnail_3e8a2e4f-78e5-464e-bc31-b83cbbadc7fa.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/13911ebd-9821-46e0-8a69-b4011800b914/",
+   "author": "Alojis studio Bdl",
+   "sc": 4.8
+  },
+  {
+   "id": "425d6384-40f1-46e8-9e93-773dab611429",
+   "name": "Old Wooden Crate",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 124,
+   "sz": 97224,
+   "dim": [
+    0.51,
+    0.32,
+    0.31
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/425d638440f146e89e93773dab611429/files/thumbnail_b0a412db-447b-4d7b-a5d3-d34e2ed0a91a.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/7ee83faf-8b59-436b-841d-204f323323b5/",
+   "author": "Take Refuge TV",
+   "sc": 4.8
+  },
+  {
+   "id": "d49040d6-99f6-4b6f-ab0f-caa3fdc40203",
+   "name": "Poolside lounger",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 5550,
+   "sz": 481040,
+   "dim": [
+    0.6,
+    1.77,
+    0.68
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/d49040d699f64b6fab0fcaa3fdc40203/files/thumbnail_33b97857-d55e-4637-944b-52616c40debe.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b1703444-5018-467b-9ed7-e8aae3161c7e/",
+   "author": "Blendkit Community",
+   "sc": 4.780769230769231
+  }
+ ],
+ "reifen": [
+  {
+   "id": "e3633c3f-2c3e-473d-9291-246753f955c8",
+   "name": "Lowpoly Flamingo Swim Ring",
+   "lic": "royalty_free",
+   "style": "lowpoly",
+   "fc": 232,
+   "sz": 15384,
+   "dim": [
+    0.72,
+    0.77,
+    0.6
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/e3633c3f2c3e473d9291246753f955c8/files/thumbnail_677b8b64-9ca9-49f0-a305-dcc73667c2f1.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c6370b7d-7e1a-4f8f-b2b8-40f1cc2b503f/",
+   "author": "Morgane DANO",
+   "sc": 7.9
+  },
+  {
+   "id": "f399e800-77af-4ac8-9b54-510b6bea21e5",
+   "name": "Pink Flamingo Pool Float Set (3 Colors",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1036,
+   "sz": 83752,
+   "dim": [
+    1.1,
+    1.02,
+    1.08
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f399e80077af4ac89b54510b6bea21e5/files/thumbnail_d4788ac3-6362-4c76-8a76-391674ccaf1f.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d0a42368-87cb-4356-8414-ac59a300d9af/",
+   "author": "Hey Arnold",
+   "sc": 6.25
+  },
+  {
+   "id": "46c7ebf9-9853-490f-98e0-7cdb35b6ecdf",
+   "name": "Beach Ball",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1276,
+   "sz": 89376,
+   "dim": [
+    0.39,
+    0.4,
+    0.4
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/46c7ebf99853490f98e07cdb35b6ecdf/files/thumbnail_ef6b6960-de0d-4b70-a448-f44626ec88f4.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/24878a1a-7b7e-4fea-a3e5-131a502d3d48/",
+   "author": "Miklós Malinovszky",
+   "sc": 4.633333333333333
+  },
+  {
+   "id": "c392526a-5f69-49ed-80ab-30963f7da094",
+   "name": "Flamingo Swim Ring",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3584,
+   "sz": 115096,
+   "dim": [
+    0.73,
+    0.79,
+    0.6
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/c392526a5f6949ed80ab30963f7da094/files/thumbnail_2b0158c7-95d5-49cf-95fe-c49df5d2da2a.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/09fad531-13f8-43e5-8e5b-4cf50ae94938/",
+   "author": "Morgane DANO",
+   "sc": 4.416666666666666
+  },
+  {
+   "id": "ec78b164-2218-436c-becc-a40e2a4e4f38",
+   "name": "Swimming Ring",
+   "lic": "cc_zero",
+   "style": "realistic",
+   "fc": 52894,
+   "sz": 450604,
+   "dim": [
+    0.92,
+    0.92,
+    0.22
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ec78b1642218436cbecca40e2a4e4f38/files/thumbnail_443447f4-f12e-4779-b130-60216e05c751.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/04b04301-a49e-4549-9bfd-e359315267d1/",
+   "author": "Kin Chen",
+   "sc": 3.9
+  },
+  {
+   "id": "cc355b6f-2224-4ae2-a785-6c2766e67c37",
+   "name": "Inflatable Pool Penguin",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 13166,
+   "sz": 642096,
+   "dim": [
+    0.93,
+    0.75,
+    1.23
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/cc355b6f22244ae2a7856c2766e67c37/files/thumbnail_e38e3165-a2d9-4e4f-9366-8db5ecfffbc7.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/c03f9e18-25d8-4484-982f-27d17ff6a154/",
+   "author": "Mad Lobster Workshop Dolzall",
+   "sc": 3.9
+  },
+  {
+   "id": "8dd9b844-f266-4fb8-a75e-8545ec51796a",
+   "name": "Inflatable Pool Penguin B",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 13166,
+   "sz": 796504,
+   "dim": [
+    0.93,
+    0.75,
+    1.23
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/8dd9b844f2664fb8a75e8545ec51796a/files/thumbnail_4946462c-c076-4d39-8284-b33ab9809f2a.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/62de0162-cd5d-4673-ba11-9e83edb2ab66/",
+   "author": "Mad Lobster Workshop Dolzall",
+   "sc": 3.85
+  },
+  {
+   "id": "6bc2af84-e500-4f0c-a42a-9d14d76d6401",
+   "name": "Colorful Inflatable Beach Ball",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 3582,
+   "sz": 186616,
+   "dim": [
+    0.32,
+    0.32,
+    0.33
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/6bc2af84e5004f0ca42a9d14d76d6401/files/thumbnail_91520885-b20c-4154-85f9-89fe800eb434.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/7141133e-4435-4508-a618-1ce130af3a58/",
+   "author": "Mohammed Hossain",
+   "sc": 3.75
+  },
+  {
+   "id": "5430aa17-976c-47da-ba08-6dace02878ce",
+   "name": "Inflatable mattress",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 17448,
+   "sz": 300680,
+   "dim": [
+    1.28,
+    2.43,
+    0.25
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/5430aa17976c47daba086dace02878ce/files/thumbnail_e1b51241-e546-4ef3-aa33-96d081221eea.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/a3a00992-c88b-457b-a15f-a9293654837a/",
+   "author": "Haschboy Production",
+   "sc": 3.2
+  },
+  {
+   "id": "844048cf-3d1f-4d39-afb1-89e5fa1c2bcc",
+   "name": "Childrens Inflatable Pool",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 15612,
+   "sz": 2268372,
+   "dim": [
+    2.23,
+    4.06,
+    0.56
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/844048cf3d1f4d39afb189e5fa1c2bcc/files/thumbnail_121ba80f-f322-4d29-a263-bd3f43a33a44.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5ff567f4-2332-4bb2-81a5-5bc100aab3d2/",
+   "author": "Mad Lobster Workshop Dolzall",
+   "sc": 1.95
+  },
+  {
+   "id": "f639167e-0fb1-436c-b0f0-367315f7b53d",
+   "name": "Water Lounge",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 16128,
+   "sz": 3059576,
+   "dim": [
+    1.57,
+    2.8,
+    1.28
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/f639167e0fb1436cb0f0367315f7b53d/files/thumbnail_98055bdc-fe02-47da-b0c5-c75cc26a670d.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/5a768674-8f25-4eff-9211-e6131ecc527b/",
+   "author": "vova12zx ",
+   "sc": 1.4
+  }
+ ],
+ "licht": [
+  {
+   "id": "9ad6a34f-0cdb-4df6-866b-ab4bf6e798d7",
+   "name": "Hanging Ceiling Light",
+   "lic": "cc_zero",
+   "style": "3d_graphics",
+   "fc": 1571,
+   "sz": 91896,
+   "dim": [
+    0.38,
+    0.4,
+    1.38
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9ad6a34f0cdb4df6866bab4bf6e798d7/files/thumbnail_2d878018-ec5f-4fdc-91db-f59b8fb3d0ec.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e143be9e-a0ec-416b-9366-fcb84b720b95/",
+   "author": "LensError Error",
+   "sc": 6.633333333333333
+  },
+  {
+   "id": "7f943a9e-2b28-4091-b88c-e2644e91bc33",
+   "name": "Travertine Ceiling Light",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6048,
+   "sz": 367512,
+   "dim": [
+    0.3,
+    0.3,
+    0.07
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/7f943a9e2b284091b88ce2644e91bc33/files/thumbnail_0e9b55dc-abd3-451d-a652-25c844919c3b.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/a2688789-a7c8-44ef-b5d1-70c4ed33b115/",
+   "author": "GLL3D Gill",
+   "sc": 4.45
+  },
+  {
+   "id": "0aa60ff0-bc16-4539-b65e-15d873441ed3",
+   "name": "Ceiling Light Square",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 794,
+   "sz": 23468,
+   "dim": [
+    0.76,
+    0.76,
+    0.84
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/0aa60ff0bc164539b65e15d873441ed3/files/thumbnail_c451dedf-3e17-48ca-a775-6fa684a2d870.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/85b0ebc2-97ac-4877-9e0a-fdc4c19f577d/",
+   "author": "Matt Tardif",
+   "sc": 4.3
+  },
+  {
+   "id": "1d279afc-e6cf-427d-8682-c295bc2fca50",
+   "name": "Ceiling Light Line",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 104,
+   "sz": 14828,
+   "dim": [
+    1.52,
+    0.05,
+    0.38
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/1d279afce6cf427d8682c295bc2fca50/files/thumbnail_4ebfc246-56b0-48bb-bbe8-a2eb485be6cb.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/e4282f38-917f-4aff-83f0-cb795e598618/",
+   "author": "Matt Tardif",
+   "sc": 4.2
+  },
+  {
+   "id": "fc4b4b6f-f1c1-428c-ba56-552f7166638e",
+   "name": "Ceiling Light Triangle",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 533,
+   "sz": 30556,
+   "dim": [
+    0.76,
+    0.88,
+    0.84
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/fc4b4b6ff1c1428cba56552f7166638e/files/thumbnail_e5f94df0-28f5-46ff-94d8-7406b1a9a033.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b99fcc9c-bfb6-4028-a7d9-7b1381baa0df/",
+   "author": "Matt Tardif",
+   "sc": 4.199999999999999
+  },
+  {
+   "id": "36bc6159-e052-4466-be8a-f279be319ddc",
+   "name": "Industrial Ceiling Light",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 6911,
+   "sz": 704996,
+   "dim": [
+    1.45,
+    0.21,
+    0.55
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/36bc6159e0524466be8af279be319ddc/files/thumbnail_94958228-ea85-4d3d-806f-9e512489767d.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/942782c7-251a-4c4c-8509-99b566b8b8a6/",
+   "author": "Filipe Lopes",
+   "sc": 4.15
+  },
+  {
+   "id": "61cf5536-8a27-4b1a-b102-4d23f6ccd986",
+   "name": "Ceiling Light Halo",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 4810,
+   "sz": 445536,
+   "dim": [
+    0.54,
+    0.18,
+    2.61
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/61cf55368a274b1ab1024d23f6ccd986/files/thumbnail_e11195fa-98c1-48a9-b0a2-28ba112dd70c.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/46b13e47-84db-4c3e-849c-8b04a9ce8e1f/",
+   "author": "Faik Tofur",
+   "sc": 3.9714285714285715
+  },
+  {
+   "id": "ca41b85b-a879-4738-b82e-ebc3a86cf79e",
+   "name": "Ceiling Light Tripod",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 562,
+   "sz": 31028,
+   "dim": [
+    0.96,
+    0.83,
+    0.84
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/ca41b85ba8794738b82eebc3a86cf79e/files/thumbnail_4d28b4ac-2fef-4149-8dc5-9a46980c2f1d.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/b11dff92-ab0c-4638-b142-eaef8ab6f897/",
+   "author": "Matt Tardif",
+   "sc": 3.85
+  },
+  {
+   "id": "da62bdf9-cdbb-47a9-a1c6-8f411e44e8d4",
+   "name": "Ceiling Light Ring",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 1218,
+   "sz": 47772,
+   "dim": [
+    1.52,
+    1.52,
+    0.84
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/da62bdf9cdbb47a9a1c68f411e44e8d4/files/thumbnail_fe4537ce-60a9-435f-bf36-054e0589bb5d.png.512x512_q85_crop-%2C.png",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/f64d2159-0053-43b1-a0f5-a0fc450214dc/",
+   "author": "Matt Tardif",
+   "sc": 3.85
+  },
+  {
+   "id": "24f06cb4-e643-4460-936d-e1bf7e6dea6c",
+   "name": "Round Ceiling Light",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 5092,
+   "sz": 261192,
+   "dim": [
+    0.41,
+    0.41,
+    0.78
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/24f06cb4e6434460936de1bf7e6dea6c/files/thumbnail_f420fcfe-7097-4796-ab5b-e28d81cce23d.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/61104588-b5ee-4c8c-9aa3-9f985adff666/",
+   "author": "Zulian Firmansyah",
+   "sc": 3.8499999999999996
+  },
+  {
+   "id": "5729227f-05f6-434a-a231-f1de42132061",
+   "name": "Modern Ceiling Light 01",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 258,
+   "sz": 39792,
+   "dim": [
+    1,
+    1,
+    0.12
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/5729227f05f6434aa231f1de42132061/files/thumbnail_605f2375-03bf-4344-bcbf-34dc77627d94.jpg.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/bfee3b07-32f3-41ce-a560-1c0d08f02116/",
+   "author": "black pekida",
+   "sc": 3.75
+  },
+  {
+   "id": "9b8938d1-8c73-4e3b-9356-7d22cd0ba5c2",
+   "name": "Ceiling Light Hexagon",
+   "lic": "royalty_free",
+   "style": "realistic",
+   "fc": 560,
+   "sz": 33400,
+   "dim": [
+    0.66,
+    0.76,
+    0.84
+   ],
+   "thumb": "https://public.blenderkit.com/thumbnails/assets/9b8938d18c734e3b93567d22cd0ba5c2/files/thumbnail_eba36402-b7c0-4af4-9cc5-fbad31db6d50.png.512x512_q85_crop-%2C.jpg",
+   "gltf": "https://www.blenderkit.com/api/v1/downloads/d4579348-ef19-46bb-be02-3302c3bc8c22/",
+   "author": "Matt Tardif",
+   "sc": 3.7
+  }
+ ]
+}

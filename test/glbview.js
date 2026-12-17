@@ -1,0 +1,5 @@
+const pw=require('/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core'); const fs=require('fs');
+(async()=>{ const [,, names, out, dir, s, cols]=process.argv; const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const p=await b.newPage({viewport:{width:1800,height:1200}}); p.on('console',m=>console.log('C',m.text()));p.on('pageerror',e=>console.log('PE',e.message));
+ await p.goto('http://127.0.0.1:18732/devpages/glbview.html?n='+names+'&dir='+(dir||'art-src/bk/raw/')+'&s='+(s||200)+'&cols='+(cols||8)); await p.waitForFunction(()=>window.DONE,null,{timeout:300000});
+ const st=await p.evaluate(()=>window.STATS); fs.writeFileSync(out+'.json',JSON.stringify(st,null,0)); const el=await p.$('#c'); await el.screenshot({path:out+'.png'}); await b.close(); })();

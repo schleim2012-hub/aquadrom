@@ -93,10 +93,12 @@ export function poolBasin(c,b,t,W,o={}){ const {x,y}=b, w=b.w, d=b.h; const r=o.
 
 export function star(c,x,y,r,col){ c.fillStyle=col; c.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr2=i%2?r*0.45:r; c.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2); } c.closePath(); c.fill(); c.strokeStyle='rgba(120,40,0,0.7)'; c.lineWidth=0.4; c.stroke(); }
 // Liegende Figur in Bodenebene (lokal: u = Länge, v = Breite, Einheit Kachel)
-export function bubble(c,x,y,text,o={}){ c.save(); c.font=`bold ${o.size||9}px "Nunito",sans-serif`; const w=c.measureText(text).width+10, h=(o.size||9)+7; const bx=x-w/2, by=y-h-6;
-  c.fillStyle=o.bg||'rgba(255,255,255,0.96)'; c.strokeStyle=o.border||'rgba(30,40,60,0.8)'; c.lineWidth=1; rr(c,bx,by,w,h,5); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(x-3,by+h-0.5); c.lineTo(x,by+h+5); c.lineTo(x+3,by+h-0.5); c.fill(); c.stroke(); c.fillStyle=c.fillStyle; c.fillRect(x-2.5,by+h-1.5,5,2);
-  c.fillStyle=o.color||'#1d2433'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(text,x,by+h/2+0.5); c.restore(); }
+export function bubble(c,x,y,text,o={}){ // 2.1: runde Sprechblase mit Schatten, konstante Bildschirmgröße, kurzer Text
+  c.save(); const tr=c.getTransform(); const cd=(c.canvas.width/(c.canvas.clientWidth||c.canvas.width))||1; const k=cd/Math.max(0.05,tr.a); let t=String(text); if(t.length>28) t=t.slice(0,26).trim()+'…';
+  const fs=12*k; c.font='800 '+fs+'px "Nunito",sans-serif'; const w=c.measureText(t).width+fs*1.3, h=fs*1.75; const lift=6*k; const bx=x-w/2, by=y-h-lift-6*k;
+  c.shadowColor='rgba(0,0,0,0.28)'; c.shadowBlur=8*k*tr.a; c.shadowOffsetY=2*k*tr.a; c.fillStyle=o.bg||'#ffffff'; rr(c,bx,by,w,h,h/2); c.fill();
+  c.beginPath(); c.moveTo(x-5*k,by+h-1*k); c.lineTo(x,by+h+6*k); c.lineTo(x+5*k,by+h-1*k); c.closePath(); c.fill(); c.shadowColor='transparent';
+  c.fillStyle=o.color||'#1d2433'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(t,x,by+h/2+0.5*k); c.restore(); }
 // Icon-Marke über Objekten (Schraubenschlüssel, Ausrufezeichen, Besen …)
 export function badge(c,x,y,kind,t){ const pul=1+Math.sin(t*6)*0.08; c.save(); c.translate(x,y-Math.abs(Math.sin(t*3))*3); c.scale(pul,pul);
   const col={repair:'#ff9f1a',help:'#e23b3b',dirt:'#8a6a3a',algae:'#5aa21f',poo:'#7a4a22',vip:'#ffd23f',amt:'#3a7bd5'}[kind]||'#fff';

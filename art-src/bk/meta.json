@@ -1,0 +1,485 @@
+{
+ "drehkreuz": {
+  "id": "eacc519c-41ac-4c4c-a29a-1fc1cc0b0ed0",
+  "name": "Turnstile",
+  "author": "Nico Buys",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/eacc519c-41ac-4c4c-a29a-1fc1cc0b0ed0/"
+ },
+ "leiter": {
+  "id": "937edcaa-4a55-4386-8b35-456a51fd6496",
+  "name": "Swimming pool ladder",
+  "author": "Miguel-David Orrico Teruel",
+  "license": "cc_zero",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/937edcaa-4a55-4386-8b35-456a51fd6496/"
+ },
+ "bank": {
+  "id": "b6a8d911-b862-4cc8-a6d7-920b1f5dfcee",
+  "name": "3 Seater Bench",
+  "author": "Yahku le Roux",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/b6a8d911-b862-4cc8-a6d7-920b1f5dfcee/"
+ },
+ "strassenset": {
+  "id": "c702a0a4-3718-4585-b8a7-0ffcaeaf2367",
+  "name": "Low Poly Street Pack",
+  "author": "Zuhaib Khoso",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/c702a0a4-3718-4585-b8a7-0ffcaeaf2367/"
+ },
+ "automat": {
+  "id": "11d8b1f1-aecb-4514-9594-ba925ddc12be",
+  "name": "Empty_Vending_Machine",
+  "author": "leilanie wiki",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/11d8b1f1-aecb-4514-9594-ba925ddc12be/"
+ },
+ "kreuzung": {
+  "id": "95938cd6-e93c-4769-84e3-8ca654ef6193",
+  "name": "Low Poly Street Pack",
+  "author": "Zuhaib Khoso",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/95938cd6-e93c-4769-84e3-8ca654ef6193/"
+ },
+ "liege": {
+  "id": "fa4cd954-0fee-49fb-874d-92af9c37f578",
+  "name": "Sun Lounger Rope Weave",
+  "author": "Youness ait belkacem",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/fa4cd954-0fee-49fb-874d-92af9c37f578/"
+ },
+ "liege_holz": {
+  "id": "c5e417c3-fda3-428c-be95-6e8169770baa",
+  "name": "Wooden Lounger",
+  "author": "Jan Hecl",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/c5e417c3-fda3-428c-be95-6e8169770baa/"
+ },
+ "snackwagen": {
+  "id": "ddb8ad9b-4477-4e9c-b7dc-2ee1cd0058a7",
+  "name": "Stylized Street Food Cart",
+  "author": "Dotlancing Studio",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/ddb8ad9b-4477-4e9c-b7dc-2ee1cd0058a7/"
+ },
+ "monstera": {
+  "id": "981e47f4-aed5-40a6-b5f1-c343899be385",
+  "name": "Monestera Plant Small Potted",
+  "author": "Amanpreet Bajwa",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/981e47f4-aed5-40a6-b5f1-c343899be385/"
+ },
+ "grastopf": {
+  "id": "e3b62b05-a80e-4cf5-a2f5-fd1d4dd7b7c0",
+  "name": "Chive / Herbs / Potted plant",
+  "author": "Silas Fuchs",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e3b62b05-a80e-4cf5-a2f5-fd1d4dd7b7c0/"
+ },
+ "palmen_lp": {
+  "id": "da4b6daf-d193-4465-b3e5-9cbd47db8dc6",
+  "name": "Low Poly Multicolor Palm Tree",
+  "author": "Hadrian Decurtins",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/da4b6daf-d193-4465-b3e5-9cbd47db8dc6/"
+ },
+ "topfpalme": {
+  "id": "2f24d0dc-503f-49da-a386-00ac5ea822d2",
+  "name": "Small Palm Med Potted",
+  "author": "Amanpreet Bajwa",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/2f24d0dc-503f-49da-a386-00ac5ea822d2/"
+ },
+ "baum_lp": {
+  "id": "bc46fca8-d306-4baa-b9fd-39ece5653933",
+  "name": "Tree Low Poly",
+  "author": "Russo 3D",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/bc46fca8-d306-4baa-b9fd-39ece5653933/"
+ },
+ "baum_rund": {
+  "id": "87ffee54-599f-419a-85af-2dbf50a06777",
+  "name": "Low Poly Tree",
+  "author": "Jamil Risqullah",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/87ffee54-599f-419a-85af-2dbf50a06777/"
+ },
+ "tanne": {
+  "id": "4ab22237-44f9-4959-b510-52c51458d791",
+  "name": "Low poly tree",
+  "author": "Dr Blender",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/4ab22237-44f9-4959-b510-52c51458d791/"
+ },
+ "tanne2": {
+  "id": "2a53e951-6995-40df-9152-3a8345304aa1",
+  "name": "Low Poly Pine Tree",
+  "author": "Liam Xee",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/2a53e951-6995-40df-9152-3a8345304aa1/"
+ },
+ "muell_park": {
+  "id": "57d75eca-7a32-4c59-ad6d-4ac5c1357b2b",
+  "name": "Plastic Trash Can",
+  "author": "Théo Chevret",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/57d75eca-7a32-4c59-ad6d-4ac5c1357b2b/"
+ },
+ "muell_treter": {
+  "id": "3aeb7b67-22bb-43c6-a87d-b6b38faedfb1",
+  "name": "Trash can",
+  "author": "Mesk911 ",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/3aeb7b67-22bb-43c6-a87d-b6b38faedfb1/"
+ },
+ "auto_teal": {
+  "id": "5531a6b3-ed02-470f-91c9-f2d5e3a32e2b",
+  "name": "Low Poly Car",
+  "author": "Rohit Gupta",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/5531a6b3-ed02-470f-91c9-f2d5e3a32e2b/"
+ },
+ "auto_gruen": {
+  "id": "da6996f8-474a-4b7e-9b51-d58dd16945ed",
+  "name": "Rigged Car",
+  "author": "Rohit Gupta",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/da6996f8-474a-4b7e-9b51-d58dd16945ed/"
+ },
+ "auto_blau": {
+  "id": "ae930d7c-066c-481e-8a89-97430bbaf0d1",
+  "name": "Low Poly Vintage American Sedan",
+  "author": "Ilya Leontiev",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/ae930d7c-066c-481e-8a89-97430bbaf0d1/"
+ },
+ "auto_sport": {
+  "id": "70a65be7-2b0f-48d6-b444-3c70dcf5ad00",
+  "name": "Blue car",
+  "author": "diaverx miky",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/70a65be7-2b0f-48d6-b444-3c70dcf5ad00/"
+ },
+ "auto_weiss": {
+  "id": "18dd1a8c-ecaa-4a24-ab52-6d9f72558a22",
+  "name": "Car",
+  "author": "Rex Mun",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/18dd1a8c-ecaa-4a24-ab52-6d9f72558a22/"
+ },
+ "laterne": {
+  "id": "82b647c8-2f42-4ed2-9214-40e4de8aff30",
+  "name": "Classic Single Street Lamp",
+  "author": "Kumar Chitrasen",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/82b647c8-2f42-4ed2-9214-40e4de8aff30/"
+ },
+ "laterne_alt": {
+  "id": "0902a632-73e2-4920-a9cf-0157e969a760",
+  "name": "Stylized Street Light",
+  "author": "Zuhaib Khoso",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/0902a632-73e2-4920-a9cf-0157e969a760/"
+ },
+ "haus_a": {
+  "id": "fbde5a11-c386-40a0-9a82-828732b2aa29",
+  "name": "Stylised low poly building",
+  "author": "Amal David",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/fbde5a11-c386-40a0-9a82-828732b2aa29/"
+ },
+ "haus_b": {
+  "id": "3546914a-6736-4b2c-b538-0f5edffd0b6b",
+  "name": "Stylised low poly building",
+  "author": "Amal David",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/3546914a-6736-4b2c-b538-0f5edffd0b6b/"
+ },
+ "haus_c": {
+  "id": "9e6a3ab8-ca30-40be-982d-0acf8d1eca3e",
+  "name": "Stylised low poly building",
+  "author": "Amal David",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/9e6a3ab8-ca30-40be-982d-0acf8d1eca3e/"
+ },
+ "haus_buero": {
+  "id": "4f384bd9-8167-4ab5-8e19-18a28cf8a466",
+  "name": "Lowpoly building",
+  "author": "Amal David",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/4f384bd9-8167-4ab5-8e19-18a28cf8a466/"
+ },
+ "haus_hoch": {
+  "id": "7dbb40ee-180b-4ace-8d34-059f641f4923",
+  "name": "Stylised low poly building",
+  "author": "Amal David",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/7dbb40ee-180b-4ace-8d34-059f641f4923/"
+ },
+ "haus_holz": {
+  "id": "020c75fa-d370-4fdb-852a-d60064b77754",
+  "name": "BG Buildings - Classic Two Story House",
+  "author": "Alta Arts",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/020c75fa-d370-4fdb-852a-d60064b77754/"
+ },
+ "gelaender": {
+  "id": "e903226f-86c5-48af-8836-445c7c8b06ac",
+  "name": "Steel fence",
+  "author": "Robert Restu Pambudi",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e903226f-86c5-48af-8836-445c7c8b06ac/"
+ },
+ "holzzaun": {
+  "id": "be70264c-3c1f-4426-8b1f-c9ecc5d28428",
+  "name": "Simple Wooden Fence",
+  "author": "Andrew Crook",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/be70264c-3c1f-4426-8b1f-c9ecc5d28428/"
+ },
+ "cafe": {
+  "id": "94e3e2bb-01c9-4a31-8f1a-b4afe79cb8fd",
+  "name": "Low Poly Cafe",
+  "author": "3D Studio",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/94e3e2bb-01c9-4a31-8f1a-b4afe79cb8fd/"
+ },
+ "bushalt": {
+  "id": "c831ddc9-29df-493b-b63b-23bb0166b1b5",
+  "name": "Mexican Bus Stop (Parabus) lowpoly",
+  "author": "Orlando Ibarra",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/c831ddc9-29df-493b-b63b-23bb0166b1b5/"
+ },
+ "fahrradbuegel": {
+  "id": "cd60574f-d3b7-43e2-86d5-9a8c0563e11d",
+  "name": "P+ Bike Lock Rack",
+  "author": "Vicky Nguyen",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/cd60574f-d3b7-43e2-86d5-9a8c0563e11d/"
+ },
+ "liegestuhl": {
+  "id": "00055979-35ca-4057-8058-89012df5a804",
+  "name": "Beach Folding Chair",
+  "author": "Adam Kořistka",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/00055979-35ca-4057-8058-89012df5a804/"
+ },
+ "liegestuhl2": {
+  "id": "ccb9fa60-72c8-44e1-932a-c860e13fb6db",
+  "name": "Blue Striped beach chair",
+  "author": "Kin Chen",
+  "license": "cc_zero",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/ccb9fa60-72c8-44e1-932a-c860e13fb6db/"
+ },
+ "ruderboot": {
+  "id": "6bb89570-e18d-43e5-b18e-199f5db135ee",
+  "name": "Wooden boat",
+  "author": "Dr Blender",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/6bb89570-e18d-43e5-b18e-199f5db135ee/"
+ },
+ "motorboot": {
+  "id": "644ad654-b781-45ec-8256-2cee0a533db8",
+  "name": "Progress-2",
+  "author": "Irina Gorbyleva",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/644ad654-b781-45ec-8256-2cee0a533db8/"
+ },
+ "fels": {
+  "id": "82d10a2a-4c9e-48de-8977-15a7bee2e246",
+  "name": "Stylized Rock 02",
+  "author": "Phixer Art",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/82d10a2a-4c9e-48de-8977-15a7bee2e246/"
+ },
+ "fels2": {
+  "id": "318f21be-a878-4369-99f0-77b42d8b958a",
+  "name": "Rough Dark Rocks",
+  "author": "Phixer Art",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/318f21be-a878-4369-99f0-77b42d8b958a/"
+ },
+ "alienblume": {
+  "id": "a69095bf-2bfc-4b60-93f6-025f6005ee9e",
+  "name": "Stylized Plant",
+  "author": "Eliška Pantůčková",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/a69095bf-2bfc-4b60-93f6-025f6005ee9e/"
+ },
+ "alienblume2": {
+  "id": "4024d345-a445-4e6a-83e5-dde00ec82e8c",
+  "name": "Stylized Plant",
+  "author": "Eliška Pantůčková",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/4024d345-a445-4e6a-83e5-dde00ec82e8c/"
+ },
+ "buerostuhl": {
+  "id": "a1442476-f79a-4523-9da9-94b911e1e20c",
+  "name": "Basic Office Chair",
+  "author": "moomoobeef ",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/a1442476-f79a-4523-9da9-94b911e1e20c/"
+ },
+ "tischtennis": {
+  "id": "7d42af75-a21d-4ad2-bfc4-dda6e5238c9d",
+  "name": "Table Tennis",
+  "author": "Ján Staňo",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/7d42af75-a21d-4ad2-bfc4-dda6e5238c9d/"
+ },
+ "picknick": {
+  "id": "a23b9ab0-5eb4-41a0-a355-66186ce8c636",
+  "name": "Picnic Table - Rectangular",
+  "author": "Ahmad Go",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/a23b9ab0-5eb4-41a0-a355-66186ce8c636/"
+ },
+ "duschsaeule": {
+  "id": "1e6e4496-cf9c-4455-8bfc-86e6484b6a1c",
+  "name": "Shower Set",
+  "author": "Abraham Ballesteros",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/1e6e4496-cf9c-4455-8bfc-86e6484b6a1c/"
+ },
+ "duschpaneel": {
+  "id": "9ca486a8-3569-469a-8579-910ce25a360f",
+  "name": "Modern Shower",
+  "author": "Rina Bothma",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/9ca486a8-3569-469a-8579-910ce25a360f/"
+ },
+ "laden_lp": {
+  "id": "534d7f87-bfab-4709-af38-1ed7271670c0",
+  "name": "Store",
+  "author": "Alexander ",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/534d7f87-bfab-4709-af38-1ed7271670c0/"
+ },
+ "laden": {
+  "id": "7cf970b3-74d3-457b-bf18-8cd074c0ac64",
+  "name": "Old Japanese Store",
+  "author": "Fridqeir Haynura",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/7cf970b3-74d3-457b-bf18-8cd074c0ac64/"
+ },
+ "laden2": {
+  "id": "e8a2f615-14bf-4b14-9919-4ff0221163b9",
+  "name": "Brazilian Mixed-Use Commercial Building",
+  "author": "Guinter Ramos",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e8a2f615-14bf-4b14-9919-4ff0221163b9/"
+ },
+ "glastuer": {
+  "id": "e4e51ec5-4428-412e-b4e1-5ad70eebc3f3",
+  "name": "Glass Door",
+  "author": "Calebe Moreira",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e4e51ec5-4428-412e-b4e1-5ad70eebc3f3/"
+ },
+ "pickup": {
+  "id": "e91c8292-5569-4951-96f9-46f928e59852",
+  "name": "Pick Up 3D Illustration",
+  "author": "Robert Restu Pambudi",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e91c8292-5569-4951-96f9-46f928e59852/"
+ },
+ "lkw": {
+  "id": "eecfa352-7208-4bd7-928e-27c3960d67e8",
+  "name": "Low poly box truck",
+  "author": "Gabriel Dobrachinski",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/eecfa352-7208-4bd7-928e-27c3960d67e8/"
+ },
+ "pylon": {
+  "id": "f78d7200-bba4-4449-92a4-79d9c57d5a38",
+  "name": "Traffic Cone (Low Poly)",
+  "author": "Oyster Studio",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/f78d7200-bba4-4449-92a4-79d9c57d5a38/"
+ },
+ "ampel": {
+  "id": "b91bb5b3-3e1f-4e87-b65f-c957fa500b32",
+  "name": "Traffic Light",
+  "author": "3dquads blender",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/b91bb5b3-3e1f-4e87-b65f-c957fa500b32/"
+ },
+ "pflanzkasten": {
+  "id": "c95efc90-9252-4718-965a-4f69d444519e",
+  "name": "Large planter with plants",
+  "author": "Lowpolylines Parussa",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/c95efc90-9252-4718-965a-4f69d444519e/"
+ },
+ "blumenkasten": {
+  "id": "37762c15-9b7e-45ce-a44f-52c97844655d",
+  "name": "Small Flower Box",
+  "author": "Reza NeoMasyaf",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/37762c15-9b7e-45ce-a44f-52c97844655d/"
+ },
+ "rettungsring": {
+  "id": "f5d110fd-b3c2-492b-b71f-1050ab16ca9d",
+  "name": "Life Ring",
+  "author": "Giorgi Samukashvili",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/f5d110fd-b3c2-492b-b71f-1050ab16ca9d/"
+ },
+ "kristall": {
+  "id": "eeeddb54-1f4b-4983-a975-df965614f431",
+  "name": "Stylized Crystal Monolith",
+  "author": "Dennis Hafemann",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/eeeddb54-1f4b-4983-a975-df965614f431/"
+ },
+ "pilz_a": {
+  "id": "6aaf4a6c-2cf4-48eb-bf03-7ca0e24b98a7",
+  "name": "Fantasy Mushroom",
+  "author": "Azuria Mukhammedova",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/6aaf4a6c-2cf4-48eb-bf03-7ca0e24b98a7/"
+ },
+ "pilz_b": {
+  "id": "50db044f-53b1-4060-bc50-bfc1b6d191b7",
+  "name": "Magical Fantasy Mushroom",
+  "author": "Azuria Mukhammedova",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/50db044f-53b1-4060-bc50-bfc1b6d191b7/"
+ },
+ "kristall_rot": {
+  "id": "dd21e2e3-1f4f-4577-8d30-38e2c979c947",
+  "name": "Red Crystal",
+  "author": "zack aoki",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/dd21e2e3-1f4f-4577-8d30-38e2c979c947/"
+ },
+ "holzeimer": {
+  "id": "1c1b0511-3c41-4032-a5b2-6f0d1f2bd79b",
+  "name": "Cartoony Wooden Bucket",
+  "author": "SaTales ",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/1c1b0511-3c41-4032-a5b2-6f0d1f2bd79b/"
+ },
+ "flamingo": {
+  "id": "e3633c3f-2c3e-473d-9291-246753f955c8",
+  "name": "Lowpoly Flamingo Swim Ring",
+  "author": "Morgane DANO",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/e3633c3f-2c3e-473d-9291-246753f955c8/"
+ },
+ "schwimmring": {
+  "id": "ec78b164-2218-436c-becc-a40e2a4e4f38",
+  "name": "Swimming Ring",
+  "author": "Kin Chen",
+  "license": "cc_zero",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/ec78b164-2218-436c-becc-a40e2a4e4f38/"
+ },
+ "lichtleiste": {
+  "id": "1d279afc-e6cf-427d-8682-c295bc2fca50",
+  "name": "Ceiling Light Line",
+  "author": "Matt Tardif",
+  "license": "royalty_free",
+  "url": "https://www.blenderkit.com/asset-gallery-detail/1d279afc-e6cf-427d-8682-c295bc2fca50/"
+ }
+}

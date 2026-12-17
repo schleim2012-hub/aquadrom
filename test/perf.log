@@ -1,0 +1,14 @@
+2026-12-17T09:37:46.575Z v1.4-baseline: Gäste=54 Frames=27 avg=226.9ms (4.4 fps) p95=277.0ms max=290.9ms Fehler=0
+2026-12-17T10:01:27.150Z v1.5-figs: Gäste=54 Frames=29 avg=213.0ms (4.7 fps) p95=240.4ms max=253.1ms Fehler=0
+2026-12-17T10:03:03.940Z v1.4-soft: Gäste=52 Frames=164 avg=36.7ms (27.2 fps) p95=43.3ms max=51.2ms Fehler=0
+2026-12-17T10:03:23.184Z v1.5-soft: Gäste=55 Frames=267 avg=22.5ms (44.4 fps) p95=24.6ms max=29.6ms Fehler=0
+2026-12-17T10:05:00.285Z v1.5-soft-ring: Gäste=52 Frames=325 avg=18.5ms (54.2 fps) p95=20.9ms max=25.8ms Fehler=0
+2026-12-17T10:06:52.800Z v1.5-soft-opt: Gäste=51 Frames=256 avg=23.5ms (42.5 fps) p95=28.0ms max=54.2ms Fehler=0
+2026-12-17T10:07:58.749Z v1.5-soft-noring: Gäste=54 Frames=264 avg=22.7ms (44.0 fps) p95=27.7ms max=43.0ms Fehler=0
+2026-12-17T11:05:13.656Z final-1.4-soft: Gäste=54 Frames=204 avg=29.5ms (33.9 fps) p95=38.6ms max=52.1ms Fehler=0
+2026-12-17T11:05:32.804Z final-1.5-soft: Gäste=57 Frames=262 avg=23.0ms (43.5 fps) p95=25.1ms max=35.2ms Fehler=0
+2026-12-17T13:13:51.142Z v20soft: Gäste=45 Frames=20 avg=305.4ms (3.3 fps) p95=459.2ms max=459.2ms Fehler=0
+2026-12-17T13:14:26.849Z v20angle: Gäste=45 Frames=17 avg=353.5ms (2.8 fps) p95=433.1ms max=433.1ms Fehler=0
+2026-12-17T13:16:19.375Z v20soft-warm: Gäste=38 Frames=24 avg=258.2ms (3.9 fps) p95=276.7ms max=285.8ms Fehler=0
+2026-12-17T13:17:13.267Z v20soft-dpr1: Gäste=40 Frames=38 avg=159.7ms (6.3 fps) p95=183.3ms max=185.3ms Fehler=0
+2026-12-17T13:18:46.601Z v20soft-noaa: Gäste=35 Frames=34 avg=181.7ms (5.5 fps) p95=198.9ms max=200.7ms Fehler=0

@@ -5,11 +5,12 @@ export let S=null;
 export function needXp(l){ return Math.round(50*Math.pow(l,1.55)); }
 let uid=1; export function nid(){ return uid++; }
 export function worldDef(id){ return WORLDS.find(w=>w.id===id); }
-export function landRect(wd,land,s20){ let [x0,y0,x1,y1]=(s20&&wd.start20)?wd.start20:wd.start; for(let k=0;k<land;k++){ for(let tries=0;tries<4;tries++){ const m=(k+tries)%4; if(m===0&&x1<wd.gw){ x1=Math.min(wd.gw,x1+2); break; } if(m===1&&y0>0){ y0=Math.max(0,y0-2); break; } if(m===2&&x0>0){ x0=Math.max(0,x0-2); break; } if(m===3&&y1<wd.gh){ y1=Math.min(wd.gh,y1+2); break; } } } return [x0,y0,x1,y1]; }
+export function startRect(wd,s20){ return (s20===21&&wd.start21)?wd.start21:(s20&&wd.start20)?wd.start20:wd.start; }
+export function landRect(wd,land,s20){ let [x0,y0,x1,y1]=startRect(wd,s20); for(let k=0;k<land;k++){ for(let tries=0;tries<4;tries++){ const m=(k+tries)%4; if(m===3&&s20===21) continue; if(m===0&&x1<wd.gw){ x1=Math.min(wd.gw,x1+2); break; } if(m===1&&y0>0){ y0=Math.max(0,y0-2); break; } if(m===2&&x0>0){ x0=Math.max(0,x0-2); break; } if(m===3&&y1<wd.gh){ y1=Math.min(wd.gh,y1+2); break; } } } return [x0,y0,x1,y1]; }
 export function maxLand(wd,s20){ let k=0; while(k<60){ const a=landRect(wd,k,s20), b=landRect(wd,k+1,s20); if(a.join()===b.join()) break; k++; } return k; }
 export function landCost(wd,land){ return Math.round((300+land*land*90)*(1+WORLDS.indexOf(wd)*1.6)); }
-export function newWorld(id){ const wd=worldDef(id); const [x0,y0,x1,y1]=wd.start20||wd.start;
-  const W={ owned:true, land:0, s20:true, open:false, b:[], staff:{}, staffLvl:{}, dirt:[], rate:0.4, visited:Date.now() };
+export function newWorld(id){ const wd=worldDef(id); const [x0,y0,x1,y1]=wd.start21||wd.start20||wd.start;
+  const W={ owned:true, land:0, s20:21, open:false, b:[], staff:{}, staffLvl:{}, dirt:[], rate:0.4, visited:Date.now() };
   for(const k in STAFF){ W.staff[k]=0; W.staffLvl[k]=1; }
   const add=(type,x,y,lvl=1,extra={})=>{ const B=BUILD[type]; W.b.push({id:nid(),type,x,y,w:B.size[0],h:B.size[1],lvl,q:1,broken:false,...extra}); };
   add('kasse',x0,y1-1, id==='hallenbad'?1:2);

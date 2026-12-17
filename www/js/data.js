@@ -1,18 +1,18 @@
 // Aquadrom – Spieldaten (alles Deutsch, Ruhrpott-Humor)
 export const WORLDS = [
-  { id:'hallenbad', name:'Hallenbad', sub:'Städtisches Hallenbad „Glück Auf“', img:'img/w1.jpg', lvl:1, cost:0, gw:34, gh:34, start:[7,7,25,25], start20:[11,11,23,23], indoor:true,
+  { id:'hallenbad', name:'Hallenbad', sub:'Städtisches Hallenbad „Glück Auf“', img:'img/w1.jpg', lvl:1, cost:0, gw:34, gh:34, start:[7,7,25,25], start20:[11,11,23,23], start21:[9,9,25,25], indoor:true,
     floor:['#cfe3ea','#bcd5de'], grout:'#9fb9c4', wall:'#d8cdb5', wallTrim:'#3f78a8', fee:3,
     blurb:'Gekachelt, nach Chlor müffelnd und mit Charme wie ein Pommes-Schranke. Hier fängt alles an.' },
-  { id:'freibad', name:'Freibad', sub:'Sommerbad „Am Pütt“', img:'img/w2.jpg', lvl:6, cost:6000, gw:36, gh:34, start:[8,7,28,27], start20:[12,10,26,24], indoor:false,
+  { id:'freibad', name:'Freibad', sub:'Sommerbad „Am Pütt“', img:'img/w2.jpg', lvl:6, cost:6000, gw:36, gh:34, start:[8,7,28,27], start20:[12,10,26,24], start21:[11,9,27,25], indoor:false,
     floor:['#7fbf4f','#73b346'], grout:'#69a43f', wall:'#5c8f3a', wallTrim:'#e9e1cf', fee:5,
     blurb:'Liegewiese, Pommes, Sonnenbrand. Die Mutter aller Freibäder.' },
-  { id:'strand', name:'Strand', sub:'Bucht „Ruhrpott-Riviera“', img:'img/w3.jpg', lvl:11, cost:25000, gw:36, gh:32, start:[6,6,26,26], start20:[10,9,24,23], indoor:false, sea:true,
+  { id:'strand', name:'Strand', sub:'Bucht „Ruhrpott-Riviera“', img:'img/w3.jpg', lvl:11, cost:25000, gw:36, gh:32, start:[6,6,26,26], start20:[10,9,24,23], start21:[9,8,25,23], indoor:false, sea:true,
     floor:['#ecd49a','#e4c98b'], grout:'#d7ba7a', wall:'#7a6a4a', wallTrim:'#fff', fee:8,
     blurb:'Sand in jeder Ritze, rote Rettungstürme und Wellen wie im Fernsehen.' },
-  { id:'alien', name:'Alien-Strand', sub:'Planet „Glorbax VII“', img:'img/w4.jpg', lvl:16, cost:90000, gw:36, gh:32, start:[6,6,26,26], start20:[10,9,24,23], indoor:false, sea:true, alien:true,
+  { id:'alien', name:'Alien-Strand', sub:'Planet „Glorbax VII“', img:'img/w4.jpg', lvl:16, cost:90000, gw:36, gh:32, start:[6,6,26,26], start20:[10,9,24,23], start21:[9,8,25,23], indoor:false, sea:true, alien:true,
     floor:['#9a7fa8','#8e7299'], grout:'#7d6488', wall:'#3c2a5c', wallTrim:'#59ffe9', fee:13,
     blurb:'Neon-Wasser, Pilze so groß wie Trinkhallen und Gäste mit drei Augen.' },
-  { id:'liminal', name:'Liminal-Space-Bad', sub:'Die Poolrooms – Ebene ∞', img:'img/w5.jpg', lvl:22, cost:300000, gw:40, gh:40, start:[7,7,31,31], start20:[13,13,27,27], indoor:true, liminal:true,
+  { id:'liminal', name:'Liminal-Space-Bad', sub:'Die Poolrooms – Ebene ∞', img:'img/w5.jpg', lvl:22, cost:300000, gw:40, gh:40, start:[7,7,31,31], start20:[13,13,27,27], start21:[12,12,28,28], indoor:true, liminal:true,
     floor:['#f1f1ec','#e7e8e2'], grout:'#cfd3cf', wall:'#ecece6', wallTrim:'#bfd8d4', fee:20,
     blurb:'Endlose Kacheln, türkises Wasser, kein Ausgang. Hier darfst du ALLES bauen.' },
 ];
