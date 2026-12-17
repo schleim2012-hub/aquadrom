@@ -1,0 +1,16 @@
+Aquadrom 1.5 – 3D-Figuren: Herkunft & Lizenz
+==============================================
+
+body_m.glb, body_f.glb, hair.glb
+  Quelle: Quaternius – "Universal Base Characters" (https://quaternius.com / https://quaternius.itch.io)
+  Lizenz: CC0 1.0 Universal (Public Domain Dedication) – https://creativecommons.org/publicdomain/zero/1.0/
+  Rig: humanoides Standard-Skelett, Haarmodelle aus demselben Paket.
+
+anims.glb
+  Quelle: Quaternius – "Universal Animation Library" 1 + 2 (https://quaternius.com / https://quaternius.itch.io)
+  Lizenz: CC0 1.0 Universal (Public Domain Dedication)
+  Enthalten: Gehen, Laufen, Idle, Schwimmen, Sitzen, Liegen, Tanzen, Jubeln u. a.
+
+Badekleidung, Hauttöne, Körperformen (Bauch/Muskeln/Alter), Monster-/Alien-Varianten, FKK-Option,
+Gesichtsprojektion für eigene Gäste: eigener Code (www/js/humans.js), kein Fremd-Asset.
+Namensnennung ist bei CC0 nicht vorgeschrieben – trotzdem: Danke an Quaternius!

@@ -96,7 +96,8 @@ export const EVENTS = {
   algen:  { name:'Algen-Alarm!', icon:'🦠', dur:60, desc:'Grüne Suppe in den Becken! Becken antippen = Chlor-Schock.' },
   kinder: { name:'Kackalarm im Kinderbecken!', icon:'💩', dur:45, desc:'Ein Kinderbecken ist gesperrt. Antippen zum Abfischen!' },
   amt:    { name:'Gesundheitsamt!', icon:'📋', dur:60, desc:'Prüfung läuft: kein Müll, keine Algen, nichts kaputt!' },
-  vip:    { name:'VIP-Besuch!', icon:'⭐', dur:80, desc:'Ein Promi ist da. Halt seine Laune oben!' },
+  vip:    { name:'Influencerin im Bad!', icon:'⭐', dur:80, desc:'Cheyenne filmt für ihre Story. Halt ihre Laune oben!' },
+  buergermeister:{ name:'Bürgermeister-Besuch!', icon:'🎩', dur:70, desc:'Bodo will Hände schütteln – Bürgermeister antippen! Alles muss blitzen.' },
 };
 
 // Aufträge (laufend). check(s) -> Fortschritt 0..1
@@ -107,13 +108,13 @@ export const QUESTS = [
   { id:'q_putz', text:'Räum 10x Müll weg', goal:10, key:'cleans', money:200, xp:60 },
   { id:'q_upgrade', text:'Rüste ein Gebäude auf', goal:1, key:'upgrades', money:300, xp:80 },
   { id:'q_staff', text:'Stell Personal ein', goal:1, key:'staff', money:300, xp:80 },
-  { id:'q_td', text:'Spiel eine Runde Turm-Abwehr', goal:1, key:'tdRuns', money:500, xp:120 },
+  { id:'q_td', text:'Nimm ein Event-Angebot an', goal:1, key:'offers', money:500, xp:120 },
   { id:'q_kiosk', text:'Verdiene 500 Kohle am Kiosk', goal:500, key:'kioskMoney', money:400, xp:100 },
   { id:'q_sauna', text:'Eröffne die Finnische Sauna', goal:1, key:'cnt_sauna', money:800, xp:150 },
   { id:'q_eis', text:'Bau ein Eiswasser-Tauchbecken', goal:1, key:'cnt_eiswasser', money:600, xp:150 },
   { id:'q_besuch2', text:'Begrüße 200 Gäste', goal:200, key:'visitors', money:1500, xp:300 },
   { id:'q_spanner2', text:'Wirf 40 Spanner raus', goal:40, key:'kicks', money:1500, xp:300 },
-  { id:'q_td2', text:'Schaff Welle 8 in der Turm-Abwehr', goal:8, key:'tdBest', money:2500, xp:500 },
+  { id:'q_td2', text:'Schaff 3× Weltklasse in einem Event-Minispiel', goal:3, key:'miniStar', money:2500, xp:500 },
   { id:'q_welt', text:'Eröffne das Freibad', goal:2, key:'worlds', money:2000, xp:400 },
   { id:'q_sammel', text:'Sammle alle 8 Stammgäste im Sammelbuch', goal:8, key:'collection', money:3000, xp:600 },
   { id:'q_rutsche', text:'Bau die Black-Hole-Rutsche (Stufe 3)', goal:3, key:'max_rutsche', money:5000, xp:800 },
@@ -123,22 +124,6 @@ export const QUESTS = [
   { id:'q_welt4', text:'Finde die Poolrooms', goal:5, key:'worlds', money:80000, xp:5000 },
 ];
 
-// Turm-Abwehr
-export const TD_WEAPONS = {
-  pistole:{ name:'Wasserpistole', icon:'🔫', unlock:0, dmg:[1,1.4,1.9,2.6], rate:[0.33,0.28,0.23,0.18], upc:[0,400,1500,5000] },
-  schlauch:{ name:'Feuerwehrschlauch', icon:'🚒', unlock:1200, dmg:[0.35,0.5,0.7,0.95], rate:[0.06,0.055,0.05,0.045], upc:[0,1500,5000,15000] },
-  megafon:{ name:'Megafon-Schockwelle', icon:'📢', unlock:2000, dmg:[2,3,4,6], rate:[7,6,5,4], upc:[0,1800,6000,18000] },
-  oel:    { name:'Sonnenöl-Kombo-Kanone', icon:'🧴', unlock:900, dmg:[0.5,0.7,0.9,1.2], rate:[0.5,0.42,0.35,0.28], upc:[0,1000,4000,12000] },
-};
-export const TD_ENEMIES = {
-  spanner:{ name:'Spanner', hp:3, speed:2.2, xp:5, money:6, from:1 },
-  busch:  { name:'Gebüsch-Schleicher', hp:4, speed:1.5, xp:8, money:9, from:2 },
-  drohne: { name:'Drohnen-Spanner', hp:2.5, speed:3.4, xp:9, money:10, from:3, fly:true },
-  schnorchel:{ name:'Unterwasser-Schnorchler', hp:3, speed:1.6, xp:10, money:12, from:4, water:true },
-  opa:    { name:'Fernglas-Opa', hp:5, speed:1.0, xp:14, money:15, from:5, sniper:true },
-  heli:   { name:'Paparazzi-Helikopter', hp:120, speed:4, xp:150, money:250, boss:true, fly:true },
-};
-export const TD_WAVES = 8;
 
 // 1.4: Bauzeiten (Sekunden). Kasse & Startbecken sind sofort da (Startausstattung), Deko 0–30 s
 export function buildTime(type,firstBuild){ const B=BUILD[type]; if(!B) return 0; if(B.floorItem) return 0; if(B.deco){ return B.cost<=60?0:Math.round(Math.min(30,10+B.cost/20)); }

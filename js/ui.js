@@ -2,7 +2,9 @@
 import { WORLDS,BUILD,BUILD_ORDER,CATS,STAFF,GUESTS,EVENTS,QUESTS } from './data.js';
 import { S,save,cur,worldDef,needXp,landCost,maxLand,newWorld,currentQuest,questStat,count,reset } from './state.js';
 import { G,place,upgrade,sell,buyLand,hire,fire,trainStaff,wages,fmt,maxVisitors,entryFee,enterWorld,offline,startEvent,addXp,WD,fitCam,rotateB,building,buildLeft,boostBuild,boostCost,fmtDur,dayScore,dayRollover } from './game.js';
-import { openEditor } from './editor.js';
+import { openEditor15 } from './editor15.js';
+import { needHTML, unlockOK, chipText } from './unlock15.js';
+import { newspaperHTML, F as F15 } from './fun15.js';
 import { listFigs } from './figstore.js';
 import { buildTime,XP_SEC } from './data.js';
 import { thumb } from './buildings.js';
@@ -15,8 +17,8 @@ import { IC,EVENT_IC } from './icons.js';
 import { icon3d } from './icons3d.js';
 const $=s=>document.querySelector(s);
 const el=(tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; };
-let buildCat='alle', startTDcb=null;
-export function initUI(onTD){ startTDcb=onTD;
+let buildCat='alle', CB={};
+export function initUI(cbs){ CB=cbs||{};
   const hud=el('div','','');
   hud.id='hud'; hud.innerHTML=`
    <div id="top-left">
@@ -40,18 +42,21 @@ export function initUI(onTD){ startTDcb=onTD;
      <button class="mbtn" id="b-staff">${IC.whistle}<span>Personal</span></button>
      <button class="mbtn" id="b-guests">${IC.photo}<span>Eigene Gäste</span></button>
      <button class="mbtn" id="b-land">${IC.fence}<span>Erweitern</span></button>
+     <button class="mbtn ops" id="b-ops"><i class="ic">🔧</i><span>Betrieb</span></button>
    </div>
-   <button id="b-td">${IC.vr}<span><b>TURM-ABWEHR</b><small>3D · Rokid-SBS</small></span></button>
+   <div id="unlock15"></div>
+   <div id="br15"><button id="b-ego" class="b15"><i>👁️</i><span><b>EGO</b><small>selbst laufen</small></span></button><button id="b-duell" class="b15"><i>⚔️</i><span><b>DUELL</b><small>Schnelle Runde</small></span></button><button id="b-ev" class="b15 main"><i>🎪</i><span><b>EVENTS</b><small>Angebote + Minispiele</small></span></button></div>
    <div id="sel-panel" class="hidden"></div>
    <div id="build-bar" class="hidden"><button class="cbtn no" id="bb-no">${IC.x}</button><button class="cbtn rot" id="bb-rot" aria-label="Drehen"><i>⟳</i><span>Drehen</span></button><div id="bb-info"></div><button class="cbtn ok" id="bb-ok">${IC.ok}<span>Bauen</span></button></div>
    <div id="drawer" class="hidden"><div class="tabs" id="dr-tabs"></div><div class="cards" id="dr-cards"></div><button class="close" id="dr-close">${IC.x}</button></div>
    <div id="modal" class="hidden"><div class="mbox"><button class="close" id="m-close">${IC.x}</button><div id="m-body"></div></div></div>`;
   document.body.appendChild(hud);
-  const ic3=()=>{ const map={'b-build':'build','b-staff':'whistle','b-guests':'photo','b-land':'fence','b-worlds':'globe','b-book':'book','b-quests':'list','b-opts':'gear','b-td':'vr'}; let ok=true; for(const [id,n] of Object.entries(map)){ const b=document.getElementById(id); if(!b||b.querySelector('img.ic3')) continue; const u=icon3d(n); if(!u){ ok=false; continue; } const old=b.querySelector('svg,.ic'); const im=document.createElement('img'); im.className='ic3'; im.src=u; im.alt=''; if(old) old.replaceWith(im); else b.prepend(im); } if(!ok) setTimeout(ic3,300); }; setTimeout(ic3,50);
+  const ic3=()=>{ const map={'b-build':'build','b-staff':'whistle','b-guests':'photo','b-land':'fence','b-worlds':'globe','b-book':'book','b-quests':'list','b-opts':'gear'}; let ok=true; for(const [id,n] of Object.entries(map)){ const b=document.getElementById(id); if(!b||b.querySelector('img.ic3')) continue; const u=icon3d(n); if(!u){ ok=false; continue; } const old=b.querySelector('svg,.ic'); const im=document.createElement('img'); im.className='ic3'; im.src=u; im.alt=''; if(old) old.replaceWith(im); else b.prepend(im); } if(!ok) setTimeout(ic3,300); }; setTimeout(ic3,50);
   $('#b-build').onclick=()=>{ sfx('open'); openDrawer(); }; $('#dr-close').onclick=()=>closeDrawer();
   $('#b-staff').onclick=()=>{ sfx('open'); staffModal(); }; $('#b-guests').onclick=()=>{ sfx('open'); guestsModal(); }; $('#b-land').onclick=()=>{ sfx('open'); landModal(); };
   $('#b-worlds').onclick=()=>{ sfx('open'); worldsModal(); }; $('#b-book').onclick=()=>{ sfx('open'); bookModal(); }; $('#b-quests').onclick=()=>{ sfx('open'); questModal(); }; $('#b-day').onclick=()=>{ sfx('open'); dayModal(); }; $('#b-opts').onclick=()=>{ sfx('open'); optsModal(); };
-  $('#b-td').onclick=()=>{ sfx('whistle'); startTDcb&&startTDcb(); };
+  $('#b-ev').onclick=()=>{ sfx('open'); CB.events&&CB.events(); }; $('#b-ego').onclick=()=>{ sfx('whistle'); CB.ego&&CB.ego(); }; $('#b-duell').onclick=()=>{ sfx('open'); CB.duell&&CB.duell(); }; $('#b-ops').onclick=()=>{ sfx('open'); CB.ops&&CB.ops(); };
+  const uc=()=>{ const e=$('#unlock15'); if(e){ const h=chipText(); e.innerHTML=h; e.style.display=h?'':'none'; } }; uc(); setInterval(uc,1000); $('#unlock15').onclick=()=>worldsModal();
   $('#m-close').onclick=()=>closeModal(); $('#modal').addEventListener('pointerdown',e=>{ if(e.target.id==='modal') closeModal(); });
   $('#bb-no').onclick=()=>{ G.build=null; G.moving=null; $('#build-bar').classList.add('hidden'); openDrawer(); };
   $('#bb-rot').onclick=()=>{ if(!G.build) return; G.build.rot=((G.build.rot||0)+1)&3; sfx('click'); buildGhost(); };
@@ -71,19 +76,19 @@ function refreshLight(){ if(!S) return; $('#v-money').textContent=fmt(S.money); 
   if(G.build){ const B=BUILD[G.build.type]; const bt=buildTime(G.build.type,false); $('#bb-info').innerHTML=`<b>${B.name} <i class="rotb">↻ ${(G.build.rot||0)*90}°</i></b><small>${G.build.err?('<em>'+G.build.err+'</em>'):'Tippe aufs Feld zum Platzieren · '+fmt(B.cost)+' Kohle'+(bt?' · Bauzeit ca. '+fmtDur(bt):' · sofort fertig')}</small>`; $('#bb-ok').classList.toggle('dis',!!G.build.err||S.money<B.cost); } }
 export function refresh(){ refreshLight(); if(!$('#drawer').classList.contains('hidden')) fillCards(); }
 function eventBanner(){ const b=$('#event-banner'); if(G.event){ b.classList.remove('hidden'); refreshLight(); } else b.classList.add('hidden'); }
-function levelUp(l){ const unl=BUILD_ORDER.filter(k=>BUILD[k].lvl===l).map(k=>BUILD[k].name); const st=Object.entries(STAFF).filter(([k,v])=>v.lvl===l).map(([k,v])=>v.name); const wl=WORLDS.filter(w=>w.lvl===l).map(w=>w.name); const g=GUESTS.filter(x=>x.lvl===l).map(x=>x.name);
+function levelUp(l){ const unl=BUILD_ORDER.filter(k=>BUILD[k].lvl===l).map(k=>BUILD[k].name); const st=Object.entries(STAFF).filter(([k,v])=>v.lvl===l).map(([k,v])=>v.name); const wl=[]; const g=GUESTS.filter(x=>x.lvl===l).map(x=>x.name);
   const parts=[...unl,...st,...wl.map(n=>'Welt: '+n)]; const d=el('div','lvlup',`<div class="lv-in"><small>AUFGESTIEGEN!</small><b>LEVEL ${l}</b>${parts.length?'<p>Neu: '+parts.join(' · ')+'</p>':''}${g.length?'<p class="g">Neue Stammgäste: '+g.join(', ')+'</p>':''}</div>`); document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),3300); setTimeout(()=>d.remove(),3900); refresh(); }
 function guestInfo(v,gd){ }
 // ----- Bau-Schublade -----
-function openDrawer(){ select(null); $('#drawer').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#b-td').classList.add('hidden'); const tabs=$('#dr-tabs'); tabs.innerHTML=''; for(const [k,n] of Object.entries(CATS)){ const t=el('button','tab'+(k===buildCat?' on':''),n); t.onclick=()=>{ buildCat=k; sfx('click'); openDrawer(); }; tabs.appendChild(t); } fillCards(); }
-function closeDrawer(){ $('#drawer').classList.add('hidden'); if(!G.build){ $('#bottom-left').classList.remove('hidden'); $('#b-td').classList.remove('hidden'); } }
+function openDrawer(){ select(null); $('#drawer').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#br15').classList.add('hidden'); const tabs=$('#dr-tabs'); tabs.innerHTML=''; for(const [k,n] of Object.entries(CATS)){ const t=el('button','tab'+(k===buildCat?' on':''),n); t.onclick=()=>{ buildCat=k; sfx('click'); openDrawer(); }; tabs.appendChild(t); } fillCards(); }
+function closeDrawer(){ $('#drawer').classList.add('hidden'); if(!G.build){ $('#bottom-left').classList.remove('hidden'); $('#br15').classList.remove('hidden'); } }
 function fillCards(){ const box=$('#dr-cards'); const sl=box.scrollLeft; box.innerHTML=''; const wd=WD();
   for(const k of BUILD_ORDER){ const B=BUILD[k]; if(buildCat!=='alle'&&B.cat!==buildCat) continue; if(B.worlds&&!B.worlds.includes(S.world)&&S.world!=='liminal') continue; const locked=S.level<B.lvl; const poor=S.money<B.cost;
     const c=el('button','card'+(locked?' locked':poor?' poor':''),`<canvas width="200" height="150"></canvas><b>${B.name}</b><span class="cost">${locked?IC.lock+' Level '+B.lvl:IC.coin+fmt(B.cost)}</span>`); c.dataset.type=k;
     c.onclick=()=>{ if(locked){ toast(B.name+' gibt’s ab Level '+B.lvl,'bad'); sfx('bad'); return; } if(poor){ toast('Zu wenig Kohle für '+B.name,'bad'); sfx('bad'); return; } sfx('click'); G.build={type:k,x:0,y:0,placed:false,rot:0}; closeDrawer(); $('#build-bar').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#b-td').classList.add('hidden'); buildGhost(); };
     box.appendChild(c); const cv=c.querySelector('canvas'); thumb(cv,k,1,wd); if(locked) c.title=B.desc; }
   box.scrollLeft=sl; }
-function buildGhost(){ if(!G.build){ $('#build-bar').classList.add('hidden'); $('#bottom-left').classList.remove('hidden'); $('#b-td').classList.remove('hidden'); } refreshLight(); }
+function buildGhost(){ if(!G.build){ $('#build-bar').classList.add('hidden'); $('#bottom-left').classList.remove('hidden'); $('#br15').classList.remove('hidden'); } refreshLight(); }
 // ----- Auswahl -----
 function select(b){ const p=$('#sel-panel'); if(!b){ p.classList.add('hidden'); G.sel=null; return; } closeDrawer(); p.classList.remove('hidden'); p.dataset.id=b.id; p.innerHTML=''; updSel(b,true); }
 function siteSel(b,force){ const p=$('#sel-panel'); const B=BUILD[b.type]; const left=buildLeft(b); const cost=boostCost(b); const key='site:'+b.id+':'+Math.ceil(left)+':'+Math.floor(S.bxp||0)+':'+(b.rot||0); if(!force&&p.dataset.key===key) return; p.dataset.key=key; p.classList.add('siteP'); const tot=Math.max(1,(b.buildEnd-b.buildStart)/1000); const prog=Math.min(1,Math.max(0,1-left/tot));
@@ -139,9 +144,9 @@ function staffModal(){ const W=cur(); const rows=Object.entries(STAFF).map(([k,D
 function landModal(){ const wd=WD(), W=cur(); const mx=maxLand(wd); const cost=landCost(wd,W.land);
   modal(`<h2>${IC.fence} Grundstück erweitern</h2><p class="sub">${wd.name}: Ausbaustufe ${W.land}/${mx}</p><div class="landbar"><i style="width:${W.land/mx*100}%"></i></div><p>${W.land>=mx?'Mehr Platz gibt’s hier nicht. Das Amt sagt nein.':'Mehr Fläche = mehr Becken, mehr Liegen, mehr Pommes. Der Bauzaun wandert weiter.'}</p>${W.land<mx?`<button class="bigbtn ${S.money<cost?'dis':''}" id="land-go">${IC.coin} Erweitern für ${fmt(cost)}</button>`:''}`);
   const b=$('#land-go'); if(b) b.onclick=()=>{ buyLand(); landModal(); fitCam(); }; }
-function worldsModal(){ const owned=Object.keys(S.worlds).length; const cards=WORLDS.map((w,i)=>{ const own=!!S.worlds[w.id], here=S.world===w.id, canLvl=S.level>=w.lvl, can=canLvl&&S.money>=w.cost;
-    return `<div class="wcard ${own?'own':''} ${here?'here':''}"><img src="${w.img}" alt=""><div class="wi"><b>${i+1}. ${w.name}</b><small>${w.sub}</small><p>${w.blurb}</p>${own?(here?'<span class="tag">Du bist hier</span>':`<button class="abtn up" data-go="${w.id}">Hinreisen</button>`):(canLvl?`<button class="abtn up ${can?'':'dis'}" data-buy="${w.id}">Eröffnen<br><b>${fmt(w.cost)}</b></button>`:`<div class="lk">${IC.lock} ab Level ${w.lvl} · ${fmt(w.cost)}</div>`)}</div></div>`; }).join('');
-  const m=modal(`<h2>${IC.globe} Deine Welten</h2><p class="sub">Fortschritt: <b>${owned}/5 Welten</b> · Level ${S.level}${S.worlds.liminal?' · Sandbox frei: Im Liminal-Bad sind ALLE Gebäude baubar':''}</p><div class="progress5">${WORLDS.map((w,i)=>`<span class="${S.worlds[w.id]?'on':''}">${i+1}</span>`).join('<i></i>')}</div><div class="wgrid">${cards}</div>`,'wide');
+function worldsModal(){ const owned=Object.keys(S.worlds).length; const cards=WORLDS.map((w,i)=>{ const own=!!S.worlds[w.id], here=S.world===w.id, canLvl=unlockOK(w), can=canLvl&&S.money>=w.cost;
+    return `<div class="wcard ${own?'own':''} ${here?'here':''}"><img src="${w.img}" alt=""><div class="wi"><b>${i+1}. ${w.name}</b><small>${w.sub}</small><p>${w.blurb}</p>${own?(here?'<span class="tag">Du bist hier</span>':`<button class="abtn up" data-go="${w.id}">Hinreisen</button>`):(canLvl?`<button class="abtn up ${can?'':'dis'}" data-buy="${w.id}">Eröffnen<br><b>${fmt(w.cost)}</b></button>`:`<div class="lk">${IC.lock} gesperrt · ${fmt(w.cost)} Kohle</div>${needHTML(w)}`)}</div></div>`; }).join('');
+  const m=modal(`<h2>${IC.globe} Deine Welten</h2><p class="sub">Neue Welten öffnen erst, wenn <b>Bad-Wert UND Gästezahl</b> stimmen. Fortschritt: <b>${owned}/5 Welten</b> · Level ${S.level}${S.worlds.liminal?' · Sandbox frei: Im Liminal-Bad sind ALLE Gebäude baubar':''}</p><div class="progress5">${WORLDS.map((w,i)=>`<span class="${S.worlds[w.id]?'on':''}">${i+1}</span>`).join('<i></i>')}</div><div class="wgrid">${cards}</div>`,'wide');
   m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ closeModal(); travel(b.dataset.go); });
   m.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{ const w=WORLDS.find(x=>x.id===b.dataset.buy); if(S.money<w.cost){ toast('Zu wenig Kohle!','bad'); sfx('bad'); return; } S.money-=w.cost; S.worlds[w.id]=newWorld(w.id); addXp(100); sfx('level'); toast(w.name+' eröffnet!','gold'); closeModal(); travel(w.id); }); }
 export function travel(id){ const f=$('#fade'); f.classList.add('on'); setTimeout(()=>{ enterWorld(id); save(); f.classList.remove('on'); G.ui.onTravel&&G.ui.onTravel(id); },350); }
@@ -156,14 +161,13 @@ function optsModal(){ const o=S.opts; const tg=(k,n,d)=>`<label class="tgl"><inp
   const owned=Object.keys(S.worlds).length; const totalB=Object.values(S.worlds).reduce((a,W)=>a+W.b.length,0);
   const m=modal(`<h2>${IC.gear} Optionen</h2><div class="ogrid"><div>
    <h3>Ton</h3>${tg('sfx','Soundeffekte','Platschen, Pfeife, Kasse, Sirene …')}${tg('amb','Atmosphäre','Hallen-Hall, Möwen, Meeresrauschen')}${tg('mus','Musik','Entspannte Lounge-Schleife')}
-   <h3>Darstellung</h3>${tg('fkk','FKK / Oben ohne','Erwachsene Badegäste oben ohne bzw. FKK (PS2-3D-Figuren, Aufbau + Turm-Abwehr). Personal bleibt angezogen.')}${tg('hints','Hinweise','Auftrag oben einblenden')}
-   <h3>3D-Modus (Rokid Max 2 · Half-SBS)</h3><div class="modes">${['Aus','Sanft','Mittel','Stark'].map((n,i)=>`<button class="sbtn sm mode ${o.sbs===i?'on':''}" data-m="${i}">${n}</button>`).join('')}</div><small class="hint">Gilt für die Turm-Abwehr. Brille auf 3D / Half-SBS stellen.</small>
-   ${tg('tilt','Neigungssteuerung','Handy drehen = umschauen (Turm-Abwehr)')}
+   <h3>Darstellung</h3>${tg('fkk','FKK / Oben ohne','Erwachsene Badegäste oben ohne bzw. FKK (echte 3D-Figuren, Aufbau + Ego-Sicht). Personal, VIPs & Prüfer bleiben angezogen.')}${tg('hints','Hinweise','Auftrag oben einblenden')}
+   <h3>3D-Modus (Rokid Max 2 · Half-SBS)</h3><div class="modes">${['Aus','Sanft','Mittel','Stark'].map((n,i)=>`<button class="sbtn sm mode ${o.sbs===i?'on':''}" data-m="${i}">${n}</button>`).join('')}</div><small class="hint">Gilt für die Ego-Sicht. Brille auf 3D / Half-SBS stellen.</small>
    </div><div>
    <h3>Fortschritt</h3><div class="prog"><div><small>Welten</small><b>${owned}/5</b></div><div><small>Level</small><b>${S.level}</b></div><div><small>Gebäude</small><b>${totalB}</b></div><div><small>Gäste gesamt</small><b>${fmt(S.stats.visitors)}</b></div><div><small>Spanner raus</small><b>${fmt(S.stats.kicks)}</b></div><div><small>Sammelbuch</small><b>${Object.keys(S.collection).length}/${GUESTS.length}</b></div></div>
-   <div class="progress5">${WORLDS.map((w,i)=>`<span class="${S.worlds[w.id]?'on':''}" title="${w.name}">${i+1}</span>`).join('<i></i>')}</div><small class="hint">${WORLDS.map(w=>w.name+(S.worlds[w.id]?' ✓':' (Level '+w.lvl+')')).join(' · ')}</small>
+   <div class="progress5">${WORLDS.map((w,i)=>`<span class="${S.worlds[w.id]?'on':''}" title="${w.name}">${i+1}</span>`).join('<i></i>')}</div><small class="hint">${WORLDS.map(w=>w.name+(S.worlds[w.id]?' ✓':' (Wert+Gäste)')).join(' · ')}</small>
    <h3>Test & Zeitsprung</h3><p class="hint">Simuliert, als wärst du weg gewesen (Offline-Betrieb).</p><div class="row"><button class="sbtn" data-jump="3600">+1 Stunde</button><button class="sbtn" data-jump="28800">+8 Stunden</button><button class="sbtn" data-ev="amt">Gesundheitsamt rufen</button></div>
-   <h3>Spielstand</h3><button class="sbtn danger" id="o-reset">Neues Spiel starten</button><p class="ver">Aquadrom 1.4 · Für Pete · Made in Pott</p></div></div>`,'wide');
+   <h3>Spielstand</h3><button class="sbtn danger" id="o-reset">Neues Spiel starten</button><p class="ver">Aquadrom 1.5 · Für Pete · Made in Pott</p></div></div>`,'wide');
   m.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{ o[c.dataset.o]=c.checked; audioOpts(o); if(c.dataset.o==='mus') music(o.mus); if(c.dataset.o==='hints') $('#quest-chip').style.display=o.hints?'':'none'; save(); sfx('click'); });
   m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ o.sbs=+b.dataset.m; save(); optsModal(); });
   m.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ const r=offline(+b.dataset.jump); closeModal(); if(r) awayModal(r); });
@@ -178,11 +182,11 @@ export function awayModal(r){ const h=Math.floor(r.sec/3600), mi=Math.floor(r.se
 function guestsModal(){ const its=customItems(); const rows=SLOTS.map(s=>{ const it=its[s.id]; return `<div class="cslot" data-s="${s.id}"><div class="prev">${it?'<canvas width="150" height="200"></canvas>':'<div class="empty">'+IC.photo+'</div>'}</div><b>${s.name}</b><small>${it?(it.video?'Video (Schleife)':'Bild (animiert)'):'leer'}</small>
    <label class="sbtn sm file">${it?'Ersetzen':'Bild/Video wählen'}<input type="file" accept="image/*,video/*" data-up="${s.id}"></label>${it?`<button class="sbtn sm" data-crop="${s.id}">Zuschneiden</button><button class="sbtn sm danger" data-del="${s.id}">Entfernen</button>`:''}</div>`; }).join('');
   const figs=listFigs(); const fr=figs.map(f=>`<div class="fslot"><canvas width="120" height="144" data-u="${f.id}"></canvas><b>${f.name}</b><button class="sbtn sm" data-ed="${f.id}">Bearbeiten</button></div>`).join('');
-  const m=modal(`<h2>${IC.photo} Eigene Gäste</h2><div class="fe-sec"><div class="fe-head"><div><h3>🧍 PS2-Figuren-Editor</h3><p class="sub">Bau dir eigene 3D-Badegäste – Körper, Haare, Hörner, Bademode, dein Foto als Gesicht. Alles offline auf deinem Handy. Gespeicherte Figuren laufen sofort durchs Bad.</p></div><button class="bigbtn" id="fe-new">+ Neue Figur bauen</button></div>${figs.length?`<div class="fgrid">${fr}</div>`:''}</div><h3>Bilder &amp; Videos auf festen Plätzen</h3><p class="sub">Leg eigene Bilder oder kurze Videos auf feste Plätze. Sie bleiben nur auf deinem Handy (lokal gespeichert), wippen und atmen im Bad und erscheinen auch im 3D-Turm-Modus – inklusive Sonnenöl-Glanz.</p><div class="cgrid">${rows}</div>`,'wide');
+  const m=modal(`<h2>${IC.photo} Eigene Gäste</h2><div class="fe-sec"><div class="fe-head"><div><h3>📸 Gesicht vom Foto auf echte 3D-Figur</h3><p class="sub">Foto wählen → Gesicht ausschneiden → auf eine echte 3D-Figur legen, Hautton angleichen, Körper, Bademode, Haare, Name &amp; Spruch einstellen. Alles offline, gespeichert nur auf deinem Handy. Die Figur lebt danach ihr eigenes Leben im Bad.</p></div><button class="bigbtn" id="fe-new">+ Neuen Gast bauen</button></div>${figs.length?`<div class="fgrid">${fr}</div>`:''}</div><h3>Bilder &amp; Videos auf festen Plätzen</h3><p class="sub">Leg eigene Bilder oder kurze Videos auf feste Plätze. Sie bleiben nur auf deinem Handy (lokal gespeichert), wippen und atmen im Bad und stehen als Aufsteller an Liegen, Becken und Sauna.</p><div class="cgrid">${rows}</div>`,'wide');
   m.querySelectorAll('.cslot').forEach(d=>{ const it=its[d.dataset.s]; const cv=d.querySelector('canvas'); if(it&&cv) drawCrop(cv,it); });
   m.querySelectorAll('canvas[data-u]').forEach(cv=>portrait(cv,{id:cv.dataset.u},{}));
   const done=(id)=>{ guestsModal(); if(id){ toast('Figur gespeichert – sie kommt gleich ins Bad!','gold'); G.spawnCustom&&G.spawnCustom(id); } };
-  $('#fe-new').onclick=()=>{ sfx('open'); openEditor(null,done); }; m.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{ sfx('open'); openEditor(b.dataset.ed,done); });
+  $('#fe-new').onclick=()=>{ sfx('open'); closeModal(); openEditor15(null,done); }; m.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{ sfx('open'); closeModal(); openEditor15(b.dataset.ed,done); });
   m.querySelectorAll('[data-up]').forEach(inp=>inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; if(f.size>60*1024*1024){ toast('Datei zu groß (max. 60 MB)','bad'); return; } await setSlot(inp.dataset.up,f); toast('Gespeichert: '+SLOTS.find(s=>s.id===inp.dataset.up).name,'good'); setTimeout(()=>{ guestsModal(); },400); });
   m.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ await clearSlot(b.dataset.del); guestsModal(); });
   m.querySelectorAll('[data-crop]').forEach(b=>b.onclick=()=>cropModal(b.dataset.crop)); }
@@ -199,12 +203,15 @@ export function dayModal(roll,onClose){ const live=!roll; const d=live?S.day:rol
   const row=(ic,n,v,cls='')=>`<div class="ds ${cls}"><span>${ic}</span><small>${n}</small><b>${v}</b></div>`;
   const bar=(n,v)=>`<div class="dbar"><small>${n}</small><div><i style="width:${v}%"></i></div><b>${v}%</b></div>`;
   const m=modal(`<h2>${IC.star} Tagesbilanz ${live?'– heute':''} <small>${dt}</small></h2>
+   ${newspaperHTML(d,live?F15().log:F15().prevLog,dt)}
    <div class="dstars">${st}</div><p class="sub">${live?'Läuft noch – die Tages-XP gibt’s beim ersten Start am nächsten Tag.':'Dein Bad gestern im Überblick:'}</p>
    <div class="dgrid">${row('👥','Besucher',fmt(d.visitors))}${row('💰','Einnahmen',fmt(d.income))}${row('🥾','Spanner rausgeworfen',fmt(d.kicks))}${row('🧹','Müll weggeräumt',fmt(d.cleans))}${row('🏗️','Fertig gebaut',fmt(d.built||0))}</div>
    <div class="dbars">${bar('Sauberkeit',sc.clean)}${bar('Zufriedenheit',sc.sat)}${bar('Ruf',sc.rep)}${bar('Gesamtwertung',sc.overall)}</div>
    <div class="dxp ${live?'':'gain'}"><b>⚡ ${live?'+'+sc.xp+' Tages-XP (Stand jetzt)':'+'+sc.xp+' Tages-XP gutgeschrieben!'}</b><small>Guthaben: <b>${Math.floor(S.bxp||0)}</b> Tages-XP · 1 XP = ${XP_SEC} s schneller bauen</small></div>
-   <button class="bigbtn" id="day-ok">${live?'Weiter':'Einsacken!'}</button>`);
+   <button class="bigbtn" id="day-ok">${live?'Weiter':'Einsacken!'}</button>`,'dayM');
   $('#day-ok').onclick=()=>{ closeModal(); onClose&&onClose(); }; if(!live) sfx('win'); refresh(); }
-export function starterModal(onClose){ const m=modal(`<h2>⚡ Neu in 1.4: Bauzeiten &amp; Tages-XP</h2><p class="sub">Shops und Attraktionen werden jetzt erst als Baustelle hochgezogen – mit Bauzaun, Gerüst und hämmerndem Techniker. Baustelle antippen = Restzeit sehen und mit Tages-XP beschleunigen.</p>
+export function news15Modal(onClose){ modal(`<h2>🌊 Neu in Aquadrom 1.5</h2><p class="sub">Das Freibad ist jetzt endgültig ein Irrenhaus – Tower Defense ist raus, dafür:</p><ul class="news15"><li><b>🎪 Event-Angebote</b> mit Minispielen: Senioren-Aquafit, Bauchklatscher-WM, Einöl-Marathon, Aufguss-Duell, Pommes-Wettessen, Entenrennen</li><li><b>👁️ Ego-Sicht</b> – selbst durchs Bad latschen</li><li><b>⚔️ Schnelle Runde</b> gegen das Konkurrenzbad</li><li><b>🏢 Betrieb</b>: Wasser- &amp; Saunatemperatur, Pommes-Salz, Durchsagen, Personal-Laune, Sponsoren</li><li><b>📰 Tageszeitung</b>, Störenfriede, Hausmeister-Pannen, Promi-Besuch</li><li><b>📸 Eigene Gäste</b> komplett neu: Foto → Gesicht → echte 3D-Figur</li><li><b>🔒 Welten</b> brauchen jetzt Bad-Wert <i>und</i> Gästezahl</li></ul><button class="bigbtn" id="n15-ok">Rein ins Wasser!</button>`);
+  $('#n15-ok').onclick=()=>{ S.news15=false; save(); closeModal(); onClose&&onClose(); }; sfx('win'); }
+export function starterModal(onClose){ const m=modal(`<h2>⚡ Bauzeiten &amp; Tages-XP</h2><p class="sub">Shops und Attraktionen werden jetzt erst als Baustelle hochgezogen – mit Bauzaun, Gerüst und hämmerndem Techniker. Baustelle antippen = Restzeit sehen und mit Tages-XP beschleunigen.</p>
    <div class="dxp gain"><b>🎁 Startguthaben: +150 Tages-XP</b><small>Reicht für ca. ${fmtDur(150*XP_SEC)} Bauzeit. Jeden Tag gibt’s neue XP mit der Tagesbilanz.</small></div><button class="bigbtn" id="st-ok">Einsacken!</button>`);
   $('#st-ok').onclick=()=>{ S.bxpStarter=false; save(); closeModal(); onClose&&onClose(); }; sfx('win'); }
