@@ -1,4 +1,7 @@
 // Aquadrom – Benutzeroberfläche
+import * as FB20 from './figbake.js';
+import { thumb3d } from './view20.js';
+import { layout as SLY } from './slide20.js';
 import { WORLDS,BUILD,BUILD_ORDER,CATS,STAFF,GUESTS,EVENTS,QUESTS } from './data.js';
 import { S,save,cur,worldDef,needXp,landCost,maxLand,newWorld,currentQuest,questStat,count,reset } from './state.js';
 import { G,place,upgrade,sell,buyLand,hire,fire,trainStaff,wages,fmt,maxVisitors,entryFee,enterWorld,offline,startEvent,addXp,WD,fitCam,rotateB,building,buildLeft,boostBuild,boostCost,fmtDur,dayScore,dayRollover } from './game.js';
@@ -12,6 +15,7 @@ import * as SP from './sprites.js';
 import * as BK from './bake.js';
 import { guestSpec, staffSpec } from './looks.js';
 import { sfx,audioOpts,music } from './audio.js';
+import { setVolume as musSetVol, setOn as musSetOn } from './music20.js';
 import { SLOTS,customItems,setSlot,setCrop,clearSlot } from './custom.js';
 import { IC,EVENT_IC } from './icons.js';
 import { icon3d } from './icons3d.js';
@@ -23,40 +27,44 @@ export function initUI(cbs){ CB=cbs||{};
   hud.id='hud'; hud.innerHTML=`
    <div id="top-left">
      <div class="pill money" id="p-money">${IC.coin}<b id="v-money">0</b><small id="v-rate"></small></div>
-     <div class="pill lvl" id="p-lvl"><div class="lv"><span>LEVEL</span><b id="v-lvl">1</b></div><div class="xpbar"><i id="v-xp"></i></div></div>
-     <div class="pill" id="p-rep">${IC.star}<b id="v-rep">50</b><small>Ruf</small></div>
+     <div class="pill lvl" id="p-lvl"><div class="lv"><b id="v-lvl">1</b></div><div class="xpbar"><i id="v-xp"></i></div></div>
+     <div class="pill" id="p-rep">${IC.star}<b id="v-rep">50</b></div>
      <div class="pill" id="p-vis">${IC.people}<b id="v-vis">0</b><small id="v-cap">/0</small></div>
    </div>
    <div id="top-right">
-     <button class="ibtn" id="b-worlds" aria-label="Welten">${IC.globe}<small>Welten</small></button>
-     <button class="ibtn" id="b-book" aria-label="Sammelbuch">${IC.book}<small>Sammelbuch</small></button>
-     <button class="ibtn" id="b-day" aria-label="Tagesbilanz">${IC.star}<small>Tagesbilanz</small></button>
-     <button class="ibtn" id="b-quests" aria-label="Aufträge">${IC.list}<small>Aufträge</small></button>
-     <button class="ibtn" id="b-opts" aria-label="Optionen">${IC.gear}<small>Optionen</small></button>
+     <button class="ibtn" id="b-day" aria-label="Tagesbilanz">${IC.star}</button>
+     <button class="ibtn" id="b-worlds" aria-label="Welten">${IC.globe}</button>
+     <button class="ibtn menu" id="b-menu" aria-label="Menü"><i class="burger"><b></b><b></b><b></b></i></button>
    </div>
    <div id="quest-chip"></div>
    <div id="event-banner" class="hidden"></div>
    <div id="toasts"></div>
    <div id="bottom-left">
-     <button class="mbtn" id="b-build">${IC.build}<span>Bauen</span></button>
+     <button class="mbtn main" id="b-build">${IC.build}<span>Bauen</span></button>
      <button class="mbtn" id="b-staff">${IC.whistle}<span>Personal</span></button>
-     <button class="mbtn" id="b-guests">${IC.photo}<span>Eigene Gäste</span></button>
-     <button class="mbtn" id="b-land">${IC.fence}<span>Erweitern</span></button>
-     <button class="mbtn ops" id="b-ops"><i class="ic">🔧</i><span>Betrieb</span></button>
+     <button class="mbtn" id="b-ev"><i class="ic e">🎪</i><span>Events</span></button>
+     <button class="mbtn" id="b-ego"><i class="ic e">👁️</i><span>Ego</span></button>
    </div>
-   <div id="unlock15"></div>
-   <div id="br15"><button id="b-ego" class="b15"><i>👁️</i><span><b>EGO</b><small>selbst laufen</small></span></button><button id="b-duell" class="b15"><i>⚔️</i><span><b>DUELL</b><small>Schnelle Runde</small></span></button><button id="b-ev" class="b15 main"><i>🎪</i><span><b>EVENTS</b><small>Angebote + Minispiele</small></span></button></div>
+   <div id="menu20" class="hidden"><div class="m20box"><h3>Menü</h3><div class="m20grid">
+     <button class="m20" id="b-guests">${IC.photo}<span>Eigene Gäste</span></button>
+     <button class="m20" id="b-land">${IC.fence}<span>Erweitern</span></button>
+     <button class="m20" id="b-ops"><i class="ic e">🔧</i><span>Betrieb</span></button>
+     <button class="m20" id="b-quests">${IC.list}<span>Aufträge</span></button>
+     <button class="m20" id="b-book">${IC.book}<span>Sammelbuch</span></button>
+     <button class="m20" id="b-paper"><i class="ic e">📰</i><span>Zeitung</span></button>
+     <button class="m20" id="b-opts">${IC.gear}<span>Optionen</span></button>
+   </div></div></div>
    <div id="sel-panel" class="hidden"></div>
    <div id="build-bar" class="hidden"><button class="cbtn no" id="bb-no">${IC.x}</button><button class="cbtn rot" id="bb-rot" aria-label="Drehen"><i>⟳</i><span>Drehen</span></button><div id="bb-info"></div><button class="cbtn ok" id="bb-ok">${IC.ok}<span>Bauen</span></button></div>
    <div id="drawer" class="hidden"><div class="tabs" id="dr-tabs"></div><div class="cards" id="dr-cards"></div><button class="close" id="dr-close">${IC.x}</button></div>
    <div id="modal" class="hidden"><div class="mbox"><button class="close" id="m-close">${IC.x}</button><div id="m-body"></div></div></div>`;
-  document.body.appendChild(hud);
+  document.body.appendChild(hud); document.body.classList.add('v20');
   const ic3=()=>{ const map={'b-build':'build','b-staff':'whistle','b-guests':'photo','b-land':'fence','b-worlds':'globe','b-book':'book','b-quests':'list','b-opts':'gear'}; let ok=true; for(const [id,n] of Object.entries(map)){ const b=document.getElementById(id); if(!b||b.querySelector('img.ic3')) continue; const u=icon3d(n); if(!u){ ok=false; continue; } const old=b.querySelector('svg,.ic'); const im=document.createElement('img'); im.className='ic3'; im.src=u; im.alt=''; if(old) old.replaceWith(im); else b.prepend(im); } if(!ok) setTimeout(ic3,300); }; setTimeout(ic3,50);
   $('#b-build').onclick=()=>{ sfx('open'); openDrawer(); }; $('#dr-close').onclick=()=>closeDrawer();
   $('#b-staff').onclick=()=>{ sfx('open'); staffModal(); }; $('#b-guests').onclick=()=>{ sfx('open'); guestsModal(); }; $('#b-land').onclick=()=>{ sfx('open'); landModal(); };
   $('#b-worlds').onclick=()=>{ sfx('open'); worldsModal(); }; $('#b-book').onclick=()=>{ sfx('open'); bookModal(); }; $('#b-quests').onclick=()=>{ sfx('open'); questModal(); }; $('#b-day').onclick=()=>{ sfx('open'); dayModal(); }; $('#b-opts').onclick=()=>{ sfx('open'); optsModal(); };
-  $('#b-ev').onclick=()=>{ sfx('open'); CB.events&&CB.events(); }; $('#b-ego').onclick=()=>{ sfx('whistle'); CB.ego&&CB.ego(); }; $('#b-duell').onclick=()=>{ sfx('open'); CB.duell&&CB.duell(); }; $('#b-ops').onclick=()=>{ sfx('open'); CB.ops&&CB.ops(); };
-  const uc=()=>{ const e=$('#unlock15'); if(e){ const h=chipText(); e.innerHTML=h; e.style.display=h?'':'none'; } }; uc(); setInterval(uc,1000); $('#unlock15').onclick=()=>worldsModal();
+  $('#b-ev').onclick=()=>{ sfx('open'); CB.events&&CB.events(); }; $('#b-ego').onclick=()=>{ sfx('whistle'); CB.ego&&CB.ego(); }; $('#b-ops').onclick=()=>{ sfx('open'); CB.ops&&CB.ops(); };
+  const menu=$('#menu20'); $('#b-menu').onclick=()=>{ sfx('open'); select(null); menu.classList.toggle('hidden'); }; menu.addEventListener('pointerdown',e=>{ if(e.target===menu) menu.classList.add('hidden'); }); menu.addEventListener('click',e=>{ if(e.target.closest('.m20')) menu.classList.add('hidden'); }); $('#b-paper').onclick=()=>{ sfx('open'); CB.paper&&CB.paper(); };
   $('#m-close').onclick=()=>closeModal(); $('#modal').addEventListener('pointerdown',e=>{ if(e.target.id==='modal') closeModal(); });
   $('#bb-no').onclick=()=>{ G.build=null; G.moving=null; $('#build-bar').classList.add('hidden'); openDrawer(); };
   $('#bb-rot').onclick=()=>{ if(!G.build) return; G.build.rot=((G.build.rot||0)+1)&3; sfx('click'); buildGhost(); };
@@ -64,14 +72,14 @@ export function initUI(cbs){ CB=cbs||{};
   G.ui={ toast, refresh, select, levelUp, event:eventBanner, buildGhost, world:()=>{ refresh(); closeDrawer(); select(null); }, guestInfo, dayRoll:()=>{ const r=dayRollover(); if(r) dayModal(r); }, moveDone:()=>{ $('#move-hint')&&$('#move-hint').remove(); } };
   refresh(); setInterval(refreshLight,250);
 }
-export function toast(msg,kind=''){ const t=el('div','toast '+kind,msg); $('#toasts').appendChild(t); setTimeout(()=>t.classList.add('out'),2600); setTimeout(()=>t.remove(),3100); while($('#toasts').children.length>3) $('#toasts').firstChild.remove(); }
+export function toast(msg,kind='',dur){ const t=el('div','toast '+kind,msg); $('#toasts').appendChild(t); const d=dur||(kind==='ann'||kind==='ev'?5200:2800); setTimeout(()=>t.classList.add('out'),d); setTimeout(()=>t.remove(),d+500); while($('#toasts').children.length>2) $('#toasts').firstChild.remove(); }
 function refreshLight(){ if(!S) return; $('#v-money').textContent=fmt(S.money); const n=needXp(S.level); $('#v-lvl').textContent=S.level; $('#v-xp').style.width=Math.min(100,S.xp/n*100)+'%'; $('#v-rep').textContent=Math.round(S.rep); $('#v-vis').textContent=G.vis.length; $('#v-cap').textContent='/'+maxVisitors();
   const r=cur().rate||0; $('#v-rate').textContent=r>0.05?'+'+(r*60).toFixed(0)+'/min':'';
   const q=currentQuest(); const chip=$('#quest-chip'); if(q){ const v=questStat(q); if(v>=q.goal){ S.quest++; S.money+=q.money; addXp(q.xp); sfx('win'); toast('Auftrag erledigt: '+q.text+' · +'+fmt(q.money)+' Kohle, +'+q.xp+' XP','good'); save(); }
     chip.innerHTML=`${IC.list}<span>${q.text}</span><b>${Math.min(v,q.goal)}/${q.goal}</b><i style="width:${Math.min(100,v/q.goal*100)}%"></i>`; chip.classList.remove('hidden'); } else chip.classList.add('hidden');
-  if(G.event){ const E=EVENTS[G.event.id]; { const eb=$('#event-banner'); if(eb.dataset.ev!==G.event.id){ eb.dataset.ev=G.event.id; eb.innerHTML=`<canvas class="evp" width="80" height="96"></canvas>${EVENT_IC[G.event.id]}<div class="evt"></div><span class="tm"></span>`; const ep=EV_PORT[G.event.id]; if(ep) portrait(eb.querySelector('.evp'),ep.staff?null:ep,{staff:ep.staff,fem:ep.fem}); } eb.querySelector('.evt').innerHTML=`<b>${E.name}</b><small>${E.desc}</small>`; eb.querySelector('.tm').textContent=Math.ceil(G.event.t)+'s'; }
+  if(G.event){ const E=EVENTS[G.event.id]; { const eb=$('#event-banner'); if(eb.dataset.ev!==G.event.id){ eb.dataset.ev=G.event.id; toast(EVENTS[G.event.id].name+': '+EVENTS[G.event.id].desc,'ev'); eb.innerHTML=`${EVENT_IC[G.event.id]}<div class="evt"></div><span class="tm"></span>`;  } eb.querySelector('.evt').innerHTML=`<b>${E.name}</b>`; eb.querySelector('.tm').textContent=Math.ceil(G.event.t)+'s'; }
   }
-  const land=$('#b-land'); land.classList.toggle('dim',cur().land>=maxLand(WD()));
+  const land=$('#b-land'); land.classList.toggle('dim',cur().land>=maxLand(WD(),cur().s20));
   if(G.sel){ const b=cur().b.find(x=>x.id===G.sel); if(b) updSel(b); }
   if(G.build){ const B=BUILD[G.build.type]; const bt=buildTime(G.build.type,false); $('#bb-info').innerHTML=`<b>${B.name} <i class="rotb">↻ ${(G.build.rot||0)*90}°</i></b><small>${G.build.err?('<em>'+G.build.err+'</em>'):'Tippe aufs Feld zum Platzieren · '+fmt(B.cost)+' Kohle'+(bt?' · Bauzeit ca. '+fmtDur(bt):' · sofort fertig')}</small>`; $('#bb-ok').classList.toggle('dis',!!G.build.err||S.money<B.cost); } }
 export function refresh(){ refreshLight(); if(!$('#drawer').classList.contains('hidden')) fillCards(); }
@@ -80,37 +88,37 @@ function levelUp(l){ const unl=BUILD_ORDER.filter(k=>BUILD[k].lvl===l).map(k=>BU
   const parts=[...unl,...st,...wl.map(n=>'Welt: '+n)]; const d=el('div','lvlup',`<div class="lv-in"><small>AUFGESTIEGEN!</small><b>LEVEL ${l}</b>${parts.length?'<p>Neu: '+parts.join(' · ')+'</p>':''}${g.length?'<p class="g">Neue Stammgäste: '+g.join(', ')+'</p>':''}</div>`); document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),3300); setTimeout(()=>d.remove(),3900); refresh(); }
 function guestInfo(v,gd){ }
 // ----- Bau-Schublade -----
-function openDrawer(){ select(null); $('#drawer').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#br15').classList.add('hidden'); const tabs=$('#dr-tabs'); tabs.innerHTML=''; for(const [k,n] of Object.entries(CATS)){ const t=el('button','tab'+(k===buildCat?' on':''),n); t.onclick=()=>{ buildCat=k; sfx('click'); openDrawer(); }; tabs.appendChild(t); } fillCards(); }
-function closeDrawer(){ $('#drawer').classList.add('hidden'); if(!G.build){ $('#bottom-left').classList.remove('hidden'); $('#br15').classList.remove('hidden'); } }
+function openDrawer(){ select(null); $('#drawer').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); const tabs=$('#dr-tabs'); tabs.innerHTML=''; for(const [k,n] of Object.entries(CATS)){ const t=el('button','tab'+(k===buildCat?' on':''),n); t.onclick=()=>{ buildCat=k; sfx('click'); openDrawer(); }; tabs.appendChild(t); } fillCards(); }
+function closeDrawer(){ $('#drawer').classList.add('hidden'); if(!G.build){ $('#bottom-left').classList.remove('hidden'); } }
 function fillCards(){ const box=$('#dr-cards'); const sl=box.scrollLeft; box.innerHTML=''; const wd=WD();
   for(const k of BUILD_ORDER){ const B=BUILD[k]; if(buildCat!=='alle'&&B.cat!==buildCat) continue; if(B.worlds&&!B.worlds.includes(S.world)&&S.world!=='liminal') continue; const locked=S.level<B.lvl; const poor=S.money<B.cost;
     const c=el('button','card'+(locked?' locked':poor?' poor':''),`<canvas width="200" height="150"></canvas><b>${B.name}</b><span class="cost">${locked?IC.lock+' Level '+B.lvl:IC.coin+fmt(B.cost)}</span>`); c.dataset.type=k;
     c.onclick=()=>{ if(locked){ toast(B.name+' gibt’s ab Level '+B.lvl,'bad'); sfx('bad'); return; } if(poor){ toast('Zu wenig Kohle für '+B.name,'bad'); sfx('bad'); return; } sfx('click'); G.build={type:k,x:0,y:0,placed:false,rot:0}; closeDrawer(); $('#build-bar').classList.remove('hidden'); $('#bottom-left').classList.add('hidden'); $('#b-td').classList.add('hidden'); buildGhost(); };
-    box.appendChild(c); const cv=c.querySelector('canvas'); thumb(cv,k,1,wd); if(locked) c.title=B.desc; }
+    box.appendChild(c); const cv=c.querySelector('canvas'); thumb20(cv,k,1,wd); if(locked) c.title=B.desc; }
   box.scrollLeft=sl; }
-function buildGhost(){ if(!G.build){ $('#build-bar').classList.add('hidden'); $('#bottom-left').classList.remove('hidden'); $('#br15').classList.remove('hidden'); } refreshLight(); }
+function buildGhost(){ if(!G.build){ $('#build-bar').classList.add('hidden'); $('#bottom-left').classList.remove('hidden'); } refreshLight(); }
 // ----- Auswahl -----
-function select(b){ const p=$('#sel-panel'); if(!b){ p.classList.add('hidden'); G.sel=null; return; } closeDrawer(); p.classList.remove('hidden'); p.dataset.id=b.id; p.innerHTML=''; updSel(b,true); }
+function select(b){ const p=$('#sel-panel'); document.body.classList.toggle('selopen',!!b); if(!b){ p.classList.add('hidden'); G.sel=null; return; } closeDrawer(); p.classList.remove('hidden'); p.dataset.id=b.id; p.innerHTML=''; updSel(b,true); }
 function siteSel(b,force){ const p=$('#sel-panel'); const B=BUILD[b.type]; const left=buildLeft(b); const cost=boostCost(b); const key='site:'+b.id+':'+Math.ceil(left)+':'+Math.floor(S.bxp||0)+':'+(b.rot||0); if(!force&&p.dataset.key===key) return; p.dataset.key=key; p.classList.add('siteP'); const tot=Math.max(1,(b.buildEnd-b.buildStart)/1000); const prog=Math.min(1,Math.max(0,1-left/tot));
   p.innerHTML=`<canvas width="240" height="170"></canvas><div class="sp-h"><b>${IC.build} Baustelle: ${B.name}</b><small>Wird gebaut – auch wenn du offline bist</small></div>
    <div class="site"><div class="sbar"><i style="width:${(prog*100).toFixed(1)}%"></i></div><div class="stime"><b id="site-left">${fmtDur(left)}</b><small>noch</small></div></div>
    <div class="sp-btns"><button class="abtn up boost ${(S.bxp||0)<1?'dis':''}" id="sp-boost">⚡<span>Beschleunigen<br><b>(mit Tages-XP)</b></span><em>${Math.min(cost,Math.floor(S.bxp||0))} von ${Math.floor(S.bxp||0)} XP · ${cost} = sofort</em></button>
    <button class="abtn" id="sp-rot"><i class="rgl">⟳</i><span>Drehen</span></button><button class="abtn" id="sp-move">${IC.move}<span>Verschieben</span></button></div><button class="close" id="sp-close">${IC.x}</button>`;
-  thumb(p.querySelector('canvas'),b.type,1,WD());
+  thumb20(p.querySelector('canvas'),b.type,1,WD());
   p.querySelector('#sp-boost').onclick=()=>{ const u=boostBuild(b); if(u){ toast('⚡ '+u+' Tages-XP eingesetzt'+(building(b)?' · noch '+fmtDur(buildLeft(b)):' · fertig!'),'good'); } const bb=cur().b.find(x=>x.id===b.id); if(bb) select(bb); else select(null); };
   p.querySelector('#sp-rot').onclick=()=>{ if(rotateB(b)) siteSel(b,true); };
   p.querySelector('#sp-move').onclick=()=>startMove(b);
   p.querySelector('#sp-close').onclick=()=>select(null); }
 function startMove(b){ G.moving=b; $('#sel-panel').classList.add('hidden'); const h=el('div','move-hint',`${IC.move}<span>Tippe auf einen freien Platz – <b>${BUILD[b.type].name}</b> wird kostenlos verschoben</span><button class="sbtn sm" id="mh-x">Abbrechen</button>`); h.id='move-hint'; $('#move-hint')&&$('#move-hint').remove(); document.getElementById('hud').appendChild(h); h.querySelector('#mh-x').onclick=()=>{ G.moving=null; h.remove(); select(b); }; }
-function updSel(b,force){ if(building(b)) return siteSel(b,force); const p=$('#sel-panel'); p.classList.remove('siteP'); const B=BUILD[b.type]; const L=b.lvl, max=B.levels.length; const key=b.id+':'+L+':'+(S.money>=(B.up[L]||0))+':'+(b.broken?1:0)+':'+Math.round((b.q||0)*20)+':'+(b.rot||0); if(!force&&p.dataset.key===key) return; p.dataset.key=key;
+function updSel(b,force){ if(building(b)) return siteSel(b,force); const p=$('#sel-panel'); p.classList.remove('siteP'); const B=BUILD[b.type]; const L=b.lvl, max=B.levels.length; const key=b.id+':'+L+':'+(S.money>=(B.up[L]||0))+':'+(b.broken?1:0)+':'+Math.round((b.q||0)*20)+':'+(b.rot||0)+':'+(cur().open===false?'c':'o')+':'+b.w+'x'+b.h+':'+b.x+','+b.y+':'+(b.slide?b.slide.segs.join('')+(b.slide.land||''):''); if(!force&&p.dataset.key===key) return; p.dataset.key=key;
   const stats=[]; if(B.cap) stats.push(['Plätze',Math.ceil(B.cap*(1+(L-1)*0.25))]); if(B.joy) stats.push(['Spaß',Math.round(B.joy*(1+(L-1)*0.5))]); if(B.fee) stats.push(['Umsatz',fmt(B.fee*(1+(L-1)*0.5))+'/Gast']); if(B.pool) stats.push(['Wasser',Math.round(b.q*100)+'%']); if(b.type==='kasse') stats.push(['Eintritt',entryFee().toFixed(1).replace('.',',')]); if(B.filter) stats.push(['Filter','+'+L]);
   const sellV=Math.round((B.cost+B.up.slice(1,L).reduce((a,v)=>a+v,0))*0.5);
   p.innerHTML=`<canvas width="240" height="170"></canvas><div class="sp-h"><b>${B.name}</b><small>Stufe ${L}/${max} · ${B.levels[L-1]}</small></div><p class="desc">${B.desc}</p>
    <div class="stats">${stats.map(s=>`<span><small>${s[0]}</small><b>${s[1]}</b></span>`).join('')}</div>
    ${b.broken?'<div class="warn">Kaputt! Antippen im Bad = reparieren</div>':''}
    <div class="sp-btns">${L<max?`<button class="abtn up ${S.money<B.up[L]?'dis':''}" id="sp-up">${IC.up}<span>Ausbauen<br><b>${fmt(B.up[L])}</b></span><em>→ ${B.levels[L]}</em></button>`:'<div class="maxed">MAX</div>'}
-   ${B.noSell?'':`<button class="abtn" id="sp-rot"><i class="rgl">⟳</i><span>Drehen</span></button><button class="abtn" id="sp-move">${IC.move}<span>Verschieben</span></button><button class="abtn sell" id="sp-sell">${IC.sell}<span>Verkaufen<br><b>+${fmt(sellV)}</b></span></button>`}</div><button class="close" id="sp-close">${IC.x}</button>`;
-  thumb(p.querySelector('canvas'),b.type,L,WD());
+   ${B.noSell?'':`<button class="abtn" id="sp-rot"><i class="rgl">⟳</i><span>Drehen</span></button><button class="abtn" id="sp-move">${IC.move}<span>Verschieben</span></button><button class="abtn sell" id="sp-sell">${IC.sell}<span>Verkaufen<br><b>+${fmt(sellV)}</b></span></button>`}</div><button class="close" id="sp-close">${IC.x}</button>`; if(b.type==='kasse'){ const bx=p.querySelector('.sp-btns'); if(cur().open===false){ const ob=el('button','abtn openb','🎉<span>Bad eröffnen!</span>'); ob.id='sp-open'; ob.onclick=()=>{ CB.openBath&&CB.openBath(); select(null); }; p.insertBefore(ob,bx); } } if(b.type==='rbau'&&!building(b)){ const sl=b.slide||{segs:[]}; const L=SLY(b); const lb=sl.land; const rz=el('div','sl20','<small>Rutsche bauen · '+(lb?'fertig! '+sl.segs.length+' Teile':'Höhe noch '+L.h.toFixed(1).replace('.',',')+' m · '+sl.segs.length+' Teile')+'</small><div class="slg">'+(lb?'':'<button data-k="g">⬆<i>Gerade</i></button><button data-k="l">↰<i>Kurve</i></button><button data-k="r">↱<i>Kurve</i></button><button data-k="f">⤵<i>Gefälle</i></button><button data-k="land" class="lnd">🏊<i>Landebecken</i></button>')+'<button data-k="back" class="bk">↩<i>'+(lb?'Becken weg':'Zurück')+'</i></button></div>'+(lb?'<button class="abtn ego20" data-k="ego">🛝<span>Selbst rutschen (Ego)</span></button>':'')); rz.onclick=e=>{ const t=e.target.closest('button'); if(!t) return; const k=t.dataset.k; let ok=false; if(k==='back') ok=CB.slideBack(b); else if(k==='land') ok=CB.slideLand(b); else if(k==='ego'){ select(null); CB.egoSlide(b); return; } else ok=CB.slideSeg(b,k); if(ok) updSel(b,true); }; p.insertBefore(rz,p.querySelector('.sp-btns')); } if(CB.resizable&&CB.resizable(b)){ const rz=el('div','rz20','<small>Becken erweitern · '+fmt(CB.tileCost(b))+' pro Feld</small><div class="rzg"><button data-d="n">⬆<i>+1</i></button><button data-d="w">⬅<i>+1</i></button><b>'+b.w+'×'+b.h+'</b><button data-d="e">➡<i>+1</i></button><button data-d="s">⬇<i>+1</i></button></div><label class="rzm"><input type="checkbox" id="rz-shr"'+(G.rzShrink?' checked':'')+'> verkleinern</label>'); rz.onclick=e=>{ const t=e.target.closest('button'); if(!t) return; if(CB.resize(b,t.dataset.d,!G.rzShrink)) updSel(b,true); }; rz.onchange=e=>{ G.rzShrink=e.target.checked; updSel(b,true); }; p.insertBefore(rz,p.querySelector('.sp-btns')); if(G.rzShrink) rz.querySelectorAll('i').forEach(i=>i.textContent='−1'); } if(CB.shopFor&&CB.shopFor(b)){ const sb=el('button','abtn shopb','⚙️<span>Preise & Einstellungen</span>'); sb.id='sp-shop'; sb.onclick=()=>CB.shop(b); p.insertBefore(sb,p.querySelector('.sp-btns')); }
+  thumb20(p.querySelector('canvas'),b.type,L,WD());
   const u=p.querySelector('#sp-up'); if(u) u.onclick=()=>{ upgrade(b); updSel(b,true); };
   const mv=p.querySelector('#sp-move'); if(mv) mv.onclick=()=>startMove(b);
   const ro=p.querySelector('#sp-rot'); if(ro) ro.onclick=()=>{ if(rotateB(b)){ toast('Gedreht: '+((b.rot||0)*90)+'°','good'); updSel(b,true); } };
@@ -126,7 +134,7 @@ function portrait(cv,look,o={}){ const c=cv.getContext('2d'); c.setTransform(1,0
     c.save(); c.translate(0,H*0.78); c.transform(1,0,-0.5,0.35,0,0); for(let j=0;j<4;j++) for(let i=-2;i<10;i++){ c.fillStyle=(i+j)%2?'rgba(255,255,255,0.35)':'rgba(89,255,233,0.28)'; c.fillRect(i*W/6,j*W/6,W/6,W/6); } c.restore();
     c.save(); c.strokeStyle=bgs[2]; c.lineWidth=Math.max(2,W*0.03); c.shadowColor=bgs[2]; c.shadowBlur=W*0.08; c.beginPath(); c.ellipse(W/2,H*0.4,W*0.36,W*0.36,0,0,Math.PI*2); c.stroke(); c.restore(); }
   c.save(); c.globalAlpha=0.08; c.fillStyle='#fff'; c.translate(W/2,H*0.4); for(let i=0;i<10;i++){ c.rotate(Math.PI/5); c.beginPath(); c.moveTo(0,0); c.lineTo(W,-W*0.16); c.lineTo(W,W*0.16); c.fill(); } c.restore();
-  const pid=o.staff?(o.staff==='roboter'?null:o.staff==='security'?'kalle':o.staff):(look&&look.id)||'kumpel'; let im=o.staff==='roboter'?SP.img('b_robot'):(SP.portrait(pid)||SP.portrait('kumpel'));
+  const pid=o.staff?(o.staff==='roboter'?null:o.staff==='security'?'kalle':o.staff):(look&&look.id)||'kumpel'; let im=o.staff==='roboter'?SP.img('b_robot'):(SP.portrait(pid)||(FB20.portrait&&FB20.portrait(pid))||SP.portrait('kumpel'));
   if(im){ let src=im; if(o.locked){ const t=document.createElement('canvas'); t.width=im.width; t.height=im.height; const x=t.getContext('2d'); x.drawImage(im,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#0a0c12'; x.fillRect(0,0,t.width,t.height); src=t; }
     if(o.staff==='roboter'){ const k=Math.min(W/im.width,H/im.height)*0.85; c.drawImage(src,(W-im.width*k)/2,(H-im.height*k)/2+H*0.04,im.width*k,im.height*k); } else { const k=Math.max(W/im.width,H/im.height)*1.02; c.drawImage(src,(W-im.width*k)/2,H-im.height*k,im.width*k,im.height*k); }
     if(o.locked){ c.fillStyle='#ffd23f'; c.font=`${Math.round(H*0.32)}px Lilita`; c.textAlign='center'; c.textBaseline='middle'; c.lineWidth=4; c.strokeStyle='#120c1e'; c.strokeText('?',W/2,H*0.45); c.fillText('?',W/2,H*0.45); } }
@@ -141,7 +149,7 @@ function staffModal(){ const W=cur(); const rows=Object.entries(STAFF).map(([k,D
   const m=modal(`<h2>${IC.whistle} Personal · ${WD().name}</h2><p class="sub">Löhne gesamt: <b>${wages().toFixed(1).replace('.',',')} Kohle/min</b> · Personal arbeitet auch, wenn du offline bist.</p><div class="slist">${rows}</div>`,'wide');
   m.querySelectorAll('canvas[data-st]').forEach(cv=>{ const k=cv.dataset.st; portrait(cv,null,{staff:k,fem:k==='putzfrau'});});
   m.querySelectorAll('[data-hire]').forEach(b=>b.onclick=()=>{ hire(b.dataset.hire); staffModal(); }); m.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{ trainStaff(b.dataset.train); staffModal(); }); m.querySelectorAll('[data-fire]').forEach(b=>b.onclick=()=>{ fire(b.dataset.fire); staffModal(); }); }
-function landModal(){ const wd=WD(), W=cur(); const mx=maxLand(wd); const cost=landCost(wd,W.land);
+function landModal(){ const wd=WD(), W=cur(); const mx=maxLand(wd,W.s20); const cost=landCost(wd,W.land);
   modal(`<h2>${IC.fence} Grundstück erweitern</h2><p class="sub">${wd.name}: Ausbaustufe ${W.land}/${mx}</p><div class="landbar"><i style="width:${W.land/mx*100}%"></i></div><p>${W.land>=mx?'Mehr Platz gibt’s hier nicht. Das Amt sagt nein.':'Mehr Fläche = mehr Becken, mehr Liegen, mehr Pommes. Der Bauzaun wandert weiter.'}</p>${W.land<mx?`<button class="bigbtn ${S.money<cost?'dis':''}" id="land-go">${IC.coin} Erweitern für ${fmt(cost)}</button>`:''}`);
   const b=$('#land-go'); if(b) b.onclick=()=>{ buyLand(); landModal(); fitCam(); }; }
 function worldsModal(){ const owned=Object.keys(S.worlds).length; const cards=WORLDS.map((w,i)=>{ const own=!!S.worlds[w.id], here=S.world===w.id, canLvl=unlockOK(w), can=canLvl&&S.money>=w.cost;
@@ -160,7 +168,7 @@ function questModal(){ const rows=QUESTS.map((q,i)=>{ const done=i<S.quest, curq
 function optsModal(){ const o=S.opts; const tg=(k,n,d)=>`<label class="tgl"><input type="checkbox" data-o="${k}" ${o[k]?'checked':''}><span></span><div><b>${n}</b><small>${d}</small></div></label>`;
   const owned=Object.keys(S.worlds).length; const totalB=Object.values(S.worlds).reduce((a,W)=>a+W.b.length,0);
   const m=modal(`<h2>${IC.gear} Optionen</h2><div class="ogrid"><div>
-   <h3>Ton</h3>${tg('sfx','Soundeffekte','Platschen, Pfeife, Kasse, Sirene …')}${tg('amb','Atmosphäre','Hallen-Hall, Möwen, Meeresrauschen')}${tg('mus','Musik','Entspannte Lounge-Schleife')}
+   <h3>Ton</h3>${tg('sfx','Soundeffekte','Platschen, Pfeife, Kasse, Sirene …')}${tg('amb','Atmosphäre','Hallen-Hall, Möwen, Meeresrauschen')}${tg('mus','Musik','Titel-, Welt-, Event- und Eröffnungsmusik')}<div class="optrow20"><span>Musik-Lautstärke</span><input type="range" id="o-musvol" min="0" max="100" value="${Math.round((o.musVol??0.6)*100)}"><b id="o-musvl">${Math.round((o.musVol??0.6)*100)}%</b></div>
    <h3>Darstellung</h3>${tg('fkk','FKK / Oben ohne','Erwachsene Badegäste oben ohne bzw. FKK (echte 3D-Figuren, Aufbau + Ego-Sicht). Personal, VIPs & Prüfer bleiben angezogen.')}${tg('hints','Hinweise','Auftrag oben einblenden')}
    <h3>3D-Modus (Rokid Max 2 · Half-SBS)</h3><div class="modes">${['Aus','Sanft','Mittel','Stark'].map((n,i)=>`<button class="sbtn sm mode ${o.sbs===i?'on':''}" data-m="${i}">${n}</button>`).join('')}</div><small class="hint">Gilt für die Ego-Sicht. Brille auf 3D / Half-SBS stellen.</small>
    </div><div>
@@ -168,7 +176,8 @@ function optsModal(){ const o=S.opts; const tg=(k,n,d)=>`<label class="tgl"><inp
    <div class="progress5">${WORLDS.map((w,i)=>`<span class="${S.worlds[w.id]?'on':''}" title="${w.name}">${i+1}</span>`).join('<i></i>')}</div><small class="hint">${WORLDS.map(w=>w.name+(S.worlds[w.id]?' ✓':' (Wert+Gäste)')).join(' · ')}</small>
    <h3>Test & Zeitsprung</h3><p class="hint">Simuliert, als wärst du weg gewesen (Offline-Betrieb).</p><div class="row"><button class="sbtn" data-jump="3600">+1 Stunde</button><button class="sbtn" data-jump="28800">+8 Stunden</button><button class="sbtn" data-ev="amt">Gesundheitsamt rufen</button></div>
    <h3>Spielstand</h3><button class="sbtn danger" id="o-reset">Neues Spiel starten</button><p class="ver">Aquadrom 1.5 · Für Pete · Made in Pott</p></div></div>`,'wide');
-  m.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{ o[c.dataset.o]=c.checked; audioOpts(o); if(c.dataset.o==='mus') music(o.mus); if(c.dataset.o==='hints') $('#quest-chip').style.display=o.hints?'':'none'; save(); sfx('click'); });
+  { const r=m.querySelector('#o-musvol'); if(r) r.oninput=()=>{ musSetVol(r.value/100); m.querySelector('#o-musvl').textContent=r.value+'%'; save(); }; }
+  m.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{ o[c.dataset.o]=c.checked; audioOpts(o); if(c.dataset.o==='mus') musSetOn(o.mus); if(c.dataset.o==='hints') $('#quest-chip').style.display=o.hints?'':'none'; save(); sfx('click'); });
   m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ o.sbs=+b.dataset.m; save(); optsModal(); });
   m.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ const r=offline(+b.dataset.jump); closeModal(); if(r) awayModal(r); });
   m.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{ closeModal(); startEvent(b.dataset.ev); });
@@ -215,3 +224,4 @@ export function news15Modal(onClose){ modal(`<h2>🌊 Neu in Aquadrom 1.5</h2><p
 export function starterModal(onClose){ const m=modal(`<h2>⚡ Bauzeiten &amp; Tages-XP</h2><p class="sub">Shops und Attraktionen werden jetzt erst als Baustelle hochgezogen – mit Bauzaun, Gerüst und hämmerndem Techniker. Baustelle antippen = Restzeit sehen und mit Tages-XP beschleunigen.</p>
    <div class="dxp gain"><b>🎁 Startguthaben: +150 Tages-XP</b><small>Reicht für ca. ${fmtDur(150*XP_SEC)} Bauzeit. Jeden Tag gibt’s neue XP mit der Tagesbilanz.</small></div><button class="bigbtn" id="st-ok">Einsacken!</button>`);
   $('#st-ok').onclick=()=>{ S.bxpStarter=false; save(); closeModal(); onClose&&onClose(); }; sfx('win'); }
+function thumb20(cv,t,l,wd){ if(G.v20&&thumb3d(cv,t,l,wd&&wd.id)) return; thumb(cv,t,l,wd); }

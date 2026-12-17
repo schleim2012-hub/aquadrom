@@ -9,7 +9,7 @@ function sign(c,x,y,text,bg='#1f4f8f',fg='#fff',size=7){ c.save(); c.font=`${siz
 function pole(c,p,h,col='#c9d0d6',w=1.6){ c.strokeStyle=OL; c.lineWidth=w+1.2; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x,p.y-h); c.stroke(); c.strokeStyle=col; c.lineWidth=w; c.beginPath(); c.moveTo(p.x,p.y); c.lineTo(p.x,p.y-h); c.stroke(); }
 
 export function isFlat(type){ const B=BUILD[type]; return B.floorItem; }
-export function hasBasin(type){ return ['becken_k','becken','kinder','wellen','sprung','rutsche','eiswasser','whirl'].includes(type); }
+export function hasBasin(type){ return ['becken_k','becken','kinder','wellen','sprung','rutsche','eiswasser','whirl','rlande'].includes(type); }
 // Wasserfläche (für Schwimmer) relativ: [x0,y0,x1,y1]
 export function poolArea(b){ const t=b.type; if(b.rot&1){ if(t==='sprung') return [b.x+1.0,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='rutsche') return [b.x+2.1,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; } if(t==='sprung') return [b.x+0.35,b.y+1.0,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='rutsche') return [b.x+0.35,b.y+2.1,b.x+b.w-0.35,b.y+b.h-0.35]; if(t==='whirl') return [b.x+0.45,b.y+0.45,b.x+b.w-0.45,b.y+b.h-0.45]; return [b.x+0.35,b.y+0.35,b.x+b.w-0.35,b.y+b.h-0.35]; }
 

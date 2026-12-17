@@ -1,0 +1,137 @@
+/* Aquadrom 2.0 – schlankes, modernes HUD (überschreibt die alten Neon-Stile) */
+body.v20{--p20:rgba(16,26,44,.82);--p20b:rgba(255,255,255,.14);--gold:#ffcf4a;--aqua:#46d7e6;--r20:14px}
+body.v20 #hud .pill,body.v20 #hud .ibtn,body.v20 #hud .mbtn,body.v20 #quest-chip,body.v20 #event-banner,body.v20 .toast{border:none!important;box-shadow:none!important;clip-path:none!important;text-shadow:none!important;filter:none!important}
+body.v20 #hud .pill::before,body.v20 #hud .pill::after,body.v20 .ibtn::before,body.v20 .ibtn::after{display:none!important}
+/* Statusleiste oben links */
+body.v20 #top-left{position:absolute;left:max(8px,env(safe-area-inset-left))!important;top:8px!important;display:flex;gap:0!important;height:34px;background:var(--p20);border:1px solid var(--p20b);border-radius:17px;padding:0 4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);filter:none!important;pointer-events:none}
+body.v20 #top-left .pill{background:none!important;height:34px!important;padding:0 10px!important;margin:0!important;display:flex;align-items:center;gap:5px;border-radius:0!important;position:relative}
+body.v20 #top-left .pill+.pill::before{content:''!important;display:block!important;position:absolute;left:0;top:9px;bottom:9px;width:1px;background:rgba(255,255,255,.16)!important;height:auto!important}
+body.v20 #top-left .pill .ic{width:18px!important;height:18px!important}
+body.v20 #top-left .pill b{font:15px 'Lilita',sans-serif!important;color:#fff;text-shadow:none!important;letter-spacing:.3px}
+body.v20 #top-left .pill small{font:700 10px 'Nunito',sans-serif;color:rgba(255,255,255,.7);margin:0}
+body.v20 #top-left .pill.money b{color:var(--gold)}
+body.v20 #top-left .lv{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:12px;background:linear-gradient(#5a7cff,#2f4fd0);flex:none}
+body.v20 #top-left .lv b{font:13px 'Lilita'!important}
+body.v20 #top-left .xpbar{width:46px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}body.v20 #top-left .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),#7af0a0);border-radius:3px}
+/* Knöpfe oben rechts */
+body.v20 #top-right{position:absolute;right:max(8px,env(safe-area-inset-right))!important;top:8px!important;display:flex;gap:6px!important}
+body.v20 #top-right .ibtn{width:38px!important;height:38px!important;border-radius:19px!important;background:var(--p20)!important;border:1px solid var(--p20b)!important;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(6px)}
+body.v20 #top-right .ibtn img.ic3{width:30px!important;height:30px!important;margin:0!important}body.v20 #top-right .ibtn .ic{width:20px;height:20px}
+body.v20 .burger{display:flex;flex-direction:column;gap:4px}body.v20 .burger b{display:block;width:17px;height:2.5px;border-radius:2px;background:#fff}
+/* Auftrag: kleine Zeile unter der Statusleiste */
+body.v20 #quest-chip{position:absolute;left:max(8px,env(safe-area-inset-left))!important;top:48px!important;transform:none!important;max-width:300px;height:24px;padding:0 10px!important;display:flex;align-items:center;gap:6px;background:rgba(16,26,44,.66)!important;border-radius:12px!important;font:700 11px 'Nunito',sans-serif;color:#fff;overflow:hidden}
+body.v20 #quest-chip .ic{width:14px!important;height:14px!important}body.v20 #quest-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.v20 #quest-chip b{font:12px 'Lilita'!important;color:var(--gold);text-shadow:none!important}
+body.v20 #quest-chip i{position:absolute;left:0;bottom:0;height:2px;background:var(--gold)}
+/* Event: kleine Pille oben Mitte */
+body.v20 #event-banner{position:absolute!important;top:8px!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 140px)!important;transform:none!important;height:34px;max-width:min(300px,30vw);padding:0 6px 0 10px!important;display:flex;align-items:center;gap:6px;background:linear-gradient(90deg,#d8433a,#f07a35)!important;border-radius:17px!important}
+body.v20 #event-banner .ic{width:20px!important;height:20px!important}body.v20 #event-banner b{font:13px 'Lilita'!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.v20 #event-banner small{display:none}
+body.v20 #event-banner .tm{font:12px 'Lilita';background:rgba(0,0,0,.25);border-radius:10px;padding:2px 7px}body.v20 #event-banner .evp{display:none}
+/* Meldungen: unten Mitte, über nichts */
+body.v20 #toasts{position:absolute!important;left:calc(max(8px,env(safe-area-inset-left)) + 300px)!important;right:calc(max(8px,env(safe-area-inset-right)) + 8px)!important;bottom:10px!important;top:auto!important;width:auto!important;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+body.v20.selopen #toasts{right:calc(max(8px,env(safe-area-inset-right)) + 262px)!important}
+body.v20 .toast{max-width:100%;background:rgba(16,26,44,.86)!important;border:1px solid var(--p20b)!important;border-radius:12px!important;padding:6px 12px!important;font:700 11.5px 'Nunito',sans-serif!important;color:#fff;line-height:1.3;transform:none;animation:t20in .25s ease-out}
+body.v20 .toast.good{border-color:rgba(122,240,160,.6)!important}body.v20 .toast.bad{border-color:rgba(255,110,90,.7)!important}body.v20 .toast.ann{background:rgba(40,30,10,.86)!important;border-color:rgba(255,207,74,.6)!important}body.v20 .toast.ev{background:rgba(120,30,20,.86)!important}
+body.v20 .toast.out{opacity:0;transition:opacity .45s}
+@keyframes t20in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Hauptknöpfe unten links */
+body.v20 #bottom-left{position:absolute;left:max(8px,env(safe-area-inset-left))!important;bottom:8px!important;display:flex;gap:6px!important}
+body.v20 #hud .mbtn{width:66px!important;height:54px!important;border-radius:var(--r20)!important;background:var(--p20)!important;border:1px solid var(--p20b)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;backdrop-filter:blur(6px)}
+body.v20 #hud .mbtn.main{background:linear-gradient(#ffcf4a,#f29a1e)!important;border-color:rgba(255,255,255,.4)!important}body.v20 #hud .mbtn.main span{color:#3a2200}
+body.v20 #hud .mbtn img.ic3{width:34px!important;height:34px!important;margin:-4px 0 -2px!important}body.v20 #hud .mbtn .ic{width:24px;height:24px}body.v20 #hud .mbtn .ic.e{font-style:normal;font-size:21px;line-height:26px;width:auto;height:26px}
+body.v20 #hud .mbtn span{font:11.5px 'Lilita',sans-serif!important;color:#fff;letter-spacing:.3px;text-shadow:none!important}
+body.v20 #hud .mbtn:active,body.v20 #hud .ibtn:active{transform:scale(.94)!important}
+/* Menü-Sheet */
+body.v20 #menu20{position:absolute;inset:0;background:rgba(5,10,20,.45);display:flex;align-items:flex-start;justify-content:flex-end;padding:54px max(8px,env(safe-area-inset-right)) 0 0;z-index:30}
+body.v20 #menu20.hidden{display:none}
+body.v20 .m20box{background:rgba(16,26,44,.95);border:1px solid var(--p20b);border-radius:18px;padding:12px;width:min(380px,90vw)}
+body.v20 .m20box h3{font:16px 'Lilita';color:#fff;margin:0 0 8px 4px}
+body.v20 .m20grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+body.v20 .m20{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.07);border:1px solid var(--p20b);border-radius:12px;padding:8px 4px;color:#fff;font:11px 'Lilita'}
+body.v20 .m20 img.ic3{width:34px;height:34px}body.v20 .m20 .ic{width:26px;height:26px}body.v20 .m20 .ic.e{font-style:normal;font-size:24px;height:30px;width:auto}
+body.v20 .m20:active{transform:scale(.95)}
+/* Auswahl-Panel rechts */
+body.v20 #sel-panel{top:54px!important;bottom:8px!important;width:244px!important;background:rgba(16,26,44,.94)!important;border:1px solid var(--p20b)!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}
+/* Unlock-Chip, Duell & Co. aus dem HUD verbannt */
+body.v20 #unlock15,body.v20 #br15,body.v20 #ann15{display:none!important}
+body.v20.building #bottom-left,body.v20.building #quest-chip{display:none!important}
+body.v20.drawer #bottom-left,body.v20.drawer #quest-chip,body.v20.drawer #toasts{display:none!important}
+/* Eröffnungs-Hinweis */
+body.v20 #open20{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;background:linear-gradient(#ffcf4a,#f29a1e);color:#3a2200;font:14px 'Lilita';padding:9px 16px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:o20 1.4s ease-in-out infinite;pointer-events:auto;border:2px solid #fff}
+@keyframes o20{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+
+/* 2.0 Geschäfte-Fenster + Kassen-Knöpfe */
+#sel-panel .abtn.openb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:6px 0;padding:9px;border-radius:12px;border:none;background:linear-gradient(#ffd552,#f3a21f);color:#3a2200;font:15px 'Lilita';box-shadow:0 3px 0 #b96f0c;animation:o20 1.4s ease-in-out infinite}
+#sel-panel .abtn.shopb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 6px;padding:7px;border-radius:12px;border:none;background:#2f6f9e;color:#fff;font:13px 'Lilita';box-shadow:0 3px 0 #1d4a6b}
+.mbox.shopM{width:min(760px,94vw)!important;max-height:92vh;overflow:auto}
+.sh20{display:flex;gap:14px;flex-wrap:wrap;font-family:system-ui,sans-serif}.sh20 h4{margin:8px 0 4px;font:13px 'Lilita';color:#2a5a80;letter-spacing:.5px}
+.sh20 .shL,.sh20 .shR{flex:1 1 300px;min-width:260px}
+.sh20 .pr{display:grid;grid-template-columns:1fr 30px 64px 30px 46px;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:13px}
+.sh20 .pr button{height:28px;border-radius:8px;border:none;background:#e3eef7;font:16px 'Lilita';color:#24506f}.sh20 .pr b{text-align:center;font:15px 'Lilita'}
+.sh20 .pr small{font-size:11px;text-align:center;border-radius:6px;padding:1px 3px;background:#dff3df;color:#2f7a2f}.sh20 .pr small.hi{background:#fde0dc;color:#b33}.sh20 .pr small.lo{background:#fff1c9;color:#8a6200}
+.sh20 .seg{display:flex;flex-wrap:wrap;gap:4px}.sh20 .seg button{flex:1 1 auto;padding:6px 8px;border-radius:9px;border:none;background:#e9eef2;font-size:12px;color:#334}.sh20 .seg button.on{background:#2f86c4;color:#fff;font-weight:700}
+.sh20 .sw{margin:8px 0;font-size:13px}
+.sh20 .shS{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.sh20 .shS span{background:#f1f6fa;border-radius:10px;padding:6px;text-align:center}.sh20 .shS small{display:block;font-size:10px;color:#678}.sh20 .shS b{font:15px 'Lilita';color:#234}
+.sh20 .op{margin:8px 0 0;padding-left:18px;font-size:12px;color:#445}
+.optrow20{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}.optrow20 input[type=range]{flex:1}
+
+/* ===== 2.0 Einheitlicher Panel-Stil (ersetzt Retro-Neon) ===== */
+body.v20 .mbox,body.v20 #sel-panel,body.v20 #drawer,body.v20 .card,body.v20 .abtn,body.v20 .close,body.v20 .tab,body.v20 .gcard,body.v20 .srow,body.v20 #build-bar,body.v20 .mbtn,body.v20 .bigbtn,body.v20 .cbtn{clip-path:none!important;text-shadow:none!important}
+body.v20 .mbox::before{display:none!important}
+body.v20 .mbox{background:linear-gradient(180deg,rgba(30,40,56,.97),rgba(20,27,40,.97))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px!important;box-shadow:0 18px 50px rgba(0,0,0,.45)!important;color:#eef3f8}
+body.v20 .mbox h2{font-family:'Lilita';font-weight:400;letter-spacing:.3px;background:none!important;border:none!important;box-shadow:none!important;color:#fff;text-shadow:none!important}
+body.v20 .mbox h2::before,body.v20 .mbox h2::after{display:none!important}
+body.v20 #modal{background:rgba(10,14,22,.45);backdrop-filter:blur(3px)}
+body.v20 .close{border:none!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;box-shadow:none!important;width:34px;height:34px}
+body.v20 .close:hover,body.v20 .close:active{background:rgba(255,90,74,.85)!important}
+body.v20 #sel-panel{top:54px!important;bottom:74px!important;width:252px!important;background:linear-gradient(180deg,rgba(28,37,52,.95),rgba(19,26,38,.95))!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+body.v20 #sel-panel canvas{background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);border-radius:12px}
+body.v20 .abtn{border:none!important;border-radius:12px!important;background:linear-gradient(#3b4b63,#2c394d)!important;box-shadow:0 2px 0 rgba(0,0,0,.35)!important;font-weight:700}
+body.v20 .abtn.up{background:linear-gradient(#36c274,#1f9a56)!important}
+body.v20 .abtn.sell{background:linear-gradient(#e2574a,#b83a30)!important}
+body.v20 .abtn.boost{background:linear-gradient(#2fc6c0,#1a8a9a)!important}
+body.v20 #sel-panel .abtn.openb{background:linear-gradient(#ffd552,#f3a21f)!important;color:#3a2200!important;box-shadow:0 3px 0 #b96f0c!important}
+body.v20 #sel-panel .abtn.shopb{background:linear-gradient(#3a8fd0,#2a6ea8)!important}
+body.v20 #drawer{height:178px;background:linear-gradient(180deg,rgba(28,37,52,.96),rgba(18,24,36,.98))!important;border:none!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -10px 30px rgba(0,0,0,.35)!important}
+body.v20 .tab{border:none!important;border-radius:20px!important;background:rgba(255,255,255,.08)!important;box-shadow:none!important;color:#dfe8f2;font-family:'Lilita';font-weight:400;padding:6px 14px!important;transform:none!important}
+body.v20 .tab.on,body.v20 .tab.active,body.v20 .tab.sel{background:linear-gradient(#ffd552,#f3a21f)!important;color:#3a2200!important}
+body.v20 .card{border:none!important;border-radius:14px!important;background:linear-gradient(180deg,#f7f3ea,#e9e2d4)!important;box-shadow:0 3px 0 rgba(0,0,0,.28)!important;color:#2b2418}
+body.v20 .card b{color:#2b2418!important;font-family:'Lilita'!important;font-weight:400!important;font-size:11.5px}
+body.v20 .card .cost{color:#7a5a10!important;font-weight:800}
+body.v20 .card.poor .cost{color:#c0392b!important}
+body.v20 .card.locked{filter:grayscale(.85) brightness(.9);opacity:.75}
+body.v20 .card.locked .cost{color:#666!important}
+body.v20 .gcard{border:none!important;border-radius:14px!important;box-shadow:0 3px 0 rgba(0,0,0,.25)!important}
+body.v20 .mbtn{border:none!important;border-radius:14px!important}
+body.v20 .sh20 h4{color:#8fd0ff}
+body.v20 .sh20 .op{color:#c8d4e0}
+body.v20 .sh20 .pr{border-bottom-color:rgba(255,255,255,.08)}
+
+body.v20 .rz20{background:rgba(255,255,255,.06);border-radius:12px;padding:6px 8px;margin:4px 0}
+body.v20 .rz20 small{display:block;font-size:11px;opacity:.85;margin-bottom:4px}
+body.v20 .rz20 .rzg{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:". n ." "w c e" ". s .";gap:4px;align-items:center;justify-items:center}
+body.v20 .rz20 .rzg button{width:100%;height:30px;border:none;border-radius:9px;background:linear-gradient(#3a8fd0,#2a6ea8);color:#fff;font:14px 'Lilita';display:flex;align-items:center;justify-content:center;gap:3px}
+body.v20 .rz20 .rzg button i{font-style:normal;font-size:11px;opacity:.9}
+body.v20 .rz20 .rzg button[data-d=n]{grid-area:n}body.v20 .rz20 .rzg button[data-d=w]{grid-area:w}body.v20 .rz20 .rzg button[data-d=e]{grid-area:e}body.v20 .rz20 .rzg button[data-d=s]{grid-area:s}body.v20 .rz20 .rzg b{grid-area:c;font:14px 'Lilita'}
+body.v20 .rz20 .rzm{display:block;font-size:11px;margin-top:4px}
+
+body.v20 .sl20{background:rgba(255,255,255,.06);border-radius:12px;padding:6px 8px;margin:4px 0}
+body.v20 .sl20 small{display:block;font-size:11px;opacity:.9;margin-bottom:4px}
+body.v20 .sl20 .slg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+body.v20 .sl20 .slg button{height:42px;border:none;border-radius:9px;background:linear-gradient(#3a8fd0,#2a6ea8);color:#fff;font:16px 'Lilita';display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+body.v20 .sl20 .slg button i{font-style:normal;font-size:10px;opacity:.9;margin-top:2px}
+body.v20 .sl20 .slg button.lnd{background:linear-gradient(#36c274,#1f9a56)}body.v20 .sl20 .slg button.bk{background:linear-gradient(#6a7486,#4a5466)}
+body.v20 .sl20 .ego20{width:100%;margin-top:6px;background:linear-gradient(#ffd552,#f3a21f)!important;color:#3a2200!important}
+
+/* 2.0 Ego: Schwimmen / Tauchen / Rutschen */
+#ego15 .e20btn{position:absolute;right:calc(env(safe-area-inset-right) + 18px);z-index:5;font-size:15px;padding:10px 16px;border-radius:14px}
+#ego15 .e20dive{bottom:96px}
+#ego15 .e20ride{bottom:150px}
+#ego15 .e20uw{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse at 50% 30%,rgba(60,170,220,.18),rgba(8,60,110,.55));mix-blend-mode:multiply}
+#ego15 .e20uw.on{opacity:1}
+#ego15 .e20uw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 18px,rgba(255,255,255,0) 18px 60px);animation:e20caus 3s linear infinite}
+@keyframes e20caus{from{background-position:0 0}to{background-position:120px 0}}
+#ego15 .e20fx{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(120,210,255,.6))}
+#ego15 .e20fx.on{animation:e20spl .9s ease-out}
+@keyframes e20spl{0%{opacity:1}100%{opacity:0}}
+/* Karten (Sponsor/Forderung) nie unter Panels */
+body.selopen .card15{opacity:0;pointer-events:none;transform:translateY(-8px)}

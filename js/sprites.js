@@ -19,8 +19,8 @@ export function hasPaint(type){ return !!IM['b_'+type]; }
 const H0={daemonin:660,kumpel:664,zombie:658,teufel:677,oma:590,tentakel:649,touri:643,cyborg:628,bademeister:650,putzfrau:626,hausmeister:638,spanner:649};
 const HIP={daemonin:0.56,kumpel:0.56,zombie:0.57,teufel:0.8,oma:0.6,tentakel:0.6,touri:0.6,cyborg:0.56,bademeister:0.58,putzfrau:0.77,hausmeister:0.6,spanner:0.78};
 export const BODY_H=50;
-const NEW15=['handtuch','boxjunge','meckeroma','pruefer','influencer','buergermeister'];
-export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return v.staff==='security'?'kalle':(STAFF_CAST.includes(v.staff)||v.staff==='kioskler'||v.staff==='aufguss')?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)||NEW15.includes(g)||(g&&g.startsWith&&g.startsWith('u_'))) return g; return CAST[((v.id||0)*7+3)%CAST.length]; }
+const NEW15=['handtuch','boxjunge','meckeroma','pruefer','influencer','buergermeister','rentner','erna','vereinj','vereinm','papa','mama','kindj','kindm','surfsascha','touristin','strandopa','teenie','marco','broesel'];
+export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return v.staff==='security'?'kalle':(STAFF_CAST.includes(v.staff)||v.staff==='kioskler'||v.staff==='aufguss')?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)||NEW15.includes(g)||(g&&g.startsWith&&g.startsWith('u_'))) return g; const NORM=['kumpel','oma','touri','rentner','erna','papa','mama','vereinj','vereinm']; return NORM[((v.id||0)*7+3)%NORM.length]; }
 export function charH(id){ return BODY_H*(H0[id]||650)/655; }
 function cimg(id,fkk){ return (fkk&&IM['c_'+id+'_fkk'])||IM['c_'+id]; }
 // Tönung (Sonnenbrand/Kälte/Schreck) – gecachte Varianten
@@ -30,7 +30,7 @@ function tinted(im,col,a){ const k=im.src+col+a; let t=tintC.get(k); if(t) retur
 // 1.4: alle Figuren laufen über die PS2-3D-Bäckerei (4 Blickrichtungen); 2D-Gemälde nur noch als Notfall ohne WebGL
 const POSE2ANIM={walk:'walk',stand:'stand',sit:'sit',bomb:'bomb',swim:'swim',tub:'tub',peek:'peek'};
 export function drawChar(c,id,x,y,o={}){ if(FB.bakeOK()){ const anim=o.anim||POSE2ANIM[o.pose]||'stand'; const dir=o.dir!=null?o.dir:(o.mirror?1:0); const xx=o.shake?x+Math.sin((o.t||0)*55+(o.seed||0))*o.shake:x;
-    const r=FB.draw(c,id,xx,y,{anim,dir,t:o.t,ph:o.ph,fkk:o.fkk?FB.fkkMode(id):null,scale:o.scale,alpha:o.alpha,tint:o.tint,seed:o.seed,v:o.v}); const H=FB.figH(id,o.scale||1); return r?{W:r.W,H,top:r.top}:{W:20,H}; }
+    const r=FB.draw(c,id,xx,y,{anim,dir,t:o.t,ph:o.ph,fkk:o.fkk?FB.fkkMode(id):null,scale:o.scale,alpha:o.alpha,tint:o.tint,seed:o.seed,v:o.v,lift:o.lift,shift:o.shift}); const H=FB.figH(id,o.scale||1); return r?{W:r.W,H,top:r.top}:{W:20,H}; }
   return drawChar2D(c,id,x,y,o); }
 const PORT={}; export function setPortrait(id,cv){ if(cv) PORT[id]=cv; else delete PORT[id]; }
 // 1.5: Porträts der echten 3D-Figuren (offline gerendert)
@@ -119,7 +119,7 @@ export function paintOverlay(c,b,t,W,G){ const r=b._r; if(!r) return; const T=b.
   case 'kiosk': if(L>=1){ puff(c,X(0.72),Y(0.18),t,3,'rgba(255,250,235,'); } break;
   case 'eis': { const p={x:X(0.42),y:Y(0.08)}; for(let i=0;i<3;i++){ const ph=(t*0.8+i/3)%1; star(c,p.x+Math.sin(i*2+t)*6,p.y-ph*10,1.4*(1-ph)+0.4,`rgba(255,200,240,${1-ph})`); } break; }
   case 'dusche': case 'dusche_s': { const sx=T==='dusche'?X(0.5):X(0.6), sy=T==='dusche'?Y(0.2):Y(0.12), ey=T==='dusche'?Y(0.78):Y(0.5); for(let i=0;i<8;i++){ const ph=(t*2.2+i/8)%1; c.strokeStyle=`rgba(210,245,255,${0.85-ph*0.6})`; c.lineWidth=0.9; c.beginPath(); c.moveTo(sx-4+i,sy+ph*(ey-sy)*0.2); c.lineTo(sx-6+i*1.5,sy+(ey-sy)*Math.min(1,ph+0.3)); c.stroke(); } break; }
-  case 'whirl': { const cx=X(0.5), cy=Y(0.42); for(let i=0;i<16;i++){ const ph=(t*0.9+hash(i,b.x))%1; const px=cx+(hash(i,3)-0.5)*r.w*0.55, py=cy+(hash(i,5)-0.5)*r.h*0.18-ph*4; c.strokeStyle=`rgba(255,255,255,${0.8*(1-ph)})`; c.lineWidth=0.8; c.beginPath(); c.arc(px,py,1+ph*2.2,0,7); c.stroke(); } puff(c,cx,cy-6,t*0.5,3,'rgba(240,248,255,'); if(L===3){ for(let i=0;i<10;i++){ const ph=(t*0.7+i/10)%1; ellipse(c,cx-15+hash(i,2)*30,cy-6-ph*22,1.2,1.2,`rgba(255,230,120,${1-ph})`); } } break; }
+  case 'whirl': { const cx=X(0.5), cy=Y(0.42); for(let i=0;i<16;i++){ const ph=((t*0.9+hash(i,b.x))%1+1)%1; const px=cx+(hash(i,3)-0.5)*r.w*0.55, py=cy+(hash(i,5)-0.5)*r.h*0.18-ph*4; c.strokeStyle=`rgba(255,255,255,${0.8*(1-ph)})`; c.lineWidth=0.8; c.beginPath(); c.arc(px,py,1+ph*2.2,0,7); c.stroke(); } puff(c,cx,cy-6,t*0.5,3,'rgba(240,248,255,'); if(L===3){ for(let i=0;i<10;i++){ const ph=(t*0.7+i/10)%1; ellipse(c,cx-15+hash(i,2)*30,cy-6-ph*22,1.2,1.2,`rgba(255,230,120,${1-ph})`); } } break; }
   case 'eiswasser': { const cx=X(0.5), cy=Y(0.3); for(let i=0;i<4;i++){ const q={x:cx-8+i*5+Math.sin(t+i)*1.2,y:cy+Math.cos(t*1.3+i)}; c.fillStyle='rgba(240,252,255,0.95)'; c.strokeStyle='rgba(120,180,210,0.9)'; c.lineWidth=0.6; c.fillRect(q.x-2,q.y-2,4,3); c.strokeRect(q.x-2,q.y-2,4,3); } puff(c,cx,cy-5,t*0.6,3,'rgba(225,245,255,'); break; }
   case 'turm': if(G&&G.guardsOn){ drawChar(c,'bademeister',X(0.55),Y(0.46),{t,pose:'stand',seed:b.x,scale:0.8,shadow:false}); } break;
   case 'kristall': case 'pilz': { const p={x:X(0.5),y:Y(T==='pilz'?0.25:0.4)}; const pul=0.6+0.4*Math.sin(t*2+b.x); c.save(); c.globalCompositeOperation='lighter'; const g=c.createRadialGradient(p.x,p.y,1,p.x,p.y,r.w*0.7); const col=T==='pilz'?'255,63,216':'89,255,233'; g.addColorStop(0,`rgba(${col},${0.4*pul})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.fillRect(p.x-r.w,p.y-r.w,r.w*2,r.w*2); c.restore(); break; }
