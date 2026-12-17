@@ -1,0 +1,10 @@
+// Perf je Welt: Draw-Calls, Dreiecke, mittlere Frame-Zeit (gleicher Objektsatz)
+const {open}=require('./lib.js');
+const TYPES='becken,liege,liege,schirm,dusche,kiosk,eis,pflanze,bank,strandkorb,volley,grill,surf,ufo,tentakel,kristall,pilz,saeule,tuer,lampe,muell,automat,uhr,ring,whirl,zwerg,blumen,kalle,nudel';
+(async()=>{ const {b,p,errs}=await open(); const out={};
+ try{ await p.waitForFunction(()=>window.__aq&&document.getElementById('t-new'),null,{timeout:180000}); await p.tap('#t-new'); await p.waitForTimeout(1200); await p.evaluate(()=>{ const m=document.getElementById('modal'); if(m) m.classList.add('hidden'); });
+ for(const WORLD of (process.env.WORLDS||'hallenbad,freibad,strand,alien,liminal').split(',')){
+  await p.evaluate(([WORLD,TYPES])=>{ const A=window.__aq, S=A.S(); if(!S.worlds[WORLD]) S.worlds[WORLD]=A.newWorld(WORLD); if(S.world!==WORLD) A.enterWorld(WORLD); const W=A.cur(); W.open=true; const [x0,y0,x1,y1]=A.land(); W.b=W.b.filter(b=>b.type==='kasse'); let x=x0+1,y=y0+1,rowH=0,id=9000; for(const t of TYPES.split(',')){ const B=A.BUILD[t]; if(!B||(B.worlds&&!B.worlds.includes(WORLD))) continue; const [w,h]=B.size; if(x+w>x1-1){ x=x0+1; y+=rowH+1; rowH=0; } if(y+h>y1-1) break; W.b.push({id:id++,type:t,x,y,w,h,rot:0,lvl:1,q:1,users:0}); x+=w+1; rowH=Math.max(rowH,h); } A.G.floorDirty=true; A.fitCam&&A.fitCam(); for(let i=0;i<30;i++) A.spawnVisitor(true); },[WORLD,TYPES]);
+  await p.waitForTimeout(+(process.env.WARM||5000));
+  out[WORLD]=await p.evaluate(async()=>{ const V=await import('./js/view20.js'); const inf=V.info20(); const ms=await new Promise(r=>{ let n=0; const t0=performance.now(); const f=()=>{ n++; if(performance.now()-t0<3000) requestAnimationFrame(f); else r((performance.now()-t0)/n); }; requestAnimationFrame(f); }); return {calls:inf.calls,tris:inf.tris,ms:Math.round(ms)}; }); console.log(WORLD,JSON.stringify(out[WORLD])); }
+ }catch(e){ console.log('ERR',e.message); } console.log('errs',errs.length,errs.slice(0,3).join(' || ')); await b.close(); })();

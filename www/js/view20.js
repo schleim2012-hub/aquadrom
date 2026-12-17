@@ -1,4 +1,5 @@
 // Aquadrom 2.0 – Hauptansicht in echtem 3D (orthografische Iso-Kamera, deckungsgleich mit dem alten iso()-Raster)
+import { maskDeco } from './deco20.js';
 import * as THREE from '../lib/three.module.js';
 import { RoomEnvironment } from '../lib/RoomEnvironment.js';
 import { S, cur } from './state.js';
@@ -31,9 +32,13 @@ export function pxPerM(G){ return 32*G.cam.z/(Math.SQRT1_2*T); }
 // ---------- Szene aktualisieren ----------
 function bSig(b,W){ return [b.type,(b.type==='kasse'&&W&&W.open===false)?'zu':'',b.slide?b.slide.segs.join('')+':'+(b.slide.land||''):'',b.x,b.y,b.w,b.h,b.rot||0,b.lvl||1,b.buildEnd&&b.buildEnd>Date.now()?1:0,b.towel?1:0,b.clog?1:0,b.broken?1:0,b.offer?1:0,Math.round((b.q??1)*4)].join(','); }
 function envSig(W,wd,land){ return wd.id+'|'+land.join(',')+'|'+W.b.filter(b=>BUILD[b.type].pool||BUILD[b.type].floorItem).map(b=>bSig(b)+b.id).join(';'); }
-let shadowDirty=true;
+let shadowDirty=true; let occSig=''; let aoM=null;
+// Kontakt-AO unter Gebäuden (1 InstancedMesh, weiche Rundrechteck-Textur)
+function aoBlobs(W){ if(!aoM){ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); x.filter='blur(14px)'; x.fillStyle='rgba(0,0,0,0.55)'; x.beginPath(); x.roundRect(26,26,76,76,18); x.fill(); const t=new THREE.CanvasTexture(c); const g=new THREE.PlaneGeometry(1,1); g.rotateX(-Math.PI/2); aoM=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,color:'#000000',opacity:0.75}),400); aoM.renderOrder=1; aoM.frustumCulled=false; scene.add(aoM); }
+  const d=new THREE.Object3D(); let n=0; for(const b of W.b){ const B=BUILD[b.type]; if(B.pool||B.floorItem||n>=400) continue; d.position.set((b.x+b.w/2)*T,0.006,(b.y+b.h/2)*T); d.rotation.set(0,0,0); d.scale.set(b.w*T*1.55,1,b.h*T*1.55); d.updateMatrix(); aoM.setMatrixAt(n++,d.matrix); } aoM.count=n; aoM.instanceMatrix.needsUpdate=true; }
 export function sync(G,W,wd,land){ if(!ready) return; const es=envSig(W,wd,land);
-  if(es!==sig||curW!==wd.id){ sig=es; curW=wd.id; for(const o of envGrp.children.slice()) disposeTree(o); envGrp.clear(); upd=[]; PC=poolCells(W,wd); th=buildEnv(wd,land,W,envGrp,upd,PC); applyTheme(wd,land); shadowDirty=true; }
+  if(es!==sig||curW!==wd.id){ sig=es; curW=wd.id; for(const o of envGrp.children.slice()) disposeTree(o); envGrp.clear(); upd=[]; PC=poolCells(W,wd); th=buildEnv(wd,land,W,envGrp,upd,PC); applyTheme(wd,land); shadowDirty=true; occSig=''; }
+  { const os=W.b.map(b=>b.x+','+b.y+','+b.w+','+b.h).join(';'); if(os!==occSig){ occSig=os; maskDeco(envGrp,W); try{ aoBlobs(W); }catch(e){} shadowDirty=true; } }
   const seen=new Set(); for(const b of W.b){ if(BUILD[b.type].floorItem) { seen.add(b.id); continue; } seen.add(b.id); const s=bSig(b,W); if(bsig.get(b.id)===s) continue; bsig.set(b.id,s); const old=bobj.get(b.id); if(old){ bldGrp.remove(old.g); disposeTree(old.g); } const g=new THREE.Group(); const u=[]; try{ buildModel(b,wd,g,u,{W}); }catch(e){ console.warn('model',b.type,e); } g.userData.bid=b.id; bldGrp.add(g); bobj.set(b.id,{g,u}); shadowDirty=true; }
   for(const [id,o] of bobj) if(!seen.has(id)){ bldGrp.remove(o.g); disposeTree(o.g); bobj.delete(id); bsig.delete(id); shadowDirty=true; } }
 export function resetWorld(){ sig=''; curW=null; for(const [id,o] of bobj){ bldGrp.remove(o.g); disposeTree(o.g); } bobj.clear(); bsig.clear(); }
@@ -68,6 +73,7 @@ function ghost(G){ const gb=G.build; if(!gb||!BUILD[gb.type]){ if(ghostKey){ gho
 let lastT=0;
 export function frame(G,W,wd,land,t){ if(!ready) return; const D=G.dpr; if(cv.width!==Math.round(G.W*D)||cv.height!==Math.round(G.H*D)){ R.setPixelRatio(D); R.setSize(G.W,G.H,false); }
   sync(G,W,wd,land); syncCam(G); ghost(G); const dt=Math.min(0.1,t-lastT); lastT=t; for(const f of upd) f(dt,t); for(const o of bobj.values()) for(const f of o.u) f(dt,t);
+  if(wd.id==='liminal'){ const th0=THEME.liminal; const ph=t%13; const fl=(ph<0.08||(ph>0.2&&ph<0.27))?0.5:1; sun.intensity=th0.sun*fl; hemi.intensity=th0.hemi[2]*(0.85+fl*0.15); }
   if(shadowDirty){ R.shadowMap.needsUpdate=true; shadowDirty=false; } R.render(scene,cam); }
 export function markShadows(){ shadowDirty=true; }
 export function hide20(on){ if(cv) cv.style.display=on?'none':''; }

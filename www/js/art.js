@@ -116,4 +116,4 @@ export function litter(c,x,y,k,t){ const p=iso(x,y); c.save(); c.translate(p.x,p
   else { ellipse(c,0,0,7,3.2,'rgba(170,200,120,0.55)'); ellipse(c,-1,-0.5,3,1.2,'rgba(255,255,255,0.4)'); }
   c.restore(); }
 // Rauch / Dampf
-export function puff(c,x,y,t,n=4,col='rgba(230,230,235,'){ for(let i=0;i<n;i++){ const ph=(t*0.5+i/n)%1; const r=4+ph*10; c.fillStyle=col+(0.45*(1-ph))+')'; c.beginPath(); c.arc(x+Math.sin(i*2+t)*4*ph, y-ph*28, r,0,7); c.fill(); } }
+export function puff(c,x,y,t,n=4,col='rgba(230,230,235,'){ for(let i=0;i<n;i++){ const ph=(((t*0.5+i/n)%1)+1)%1; const r=4+ph*10; c.fillStyle=col+(0.45*(1-ph))+')'; c.beginPath(); c.arc(x+Math.sin(i*2+t)*4*ph, y-ph*28, r,0,7); c.fill(); } }
