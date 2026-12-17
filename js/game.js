@@ -33,7 +33,7 @@ export function WD(){ return wd; }
 export function land(){ return landRect(wd,cur().land,cur().s20); }
 export function isOpen(W=cur()){ return W.open!==false; }
 export function entrance(){ const [x0,,,y1]=(cur().s20&&wd.start20)||wd.start; return {x:x0+2,y:y1-1}; }
-export function fitCam(){ const [x0,y0,x1,y1]=land(); const a=iso(x0,y0),b=iso(x1,y0),cc=iso(x1,y1),d=iso(x0,y1); const minx=Math.min(a.x,d.x), maxx=Math.max(b.x,cc.x), miny=a.y-60, maxy=cc.y+10;
+export function fitCam(){ let [x0,y0,x1,y1]=land(); if(G.v20){ x0-=1.1; y0-=1.1; x1+=0.4; y1+=0.4; } const a=iso(x0,y0),b=iso(x1,y0),cc=iso(x1,y1),d=iso(x0,y1); const minx=Math.min(a.x,d.x), maxx=Math.max(b.x,cc.x), miny=a.y-60, maxy=cc.y+10;
   const z=Math.min((G.W-40)/(maxx-minx),(G.H-110)/(maxy-miny)); G.cam.z=clamp(z,0.45,2.2); G.cam.x=(minx+maxx)/2; G.cam.y=(miny+maxy)/2-12/G.cam.z; }
 
 // ---------- Belegung & Wege ----------
@@ -114,8 +114,9 @@ export function attract(){ let a=0; for(const b of cur().b){ if(building(b)) con
 export function entryFee(){ const k=cur().b.find(b=>b.type==='kasse'); return wd.fee*(1+0.3*((k?k.lvl:1)-1))*(0.7+S.rep/100*0.6)*(HOOK.entryMul?HOOK.entryMul():1); }
 
 // ---------- Besucher ----------
-function guestPool(){ const L=S.level, w=S.world; const mon=w==='alien'||w==='liminal'; return GUESTS.filter(g=>g.lvl<=L && !(g.alien||g.okto||g.slime||g.monster)||(g.alien||g.okto||g.slime||g.monster)&&g.lvl<=L&&mon).filter(g=>!(g.ghost&&w!=='liminal')&&!(g.id==='sandburg'&&!['strand','alien'].includes(w))&&!(g.id==='surfer'&&!count('wellen'))&&g.id!=='vip').filter(g=>!g.worlds||g.worlds.includes(w)); }
-function newLook(){ const pool=[...guestPool(),...customGuests()]; const ww=S.world; const weights=pool.map(g=>g.custom?1.6:g.id==='kumpel'?1.2:g.monster?(ww==='alien'?1.6:1.3):(g.w?(g.w[ww]??0.5):0.8)); let s=weights.reduce((a,b)=>a+b,0)*R(); for(let i=0;i<pool.length;i++){ s-=weights[i]; if(s<=0) return pool[i]; } return pool[0]; }
+const LIM_OUT=['teufel','daemonin','tentakel']; // Liminal: keine Höllen-/Alien-Monster (QA: 'Stier'), dafür Büro-Zombie
+function guestPool(){ const L=S.level, w=S.world; const mon=w==='alien'||w==='liminal'; return GUESTS.filter(g=>!(w==='liminal'&&LIM_OUT.includes(g.id))).filter(g=>g.lvl<=L && !(g.alien||g.okto||g.slime||g.monster)||(g.alien||g.okto||g.slime||g.monster)&&g.lvl<=L&&mon).filter(g=>!(g.ghost&&w!=='liminal')&&!(g.id==='sandburg'&&!['strand','alien'].includes(w))&&!(g.id==='surfer'&&!count('wellen'))&&g.id!=='vip').filter(g=>!g.worlds||g.worlds.includes(w)); }
+function newLook(){ const pool=[...guestPool(),...customGuests()]; const ww=S.world; const weights=pool.map(g=>g.custom?1.6:g.id==='kumpel'?1.2:g.monster?(ww==='alien'?1.6:ww==='liminal'&&g.id==='zombie'?2.6:1.3):(g.w?(g.w[ww]??0.5):0.8)); let s=weights.reduce((a,b)=>a+b,0)*R(); for(let i=0;i<pool.length;i++){ s-=weights[i]; if(s<=0) return pool[i]; } return pool[0]; }
 function randomize(g){ const suits=['#2a64b8','#d6362f','#ff4fa3','#14b88a','#ffd23f','#7a3e8e','#ff8a00','#111','#2fd1c5']; const skins=['#f1c7a5','#e8b58e','#c98a5c','#8d5a3b','#f3cdb0','#d9a37c']; const hairs=['#5b3a1e','#1b1b1b','#e3c36b','#7a4a22','#cfcfcf','#b5412f'];
   if(g.id!=='normalo'&&g.id!=='kind') return {...g}; return {...g, suit:pick(suits), skin:pick(skins), hair:pick(hairs)}; }
 export function spawnVisitor(inside,forceG){ const e=entrance(); const g=forceG||newLook(); const look=randomize(g); const fem=g.id==='oma'||g.id==='influ'||g.id==='nixe'||g.id==='daemonin'||g.id==='wolkenfee'||(g.id==='normalo'||g.id==='kind'||g.id==='alien')&&R()<0.5;
@@ -123,7 +124,9 @@ export function spawnVisitor(inside,forceG){ const e=entrance(); const g=forceG|
   if(inside){ const [x0,y0,x1,y1]=land(); for(let k=0;k<30;k++){ const x=(x0+R()*(x1-x0))|0, y=(y0+R()*(y1-y0))|0; if(walk(x,y)){ v.gx=x+0.5; v.gy=y+0.5; v.path=[]; v.stage='play'; break; } } }
   if(!g.custom&&!S.collection[g.id]){ S.collection[g.id]=true; G.ui.toast&&G.ui.toast('Neu im Sammelbuch: '+g.name,'gold'); sfx('sparkle'); }
   G.vis.push(v); if(v.stage==='play') nextAct(v); return v; }
-function say(p,text,dur=2.6){ p.said={text,t:dur}; }
+// Sprechblasen gedrosselt (2.0.1): max. 3 gleichzeitig, Abstand, kürzer sichtbar
+export function canSay(p,force){ if(force) return true; let n=0; const all=[...G.vis,...G.staff,...(G.spanners||[])]; for(const o of all){ if(o===p||!o.said) continue; n++; if(n>=3) return false; if(Math.hypot((o.gx||0)-(p.gx||0),(o.gy||0)-(p.gy||0))<3.2) return false; } return true; }
+function say(p,text,dur=2.6,force){ if(!canSay(p,force)) return; p.said={text,t:Math.min(dur,2.1)}; }
 G.spawnCustom=(id)=>{ const g=customGuest(id); if(!g) return null; const v=spawnVisitor(false,g); say(v,g.quote.replace(/[„“]/g,''),3.5); return v; };
 // 1.3: Reaktionen – Müll, Spanner, Sauna-Schweiß, Liegen-Laune
 function react(v,dt,W){ if(v.hide||v.drown) return; v.rT=(v.rT||0)-dt; if(v.igitt>0) v.igitt-=dt; if(v.sweat>0) v.sweat-=dt; if(v.scare>0) v.scare-=dt; if(v.moodT>0) v.moodT-=dt;
@@ -136,7 +139,7 @@ function leaveSoon(v){ v.acts=0; }
 // 1.4: kurz stehen bleiben, quatschen, winken
 const HELLO=['Moin!','Glück auf!','Na, auch hier?','Lecker Wetter, wa?','Schicke Badehose!','Kennen wir uns?','Hömma!','Tach auch!'];
 function social(v,dt){ if(v.chat){ v.chat.t-=dt; if(v.chat.t<=0||!G.vis.includes(v.chat.o)) v.chat=null; return; } if(v.cheer>0){ v.cheer-=dt; return; }
-  if(v.state!=='walk'||v.stage!=='play'||v.scare>0||R()>dt*0.06) return; for(const o of G.vis){ if(o===v||o.chat||o.state!=='walk'||o.stage!=='play'||o.hide) continue; if(Math.hypot(o.gx-v.gx,o.gy-v.gy)<1.4){ const d=2.4+R()*2.2; v.chat={k:R()<0.55?'talk':'wave',t:d,o}; o.chat={k:R()<0.55?'wave':'talk',t:d,o:v}; say(v,pick(HELLO),2); if(R()<0.6) o.said={text:pick(HELLO),t:2.2}; break; } } }
+  if(v.state!=='walk'||v.stage!=='play'||v.scare>0||R()>dt*0.06) return; for(const o of G.vis){ if(o===v||o.chat||o.state!=='walk'||o.stage!=='play'||o.hide) continue; if(Math.hypot(o.gx-v.gx,o.gy-v.gy)<1.4){ const d=2.4+R()*2.2; v.chat={k:R()<0.55?'talk':'wave',t:d,o}; o.chat={k:R()<0.55?'wave':'talk',t:d,o:v}; say(v,pick(HELLO),2);  break; } } }
 function chooseAct(v){ const W=cur(); const opts=[]; for(const b of W.b){ const B=BUILD[b.type]; if(!B.cap||b.broken||b.type==='kasse'||building(b)) continue; if(b.closed) continue; if(b.type==='rbau'&&!(b.slide&&b.slide.land&&cur().b.some(x=>x.id===b.slide.land))) continue; const users=b.users||0; if(users>=Math.ceil(capBase(b)*(1+(b.lvl-1)*0.25))) continue; if(b.id===v.last) continue;
     let w=B.joy*(1+(b.lvl-1)*0.4)+2; if(B.pool) w*=1.4; if(v.gid==='schwitzer'&&B.sauna) w*=4; if(v.gid==='kaltduscher'&&b.type==='eiswasser') w*=6; if(v.gid==='rentner'&&b.type==='becken') w*=5; if(v.gid==='oma'&&(b.type==='bank'||b.type==='liege')) w*=3; if(v.gid==='kind'&&(b.type==='kinder'||b.type==='rutsche'||b.type==='sprung')) w*=4; if(v.gid==='touri'&&B.cat==='essen') w*=3; if(v.gid==='surfer'&&b.type==='wellen') w*=6; if(v.gid==='influ'&&(b.type==='whirl'||b.type==='liege')) w*=3;
     if(v.sauna&&b.type==='eiswasser') w*=8; if(B.pool&&b.q<0.45) w*=0.3; if(HOOK.weight) w=HOOK.weight(v,b,B,w);
@@ -483,7 +486,7 @@ function drawSwimmer(v,t,fkkOn){ const s0=iso(v.gx,v.gy); const x=s0.x, y=s0.y+5
 function drawTub(v,b,t,k,fkkOn){ const r=b._r||SP.paintRect(b); if(!r) return; const id=SP.castId(v); const cold=b.type==='eiswasser';
   const x=cold?r.x+r.w*0.5:r.x+r.w*(0.33+(k%2)*0.34), y=cold?r.y+r.h*0.36:r.y+r.h*(0.36+((k>>1)%2)*0.1);
   SP.drawChar(c,id,x,y,{t,anim:'tub',fkk:fkkFor(v,fkkOn),dir:k%2,seed:v.id,shake:cold?1.1:0,tint:cold?['#7fd0ff',0.2]:null});
-  if(cold){ SP.icon(c,'brrr',x,y-28,0.9,t); if(!v.said) v.said={text:'Brrr!',t:1.2}; } else if(Math.sin(t*0.8+v.id)>0.7) SP.icon(c,'heart',x,y-28,0.8,t); }
+  if(cold){ SP.icon(c,'brrr',x,y-28,0.9,t); if(!v.said&&canSay(v)) v.said={text:'Brrr!',t:1.2}; } else if(Math.sin(t*0.8+v.id)>0.7) SP.icon(c,'heart',x,y-28,0.8,t); }
 function drawSpanner(sp,t,noMarker){ const p=iso(sp.gx,sp.gy); SP.drawChar(c,'spanner',p.x,p.y,{t,anim:'peek',seed:sp.id||0,dir:((sp.gx*7+sp.gy*3)|0)%2,scale:sp.papa?1.08:1});
   if(Math.sin(t*5+(sp.id||0))>0.75){ c.save(); c.globalCompositeOperation='lighter'; ellipse(c,p.x+(((sp.gx*7+sp.gy*3)|0)%2===1?-4:4),p.y-38,4,4,'rgba(255,255,255,0.8)'); c.restore(); }
   if(noMarker) return; const pul=0.5+0.5*Math.sin(t*8); c.fillStyle=`rgba(255,60,60,${0.6+0.4*pul})`; c.beginPath(); c.moveTo(p.x,p.y-74); c.lineTo(p.x-7,p.y-62); c.lineTo(p.x+7,p.y-62); c.closePath(); c.fill(); c.fillStyle='#fff'; c.font='bold 9px sans-serif'; c.textAlign='center'; c.fillText('!',p.x,p.y-64);
