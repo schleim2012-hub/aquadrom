@@ -6,3 +6,4 @@ OFFEN: Ego (Kopf/Kollision), 07e-Kamera, Editor-Gesicht weicher/heller, dev-Seit
 12:30 (MEZ): Ego-Kollision (Becken/Liegen/Gebäude blockiert, Start auf freies Feld, Figuren <0.95 m ausgeblendet) + Test; Editor cleanFace (Rand weich, dunkle Hintergrund-Flecken raus, Aufhellung); 07e-Test zentriert+pausiert; dev-Seiten nach devpages/, _dev_*.png weg. Finaler v15-Lauf gestartet (/tmp/v15run.log).
 12:45 (MEZ): v15 komplett 39/39 grün (12:23) + ed-Nachlauf 15/15 nach 07e-Fix; Screens 03/07c/07e geprüft OK. Nächster Schritt: APK bauen.
 APK vc6/1.5 gebaut+signiert (gleiches Zertifikat ed5eef0d… wie 1.4), sha256 6a745066…, humantest_page.js auch nach devpages/. Nächster: Deploy.
+FERTIG 12:29 MEZ: Pages-Deploy 9bfa41f curl-verifiziert, master 0567f75 + Tag v1.5 gepusht, Testserver gestoppt.

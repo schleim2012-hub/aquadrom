@@ -8,7 +8,7 @@ import { sfx } from './audio.js';
 const $=s=>document.querySelector(s);
 export const OFFERS={
   aerobic:{ mini:'aerobic', types:['becken','becken_k','wellen'], pay:260, dur:180, lvl:1, client:'Seniorentreff „Rüstige Rosen“ e.V.', text:'Vierzig Rentner, ein Becken, null Gnade. Das Becken ist während des Kurses gesperrt.' },
-  bauch:{ mini:'bauch', types:['sprung','becken'], pay:420, dur:210, lvl:2, client:'Bauchklatscher-Verband Ruhr', text:'Die WM der dicken Bäuche. Sprungturm bzw. Becken sind während der WM zu.' },
+  bauch:{ mini:'bauch', types:['sprung','becken'], pay:420, dur:210, lvl:2, client:'Arschbomben-Verband Ruhr', text:'Die Arschbomben-WM: Wer macht die höchste Fontäne? Sprungturm bzw. Becken sind während der WM zu.' },
   oel:{ mini:'oel', types:['liege'], pay:300, dur:160, lvl:1, client:'Sonnenöl „Brutzel-Gold“', text:'24-Stunden-Einöl-Marathon (gefühlt). Eine Liege ist so lange belegt.' },
   sauna:{ mini:'sauna', types:['dampf','sauna'], pay:520, dur:200, lvl:3, client:'Schwitzclub „Heißer Hintern“', text:'Das Schwitzerlebnis für Hartgesottene. Sauna geschlossen für Normalos.' },
   pommes:{ mini:'pommes', types:['kiosk'], pay:340, dur:150, lvl:2, client:'Frittenbude „Zum Fettigen Löffel“', text:'Wer schafft die meisten Pommes? Der Kiosk verkauft während des Wettessens nichts.' },
