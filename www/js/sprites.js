@@ -19,7 +19,8 @@ export function hasPaint(type){ return !!IM['b_'+type]; }
 const H0={daemonin:660,kumpel:664,zombie:658,teufel:677,oma:590,tentakel:649,touri:643,cyborg:628,bademeister:650,putzfrau:626,hausmeister:638,spanner:649};
 const HIP={daemonin:0.56,kumpel:0.56,zombie:0.57,teufel:0.8,oma:0.6,tentakel:0.6,touri:0.6,cyborg:0.56,bademeister:0.58,putzfrau:0.77,hausmeister:0.6,spanner:0.78};
 export const BODY_H=50;
-export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return v.staff==='security'?'kalle':STAFF_CAST.includes(v.staff)?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)||(g&&g.startsWith&&g.startsWith('u_'))) return g; return CAST[((v.id||0)*7+3)%CAST.length]; }
+const NEW15=['handtuch','boxjunge','meckeroma','pruefer','influencer','buergermeister'];
+export function castId(v){ if(!v) return 'kumpel'; if(v.staff) return v.staff==='security'?'kalle':(STAFF_CAST.includes(v.staff)||v.staff==='kioskler'||v.staff==='aufguss')?v.staff:'hausmeister'; const g=v.gid||(v.look&&v.look.id); if(CAST.includes(g)||NEW15.includes(g)||(g&&g.startsWith&&g.startsWith('u_'))) return g; return CAST[((v.id||0)*7+3)%CAST.length]; }
 export function charH(id){ return BODY_H*(H0[id]||650)/655; }
 function cimg(id,fkk){ return (fkk&&IM['c_'+id+'_fkk'])||IM['c_'+id]; }
 // Tönung (Sonnenbrand/Kälte/Schreck) – gecachte Varianten
@@ -32,6 +33,9 @@ export function drawChar(c,id,x,y,o={}){ if(FB.bakeOK()){ const anim=o.anim||POS
     const r=FB.draw(c,id,xx,y,{anim,dir,t:o.t,ph:o.ph,fkk:o.fkk?FB.fkkMode(id):null,scale:o.scale,alpha:o.alpha,tint:o.tint,seed:o.seed,v:o.v}); const H=FB.figH(id,o.scale||1); return r?{W:r.W,H,top:r.top}:{W:20,H}; }
   return drawChar2D(c,id,x,y,o); }
 const PORT={}; export function setPortrait(id,cv){ if(cv) PORT[id]=cv; else delete PORT[id]; }
+// 1.5: Porträts der echten 3D-Figuren (offline gerendert)
+export async function loadPortraits15(){ try{ const r=await fetch('art/figs/portraits.json'); if(!r.ok) return; const m=await r.json(); const im=await new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src='art/figs/portraits.webp'; }); if(!im) return;
+  for(const id in m.ids){ const k=m.ids[id]; const c=document.createElement('canvas'); c.width=m.w; c.height=m.h; c.getContext('2d').drawImage(im,(k%6)*m.w,Math.floor(k/6)*m.h,m.w,m.h,0,0,m.w,m.h); if(!PORT[id]) PORT[id]=c; } }catch(e){ console.warn('portraits',e); } }
 export function drawChar2D(c,id,x,y,o={}){ let im=cimg(id,o.fkk); if(!im) return false; if(o.tint) im=tinted(im,o.tint[0],o.tint[1]);
   const iw=im.width, ih=im.height; const H=charH(id)*(o.scale||1), k=H/ih, W=iw*k; const t=o.t||0, ph=o.ph||0, pose=o.pose||'stand', seed=o.seed||0;
   let bob=0, sq=1, rot=o.lean||0; const hip=HIP[id]||0.58;

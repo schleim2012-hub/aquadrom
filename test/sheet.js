@@ -1,0 +1,6 @@
+const pw=require('/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core'); const fs=require('fs');
+(async()=>{ const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push('PE '+e.message+' '+(e.stack||'').split('\n').slice(1,3).join('|'))); p.on('console',m=>{ if(m.type()==='error'||m.type()==='warning') errs.push(m.type()+' '+m.text()); });
+ await p.goto('http://localhost:18731/humantest.html'); await p.waitForFunction(()=>window.ready,null,{timeout:20000}).catch(e=>{ console.log('NOREADY',errs.join('\n')); process.exit(1); });
+ const args=JSON.parse(process.argv[2]); const url=await p.evaluate(a=>run(a.ids,a.anims,a.opts||{}),args).catch(e=>{ errs.push('RUN '+e.message); return null; });
+ if(url) fs.writeFileSync(process.argv[3],Buffer.from(url.split(',')[1],'base64')); console.log(errs.slice(0,8).join('\n')); await b.close(); })();

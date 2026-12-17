@@ -1,0 +1,8 @@
+const pw=require('/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core'); const fs=require('fs');
+const OUT=process.argv[2]||'/workspace/aquadrom/www/art/figs'; const sel=process.argv[3]?process.argv[3].split(','):null;
+(async()=>{ const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push('PE '+e.message)); p.on('console',m=>{ if(m.type()==='error'||m.type()==='warning') errs.push(m.type()+' '+m.text()); });
+ await p.goto('http://localhost:18731/bake15.html'); await p.waitForFunction(()=>window.ready,null,{timeout:30000});
+ const r=await p.evaluate(s=>bakeAll(s),sel); fs.mkdirSync(OUT,{recursive:true}); for(const f of fs.readdirSync(OUT)) if(/^p\d+\.(png|webp)$/.test(f)||f==='atlas.json') fs.unlinkSync(OUT+'/'+f);
+ for(let i=0;i<r.np;i++){ const d=await p.evaluate(i=>pageData(i),i); fs.writeFileSync(OUT+'/p'+i+'.png',Buffer.from(d.split(',')[1],'base64')); }
+ fs.writeFileSync(OUT+'/atlas.json',JSON.stringify(r.meta)); const pd=await p.evaluate(()=>portraitData()); fs.writeFileSync(OUT+'/portraits.png',Buffer.from(pd.url.split(',')[1],'base64')); fs.writeFileSync(OUT+'/portraits.json',JSON.stringify(pd.meta)); console.log('frames',r.n,'pages',r.np,'ms',Math.round(r.ms)); console.log(errs.slice(0,10).join('\n')); await b.close(); })();
